@@ -12,6 +12,7 @@ const storesByFloor = [
         category: 'Japanese Food Restaurant',
         logo: '/logo/yoshinoya.png',
         hours: 'Setiap Hari | 10.00 - 22.00',
+        logoScale: 1.32,
       },
       {
         name: 'Solaria',
@@ -30,18 +31,21 @@ const storesByFloor = [
         category: 'Coffee & Beverages',
         logo: '/logo/agam web.png',
         hours: 'Setiap Hari | 09.00 - 22.00',
+        logoScale: 1.18,
       },
       {
         name: 'Pisang Goreng Madu Bu Nanik',
         category: 'Snacks & Desserts',
         logo: '/logo/Logo PGM PNG.png',
         hours: 'Setiap Hari | 07.00 - 22.00',
+        logoScale: 1.06,
       },
       {
         name: 'Paparonz Pizza',
         category: 'Italian Food Restaurant',
         logo: '/logo/paparonz.png',
         hours: 'Setiap Hari | 10.00 - 22.00',
+        squareTile: true,
       },
     ],
   },
@@ -55,60 +59,70 @@ const storesByFloor = [
         category: 'Indonesian Food Restaurant',
         logo: '/logo/Sate Malibu Tegal.png',
         hours: 'Setiap Hari | 10.00 - 22.00',
+        logoScale: 1.1,
       },
       {
         name: 'Kiddie Crabs',
         category: 'Playground',
         logo: '/logo/logo Kiddie Crab.png',
         hours: 'Setiap Hari | 10.00 - 22.00',
+        logoScale: 1.12,
       },
       {
         name: 'Gemilang Edukasi Indonesia (GEI)',
         category: 'Education',
         logo: '/logo/Gemilang.png',
         hours: 'Setiap Hari | 10.00 - 22.00',
+        logoScale: 1.16,
       },
       {
         name: 'Gereja GBI',
         category: 'Community',
         logo: '/logo/Logo GBI new.png',
         hours: 'Minggu | 09.00 - 15.00',
+        squareTile: true,
       },
       {
         name: 'Bakso Abang',
         category: 'Indonesian Food Restaurant',
         logo: '/logo/bakso abang web.png',
         hours: 'Setiap Hari | 10.00 - 22.00',
+        logoScale: 1.32,
       },
       {
         name: 'Bakmie Now',
         category: 'Noodles Restaurant',
         logo: '/logo/Bakmi Now Logo.png',
         hours: 'Setiap Hari | 10.00 - 22.00',
+        squareTile: true,
       },
       {
         name: 'Dapur Biranda',
         category: 'Indonesian Food Restaurant',
         logo: '/logo/Dapur Biranda.png',
         hours: 'Setiap Hari | 10.00 - 22.00',
+        squareTile: true,
       },
       {
         name: 'Street Sushi',
         category: 'Japanese Food Restaurant',
         logo: '/logo/Street Sushi.png',
         hours: 'Setiap Hari | 10.00 - 22.00',
+        logoScale: 1.08,
       },
       {
         name: 'Ayam Berkah',
         category: 'Indonesian Food Restaurant',
-        logo: '/logo/AyBer Signature.png',
+        logo: '/logo/AyBer-Signature-light.png',
         hours: 'Setiap Hari | 10.00 - 22.00',
+        logoScale: 1.15,
       },
       {
         name: 'Teh Kotjok',
         category: 'Beverages',
         logo: '/logo/teh kotjok.png',
         hours: 'Setiap Hari | 10.00 - 22.00',
+        logoScale: 1.32,
       },
     ],
   },
@@ -120,23 +134,23 @@ const storesByFloor = [
       {
         name: 'Anytime Fitness',
         category: 'Gym & Fitness',
-        logo: '/logo/Anytime-Fitness-logowhite.png',
+        logo: '/logo/Anytime-Fitness-light.png',
         hours: 'Setiap Hari | 24 Jam',
-        darkLogo: true,
+        logoScale: 1.14,
       },
       {
         name: 'Outbreak',
         category: 'Entertainment',
         logo: '/logo/Outbreak 1.jpg',
         hours: 'Setiap Hari | 12.00 - 03.00',
-        darkLogo: true,
+        squareTile: true,
       },
       {
         name: 'Tomlex',
         category: 'Bar & Lounge',
         logo: '/logo/tomlex.png',
         hours: 'Senin - Sabtu | 11.00 - 03.00',
-        darkLogo: true,
+        squareTile: true,
       },
     ],
   },
@@ -151,7 +165,7 @@ const storesByFloor = [
         logo: '/logo/Padeleon.png',
         comingSoon: false,
         hours: 'Setiap Hari | 06.00 - 23.00',
-        darkLogo: true,
+        squareTile: true,
       },
     ],
   },
@@ -286,14 +300,13 @@ const parseHours = (hoursStr) => {
               class="store-card"
               :class="{ 'coming-soon': store.comingSoon }"
             >
-              <div
-                class="store-logo-stage"
-                :class="{ 'store-logo-stage--dark': store.darkLogo }"
-              >
+              <div class="store-logo-stage">
                 <img
                   :src="store.logo"
                   :alt="store.name"
                   class="store-logo"
+                  :class="{ 'store-logo--tile': store.squareTile }"
+                  :style="store.logoScale ? { '--logo-scale': store.logoScale } : undefined"
                   loading="lazy"
                   decoding="async"
                 />
@@ -548,9 +561,9 @@ const parseHours = (hoursStr) => {
 }
 
 .store-logo-stage {
-  height: 118px;
-  padding: 1.15rem 1.5rem;
-  background: #faf9f6;
+  height: 120px;
+  padding: 1rem 1.35rem;
+  background: #ffffff;
   border-bottom: 1px solid var(--color-border);
   display: flex;
   align-items: center;
@@ -558,22 +571,28 @@ const parseHours = (hoursStr) => {
   overflow: hidden;
 }
 
-.store-logo-stage--dark {
-  background: #0a0d0c;
-  border-bottom-color: rgba(255, 255, 255, 0.08);
-}
-
 .store-logo {
+  --logo-scale: 1;
   max-width: 100%;
   max-height: 100%;
   width: auto;
   height: auto;
   object-fit: contain;
+  transform: scale(var(--logo-scale));
   transition: transform 0.38s var(--ease-out);
 }
 
+.store-logo--tile {
+  height: 84px;
+  width: 84px;
+  border-radius: 14px;
+  object-fit: cover;
+  border: 1px solid var(--color-border);
+  box-shadow: var(--shadow-xs);
+}
+
 .store-card:hover .store-logo {
-  transform: scale(1.06);
+  transform: scale(calc(var(--logo-scale) * 1.05));
 }
 
 .store-info {
@@ -708,6 +727,12 @@ const parseHours = (hoursStr) => {
     padding: 0.9rem 1rem;
   }
 
+  .store-logo--tile {
+    height: 68px;
+    width: 68px;
+    border-radius: 12px;
+  }
+
   .store-info {
     padding: 0.9rem;
   }
@@ -743,8 +768,10 @@ const parseHours = (hoursStr) => {
     padding: 0.75rem;
   }
 
-  .store-logo-stage--dark {
-    border-right-color: rgba(255, 255, 255, 0.08);
+  .store-logo--tile {
+    height: 66px;
+    width: 66px;
+    border-radius: 10px;
   }
 }
 </style>
