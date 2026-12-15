@@ -6,7 +6,6 @@ const rawPromos = ref([]);
 const selectedPromo = ref(null);
 const isPaused = ref(false);
 const closeBtnRef = ref(null);
-let lastFocusedEl = null;
 
 const fallbackPromos = [
   { id: 'f1', title: 'Kiddie Crabs Happy Play Promo', image: '/promo/promo1.jpeg' },
@@ -17,8 +16,7 @@ const sourcePromos = computed(() =>
   rawPromos.value.length > 0 ? rawPromos.value : fallbackPromos
 );
 
-// Build one seamless half-track with at least 6 cards for desktop marquee;
-// mark extra repeats so mobile native swipe only shows unique promos cleanly
+// Build one seamless half-track with at least 6 cards so wide screens never show gaps
 const trackSet = computed(() => {
   const source = sourcePromos.value;
   const repeatCount = Math.max(1, Math.ceil(6 / source.length));
@@ -28,7 +26,6 @@ const trackSet = computed(() => {
       result.push({
         ...item,
         _uid: `${i}-${idx}-${item.id ?? idx}`,
-        _isRepeat: i > 0,
       });
     });
   }
@@ -36,7 +33,6 @@ const trackSet = computed(() => {
 });
 
 const openLightbox = async (promo) => {
-  lastFocusedEl = document.activeElement;
   selectedPromo.value = promo;
   document.body.style.overflow = 'hidden';
   await nextTick();
@@ -46,9 +42,6 @@ const openLightbox = async (promo) => {
 const closeLightbox = () => {
   selectedPromo.value = null;
   document.body.style.overflow = '';
-  if (lastFocusedEl && typeof lastFocusedEl.focus === 'function') {
-    lastFocusedEl.focus();
-  }
 };
 
 const handleKeydown = (e) => {
@@ -86,7 +79,10 @@ onUnmounted(() => {
     </div>
 
     <div class="marquee-viewport">
-      <div class="marquee-track" :class="{ 'is-paused': isPaused }">
+      <div
+        class="marquee-track"
+        :class="{ 'is-paused': isPaused || Boolean(selectedPromo) }"
+      >
         <!-- First half -->
         <div class="marquee-group">
           <button
@@ -94,7 +90,6 @@ onUnmounted(() => {
             :key="`a-${promo._uid}`"
             type="button"
             class="promo-card"
-            :class="{ 'promo-card--repeat': promo._isRepeat }"
             :aria-label="`Lihat detail ${promo.title || 'Promo'}`"
             @click="openLightbox(promo)"
           >
@@ -106,7 +101,7 @@ onUnmounted(() => {
               decoding="async"
             />
             <span class="promo-zoom-pill" aria-hidden="true">
-              <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                 <circle cx="11" cy="11" r="8"/>
                 <line x1="21" y1="21" x2="16.65" y2="16.65"/>
                 <line x1="11" y1="8" x2="11" y2="14"/>
@@ -117,8 +112,8 @@ onUnmounted(() => {
           </button>
         </div>
 
-        <!-- Duplicate half for seamless desktop infinite scroll -->
-        <div class="marquee-group marquee-group--clone" aria-hidden="true">
+        <!-- Duplicate half for seamless infinite scroll -->
+        <div class="marquee-group" aria-hidden="true">
           <button
             v-for="promo in trackSet"
             :key="`b-${promo._uid}`"
@@ -135,7 +130,7 @@ onUnmounted(() => {
               decoding="async"
             />
             <span class="promo-zoom-pill">
-              <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                 <circle cx="11" cy="11" r="8"/>
                 <line x1="21" y1="21" x2="16.65" y2="16.65"/>
                 <line x1="11" y1="8" x2="11" y2="14"/>
@@ -150,11 +145,8 @@ onUnmounted(() => {
 
     <div class="container">
       <div class="promo-controls">
-        <p class="promo-hint promo-hint--desktop">
+        <p class="promo-hint">
           Klik poster untuk memperbesar
-        </p>
-        <p class="promo-hint promo-hint--mobile">
-          Geser untuk melihat promo &middot; Ketuk poster untuk memperbesar
         </p>
         <button
           type="button"
@@ -163,10 +155,10 @@ onUnmounted(() => {
           :aria-label="isPaused ? 'Lanjutkan animasi promo' : 'Jeda animasi promo'"
           @click="isPaused = !isPaused"
         >
-          <svg v-if="isPaused" xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <svg v-if="isPaused" xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
             <polygon points="6 4 20 12 6 20 6 4"/>
           </svg>
-          <svg v-else xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <svg v-else xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
             <rect x="6" y="4" width="4" height="16"/>
             <rect x="14" y="4" width="4" height="16"/>
           </svg>
@@ -193,7 +185,7 @@ onUnmounted(() => {
             aria-label="Tutup preview"
             @click="closeLightbox"
           >
-            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <line x1="18" y1="6" x2="6" y2="18"/>
               <line x1="6" y1="6" x2="18" y2="18"/>
             </svg>
@@ -230,11 +222,16 @@ onUnmounted(() => {
 .marquee-track {
   display: flex;
   width: max-content;
-  animation: promo-marquee 38s linear infinite;
+  will-change: transform;
+  animation: promo-marquee 24s linear infinite;
 }
 
-.marquee-track:hover,
-.marquee-track:focus-within,
+@media (hover: hover) {
+  .marquee-track:hover {
+    animation-play-state: paused;
+  }
+}
+
 .marquee-track.is-paused {
   animation-play-state: paused;
 }
@@ -244,6 +241,7 @@ onUnmounted(() => {
   align-items: stretch;
   gap: 1.5rem;
   padding-right: 1.5rem;
+  flex-shrink: 0;
 }
 
 .promo-card {
@@ -296,7 +294,6 @@ onUnmounted(() => {
   padding: 0.38rem 0.75rem;
   border-radius: var(--radius-full);
   background: rgba(14, 23, 21, 0.8);
-  backdrop-filter: blur(8px);
   color: #ffffff;
   font-family: var(--font-display);
   font-size: 0.72rem;
@@ -328,22 +325,18 @@ onUnmounted(() => {
   margin: 0;
 }
 
-.promo-hint--mobile {
-  display: none;
-}
-
 .marquee-toggle {
   display: inline-flex;
   align-items: center;
   gap: 0.35rem;
-  padding: 0.35rem 0.8rem;
-  min-height: 32px;
+  padding: 0.35rem 0.85rem;
+  min-height: 36px;
   border-radius: var(--radius-full);
   border: 1px solid var(--color-border-strong);
   background: var(--color-surface);
   color: var(--color-text-secondary);
   font-family: var(--font-display);
-  font-size: 0.75rem;
+  font-size: 0.76rem;
   font-weight: 600;
   cursor: pointer;
   transition: border-color var(--transition-fast), color var(--transition-fast);
@@ -355,11 +348,11 @@ onUnmounted(() => {
 }
 
 @keyframes promo-marquee {
-  from {
-    transform: translateX(0);
+  0% {
+    transform: translate3d(0, 0, 0);
   }
-  to {
-    transform: translateX(-50%);
+  100% {
+    transform: translate3d(-50%, 0, 0);
   }
 }
 
@@ -429,57 +422,32 @@ onUnmounted(() => {
   margin: 0;
 }
 
-/* Mobile: native smooth touch-swipeable carousel */
+/* Mobile continuous smooth auto-scroll */
 @media (max-width: 768px) {
   .marquee-viewport {
-    overflow-x: auto;
-    overflow-y: hidden;
-    scroll-snap-type: x proximity;
-    -webkit-overflow-scrolling: touch;
-    overscroll-behavior-x: contain;
-    scrollbar-width: none;
-    mask-image: none;
-    -webkit-mask-image: none;
-    padding: 0.5rem 1.15rem 1.25rem;
-  }
-
-  .marquee-viewport::-webkit-scrollbar {
-    display: none;
+    padding: 0.75rem 0 1.25rem;
+    mask-image: linear-gradient(to right, transparent, black 4%, black 96%, transparent);
+    -webkit-mask-image: linear-gradient(to right, transparent, black 4%, black 96%, transparent);
   }
 
   .marquee-track {
-    animation: none;
-    width: max-content;
+    animation-duration: 18s;
   }
 
   .marquee-group {
-    gap: 0.9rem;
-    padding-right: 0;
-  }
-
-  .marquee-group--clone,
-  .promo-card--repeat {
-    display: none;
+    gap: 1rem;
+    padding-right: 1rem;
   }
 
   .promo-card {
-    width: min(260px, 72vw);
+    width: 210px;
     border-radius: var(--radius-md);
-    scroll-snap-align: center;
   }
+}
 
-  .promo-zoom-pill {
-    opacity: 0.92;
-    transform: translateY(0);
-  }
-
-  .promo-hint--desktop,
-  .marquee-toggle {
-    display: none;
-  }
-
-  .promo-hint--mobile {
-    display: block;
+@media (max-width: 480px) {
+  .promo-card {
+    width: 188px;
   }
 }
 </style>
