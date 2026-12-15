@@ -105,7 +105,7 @@ const handleLogin = async () => {
 .login-card {
   width: 100%;
   max-width: 420px;
-  padding: 2.5rem 2.25rem;
+  padding: clamp(1.75rem, 4dvh, 2.5rem) clamp(1.5rem, 4vw, 2.25rem);
   border-radius: var(--radius-xl);
   background: var(--color-surface);
   box-shadow: var(--shadow-md);

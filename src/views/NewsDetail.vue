@@ -38,7 +38,6 @@ const formatDate = (dateString) => {
 
 onMounted(() => {
   loadNews();
-  window.scrollTo(0, 0);
 });
 
 watch(() => route.params.id, loadNews);
@@ -135,13 +134,13 @@ watch(() => route.params.id, loadNews);
 /* Hero Section */
 .news-hero {
   position: relative;
-  min-height: 50vh;
+  min-height: clamp(290px, 44dvh, 440px);
   background-color: var(--color-dark);
   background-size: cover;
   background-position: center;
   display: flex;
   align-items: flex-end;
-  padding: 7.25rem 0 5.5rem;
+  padding: calc(clamp(5.25rem, 10dvh, 7rem) + env(safe-area-inset-top)) 0 clamp(3.75rem, 7dvh, 5rem);
 }
 
 .hero-overlay {

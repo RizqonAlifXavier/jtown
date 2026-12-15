@@ -15,7 +15,6 @@ const loadEvent = async () => {
 
 onMounted(() => {
   loadEvent();
-  window.scrollTo(0, 0);
 });
 
 watch(() => route.params.id, loadEvent);
@@ -181,13 +180,13 @@ const shareEvent = (platform) => {
 /* Hero Section */
 .event-hero {
   position: relative;
-  min-height: 54vh;
+  min-height: clamp(300px, 46dvh, 460px);
   background-color: var(--color-dark);
   background-size: cover;
   background-position: center;
   display: flex;
   align-items: flex-end;
-  padding: 7.25rem 0 3.5rem;
+  padding: calc(clamp(5.25rem, 10dvh, 7rem) + env(safe-area-inset-top)) 0 clamp(2rem, 4dvh, 3.25rem);
   overflow: hidden;
 }
 

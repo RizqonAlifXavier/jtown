@@ -346,13 +346,13 @@ p {
    =================================== */
 .container {
   width: 100%;
-  max-width: 1240px;
+  max-width: min(1280px, 100%);
   margin: 0 auto;
-  padding: 0 1.5rem;
+  padding: 0 clamp(1rem, 3vw, 2rem);
 }
 
 .section {
-  padding: 5.5rem 0;
+  padding: clamp(3rem, 7dvh, 5.5rem) 0;
   position: relative;
 }
 
@@ -382,16 +382,8 @@ p {
     scroll-padding-top: 72px;
   }
 
-  .container {
-    padding: 0 1.15rem;
-  }
-
-  .section {
-    padding: 3.5rem 0;
-  }
-
   .section-header {
-    margin-bottom: 2.25rem;
+    margin-bottom: 2rem;
   }
 
   .section-header p {

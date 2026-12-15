@@ -543,6 +543,14 @@ const handleLogout = async () => {
   margin: 0;
 }
 
+.list-card {
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
 .events-list-card {
   background: white;
   border-radius: 12px;
@@ -813,6 +821,73 @@ const handleLogout = async () => {
   padding: 0.875rem 2rem;
   border-radius: 12px;
   min-width: 120px;
+}
+
+@media (max-width: 768px) {
+  .admin-dashboard {
+    padding: 1.25rem 1rem;
+  }
+
+  .admin-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1rem;
+  }
+
+  .admin-header h1 {
+    font-size: 1.5rem;
+  }
+
+  .header-actions {
+    width: 100%;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+  }
+
+  .header-actions .btn {
+    flex: 1 1 auto;
+    min-height: 44px;
+  }
+
+  .admin-tabs {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    white-space: nowrap;
+  }
+
+  .admin-table th,
+  .admin-table td {
+    padding: 0.75rem 0.9rem;
+    font-size: 0.85rem;
+  }
+
+  .modal-overlay {
+    padding: 1rem;
+  }
+
+  .modal-header,
+  .admin-form,
+  .form-actions {
+    padding: 1.25rem;
+  }
+
+  .form-grid {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+
+  .form-group.full-width {
+    grid-column: span 1;
+  }
+
+  .form-actions {
+    flex-direction: column-reverse;
+    gap: 0.75rem;
+  }
+
+  .form-actions .btn {
+    width: 100%;
+  }
 }
 
 </style>

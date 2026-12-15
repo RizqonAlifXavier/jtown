@@ -121,10 +121,12 @@ onMounted(() => {
 <style scoped>
 .hero-section {
   position: relative;
-  min-height: 100svh;
+  min-height: 100dvh;
   display: flex;
-  align-items: flex-end;
-  padding: 7.5rem 0 3rem;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: calc(clamp(4.75rem, 9dvh, 6.75rem) + env(safe-area-inset-top)) 0
+    calc(clamp(1rem, 2.8dvh, 2.25rem) + env(safe-area-inset-bottom));
   overflow: hidden;
   background-color: var(--color-dark);
 }
@@ -147,26 +149,37 @@ onMounted(() => {
 .hero-scrim {
   position: absolute;
   inset: 0;
-  background: linear-gradient(
-    180deg,
-    rgba(10, 19, 17, 0.72) 0%,
-    rgba(10, 19, 17, 0.44) 42%,
-    rgba(10, 19, 17, 0.88) 88%,
-    rgba(10, 19, 17, 0.96) 100%
-  );
+  background:
+    linear-gradient(
+      90deg,
+      rgba(10, 18, 16, 0.88) 0%,
+      rgba(10, 18, 16, 0.76) 40%,
+      rgba(10, 18, 16, 0.36) 72%,
+      rgba(10, 18, 16, 0.24) 100%
+    ),
+    linear-gradient(
+      180deg,
+      rgba(10, 18, 16, 0.68) 0%,
+      rgba(10, 18, 16, 0.22) 38%,
+      rgba(10, 18, 16, 0.82) 86%,
+      rgba(10, 18, 16, 0.96) 100%
+    );
 }
 
 .hero-container {
   position: relative;
   z-index: 2;
+  flex: 1;
   display: flex;
   flex-direction: column;
-  gap: 3.5rem;
+  justify-content: space-between;
+  gap: clamp(1.1rem, 3.2dvh, 2.75rem);
 }
 
 .hero-content {
   max-width: 760px;
-  padding-top: 3rem;
+  margin: auto 0;
+  padding-top: clamp(0.5rem, 1.5dvh, 1.75rem);
   opacity: 0;
   transform: translateY(20px);
   transition: opacity 0.8s var(--ease-out), transform 0.8s var(--ease-out);
@@ -181,18 +194,18 @@ onMounted(() => {
   display: inline-flex;
   align-items: center;
   gap: 0.55rem;
-  padding: 0.45rem 1rem;
+  padding: 0.42rem 0.95rem;
   border-radius: var(--radius-full);
-  background: rgba(255, 255, 255, 0.12);
-  border: 1px solid rgba(255, 255, 255, 0.22);
+  background: rgba(10, 18, 16, 0.62);
+  border: 1px solid rgba(255, 255, 255, 0.2);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
-  color: rgba(255, 255, 255, 0.94);
+  color: rgba(255, 255, 255, 0.95);
   font-family: var(--font-display);
-  font-size: 0.8rem;
+  font-size: clamp(0.74rem, 1.1vw, 0.8rem);
   font-weight: 600;
   letter-spacing: 0.04em;
-  margin-bottom: 1.5rem;
+  margin-bottom: clamp(0.75rem, 1.9dvh, 1.4rem);
 }
 
 .pill-dot {
@@ -203,12 +216,13 @@ onMounted(() => {
 }
 
 .hero-title {
-  font-size: clamp(2.4rem, 5.4vw, 4.35rem);
+  font-size: clamp(2rem, min(5.2vw, 6.2dvh), 4.2rem);
   font-weight: 800;
   line-height: 1.08;
   letter-spacing: -0.035em;
   color: #ffffff;
-  margin-bottom: 1.35rem;
+  text-shadow: 0 2px 18px rgba(0, 0, 0, 0.35);
+  margin-bottom: clamp(0.65rem, 1.6dvh, 1.25rem);
 }
 
 .title-accent {
@@ -216,27 +230,29 @@ onMounted(() => {
 }
 
 .hero-subtitle {
-  font-size: clamp(1rem, 1.35vw, 1.15rem);
-  color: rgba(255, 255, 255, 0.84);
-  max-width: 600px;
-  line-height: 1.72;
-  margin-bottom: 2.25rem;
+  font-size: clamp(0.9rem, min(1.3vw, 2dvh), 1.1rem);
+  font-weight: 500;
+  color: rgba(248, 250, 249, 0.94);
+  max-width: 540px;
+  line-height: 1.68;
+  text-shadow: 0 1px 12px rgba(0, 0, 0, 0.55);
+  margin-bottom: clamp(1rem, 2.6dvh, 2rem);
 }
 
 .hero-actions {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.9rem;
+  gap: 0.85rem;
 }
 
 .hero-btn-primary {
-  padding: 1rem 2rem;
-  font-size: 0.98rem;
+  padding: clamp(0.78rem, 1.5dvh, 0.98rem) clamp(1.35rem, 2.2vw, 1.95rem);
+  font-size: clamp(0.88rem, 1.1vw, 0.96rem);
 }
 
 .hero-btn-glass {
-  padding: 1rem 1.85rem;
-  font-size: 0.98rem;
+  padding: clamp(0.78rem, 1.5dvh, 0.98rem) clamp(1.25rem, 2vw, 1.8rem);
+  font-size: clamp(0.88rem, 1.1vw, 0.96rem);
   background: rgba(255, 255, 255, 0.12);
   color: #ffffff;
   border-color: rgba(255, 255, 255, 0.28);
@@ -277,8 +293,8 @@ onMounted(() => {
 .strip-item {
   display: flex;
   align-items: center;
-  gap: 0.9rem;
-  padding: 1.15rem 1.35rem;
+  gap: 0.85rem;
+  padding: clamp(0.75rem, 1.5dvh, 1.1rem) clamp(0.85rem, 1.5vw, 1.3rem);
   background: rgba(14, 23, 21, 0.68);
 }
 
@@ -326,59 +342,59 @@ onMounted(() => {
 }
 
 @media (max-width: 768px) {
+  .hero-scrim {
+    background: linear-gradient(
+      180deg,
+      rgba(10, 18, 16, 0.78) 0%,
+      rgba(10, 18, 16, 0.72) 52%,
+      rgba(10, 18, 16, 0.9) 88%,
+      rgba(10, 18, 16, 0.96) 100%
+    );
+  }
+
   .hero-section {
-    min-height: 92svh;
-    padding: 6.5rem 0 2.25rem;
+    min-height: 100dvh;
+    padding: calc(4.75rem + env(safe-area-inset-top)) 0 calc(1.15rem + env(safe-area-inset-bottom));
   }
 
   .hero-container {
-    gap: 2.25rem;
+    gap: clamp(1rem, 2.5dvh, 1.75rem);
   }
 
   .hero-content {
-    padding-top: 1.5rem;
-  }
-
-  .hero-pill {
-    margin-bottom: 1.15rem;
-    font-size: 0.76rem;
-  }
-
-  .hero-subtitle {
-    margin-bottom: 1.75rem;
+    padding-top: 0.35rem;
   }
 
   .hero-actions {
-    flex-direction: column;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.65rem;
   }
 
   .hero-btn-primary,
   .hero-btn-glass {
     width: 100%;
+    padding: 0.78rem 0.9rem;
+    font-size: 0.86rem;
     justify-content: center;
   }
 
   .strip-item {
-    padding: 0.95rem 1rem;
-    gap: 0.75rem;
+    padding: 0.75rem 0.85rem;
+    gap: 0.65rem;
   }
 
   .strip-icon {
-    width: 34px;
-    height: 34px;
+    width: 32px;
+    height: 32px;
   }
 
   .strip-value {
-    font-size: 0.84rem;
+    font-size: 0.82rem;
   }
 }
 
 @media (max-width: 480px) {
-  .hero-section {
-    min-height: 88svh;
-    padding: 6rem 0 1.75rem;
-  }
-
   .hero-strip {
     grid-template-columns: repeat(2, 1fr);
   }
@@ -386,35 +402,47 @@ onMounted(() => {
   .strip-item {
     flex-direction: column;
     align-items: flex-start;
-    gap: 0.5rem;
-    padding: 0.85rem;
+    gap: 0.4rem;
+    padding: 0.7rem 0.8rem;
   }
 
   .strip-icon {
-    width: 32px;
-    height: 32px;
+    width: 28px;
+    height: 28px;
     border-radius: 50%;
   }
 
+  .strip-icon svg {
+    width: 15px;
+    height: 15px;
+  }
+
   .strip-label {
-    font-size: 0.66rem;
+    font-size: 0.64rem;
   }
 
   .strip-value {
-    font-size: 0.8rem;
+    font-size: 0.78rem;
     white-space: normal;
-    line-height: 1.3;
+    line-height: 1.25;
   }
 }
 
-@media (max-height: 540px) and (orientation: landscape) {
+@media (max-width: 340px) {
+  .hero-actions {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-height: 520px) and (orientation: landscape) {
   .hero-section {
     min-height: auto;
-    padding: 5.5rem 0 2rem;
+    padding: 4.75rem 0 1.5rem;
   }
 
   .hero-content {
-    padding-top: 0.5rem;
+    margin: 0;
+    padding-top: 0.25rem;
   }
 }
 </style>
