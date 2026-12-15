@@ -1,6 +1,7 @@
 <script setup>
 import { ref, onMounted } from 'vue';
 import { newsService } from '../services/newsService';
+import { sanitizeHtml } from '../utils/sanitize';
 
 const newsItems = ref([]);
 const isLoading = ref(true);
@@ -54,12 +55,10 @@ const formatDate = (dateString) => {
             <img :src="item.image" :alt="item.title">
           </div>
           <div class="news-content">
-            <span class="news-date">{{ formatDate(item.date) }}</span>
+            <div class="news-date">{{ item.date }}</div>
             <h3>{{ item.title }}</h3>
-            <p v-html="item.content.length > 100 ? item.content.substring(0, 100) + '...' : item.content"></p>
-            <router-link :to="`/news/${item.id}`" class="read-more">
-              Baca Selengkapnya →
-            </router-link>
+            <p v-html="sanitizeHtml(item.content.length > 100 ? item.content.substring(0, 100) + '...' : item.content)"></p>
+            <router-link :to="`/news/${item.id}`" class="read-more">Read More <span>→</span></router-link>
           </div>
         </div>
       </div>
@@ -69,15 +68,15 @@ const formatDate = (dateString) => {
 
 <style scoped>
 .news-section {
-  padding: 80px 0;
+  padding: 70px 0;
   background: var(--dark-soft);
 }
 
 .news-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
-  gap: 2rem;
-  margin-top: 3rem;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 1.5rem;
+  margin-top: 2rem;
 }
 
 .news-card {
@@ -171,8 +170,67 @@ const formatDate = (dateString) => {
 }
 
 @media (max-width: 768px) {
+  .news-section {
+    padding: 36px 0;
+  }
+
   .news-grid {
     grid-template-columns: 1fr;
+    gap: 1rem;
+    margin-top: 1.25rem;
+  }
+
+  .news-image {
+    height: 170px;
+  }
+
+  .news-content {
+    padding: 1.25rem;
+  }
+
+  .news-content h3 {
+    font-size: 1.1rem;
+    margin-bottom: 0.6rem;
+  }
+
+  .news-content p {
+    font-size: 0.875rem;
+    margin-bottom: 1rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .news-section {
+    padding: 28px 0;
+  }
+
+  .news-grid {
+    gap: 0.875rem;
+    margin-top: 1rem;
+  }
+
+  .news-image {
+    height: 150px;
+  }
+
+  .news-content {
+    padding: 1rem;
+  }
+
+  .news-content h3 {
+    font-size: 1rem;
+  }
+
+  .news-date {
+    font-size: 0.78rem;
+  }
+
+  .news-content p {
+    font-size: 0.82rem;
+  }
+
+  .read-more {
+    font-size: 0.82rem;
   }
 }
 </style>

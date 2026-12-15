@@ -1,74 +1,167 @@
 <script setup>
-import { ref } from 'vue';
-
-import imgPaddle from '../logo/paddle.png';
-import imgCharging from '../logo/charging-station.png';
-import imgFood from '../logo/food.png';
-import imgCoffee from '../logo/coffe.png';
-import imgWorkout from '../logo/workout.png';
-import imgEntertain from '../logo/entertain.png';
-import imgCommunity from '../logo/social-media.png';
-
-const features = ref([
+const flagshipFeatures = [
   {
-    icon: `<img loading="lazy" src="${imgPaddle}" class="icon-float" alt="">`,
-    title: 'Sports & Recreation',
-    description: 'Padeleon di rooftop - Fasilitas olahraga Padel modern pertama di Jakarta Timur. Rasakan sensasi berolahraga di ketinggian!',
-    isHighlighted: true
+    icon: 'padel',
+    tag: 'First in East Jakarta',
+    location: 'Floor 3 · Rooftop',
+    title: 'Padeleon Rooftop Court',
+    description:
+      'Fasilitas olahraga Padel modern pertama di Jakarta Timur dengan pemandangan terbuka dari rooftop. Lengkap untuk latihan kasual hingga pertandingan komunitas.',
   },
   {
-    icon: `<img loading="lazy" src="${imgCharging}" class="icon-pulse" alt="">`,
-    title: 'Ultra Fast Charging Station',
-    description: 'Pertama di Jakarta Timur! Stasiun pengisian daya kendaraan listrik Ultra Fast Charging dengan daya 240kW, tersedia untuk semua jenis mobil listrik demi kenyamanan pengunjung.',
-    isHighlighted: true
+    icon: 'ev',
+    tag: '240kW Supercharger',
+    location: 'Parking Area · All EV',
+    title: 'Ultra Fast EV Charging Station',
+    description:
+      'Pertama di Jakarta Timur. Stasiun pengisian daya kendaraan listrik berdaya hingga 240kW — isi penuh kendaraan listrik Anda sembari bersantai dan bersantap.',
   },
+];
+
+const lifestyleFeatures = [
   {
-    icon: `<img loading="lazy" src="${imgFood}" alt="">`,
+    icon: 'dining',
     title: 'Kuliner Beragam',
-    description: 'Nikmati berbagai pilihan kuliner dari Yoshinoya, Solaria, Sate Malibu, Street Sushi, dan banyak lagi di setiap lantai'
+    meta: 'Ground & Floor 1',
+    description:
+      'Pilihan kuliner favorit mulai dari Yoshinoya, Solaria, Sate Malibu, Street Sushi, hingga Pisang Goreng Madu Bu Nanik.',
   },
   {
-    icon: `<img loading="lazy" src="${imgCoffee}" alt="">`,
+    icon: 'coffee',
     title: 'Coffee & Beverages',
-    description: 'Fore Coffee dan Coffee Agam siap menemani hari Anda dengan kopi berkualitas dan suasana nyaman'
+    meta: 'Ground Floor',
+    description:
+      'Fore Coffee dan Coffee Agam siap menemani sesi kerja, meeting santai, maupun hangout sore Anda.',
   },
   {
-    icon: `<img loading="lazy" src="${imgWorkout}" alt="">`,
-    title: 'Fitness & Wellness',
-    description: 'Anytime Fitness di lantai 2 untuk menjaga kesehatan dan kebugaran Anda kapan saja'
+    icon: 'fitness',
+    title: '24/7 Fitness & Wellness',
+    meta: 'Floor 2',
+    description:
+      'Anytime Fitness buka 24 jam penuh di lantai 2 dengan peralatan lengkap untuk rutinitas kebugaran Anda.',
   },
   {
-    icon: `<img loading="lazy" src="${imgEntertain}" alt="">`,
-    title: 'Entertainment',
-    description: 'Outbreak dan kiddie crabs menarik untuk mengisi waktu luang bersama keluarga'
+    icon: 'entertainment',
+    title: 'Entertainment & Play',
+    meta: 'Floor 1 & Floor 2',
+    description:
+      'Dari arena bermain anak Kiddie Crabs hingga hiburan malam bersama teman di Outbreak dan Tomlex.',
   },
   {
-    icon: `<img loading="lazy" src="${imgCommunity}" alt="">`,
-    title: 'Community Space',
-    description: 'Gereja GBI dan ruang komunitas untuk kegiatan spiritual dan sosial'
-  }
-]);
+    icon: 'community',
+    title: 'Community & Learning',
+    meta: 'Floor 1',
+    description:
+      'Ruang komunitas GBI dan pusat edukasi Gemilang Edukasi Indonesia untuk kegiatan sosial dan pengembangan diri.',
+  },
+];
 </script>
 
 <template>
   <section id="features" class="features-section section">
     <div class="container">
       <div class="section-header text-center">
-        <h2 class="text-gradient">Why Choose JTown Mall?</h2>
-        <p>Segala yang Anda butuhkan dalam satu tempat</p>
+        <span class="section-eyebrow">Destination Highlights</span>
+        <h2>Why Choose JTown Mall?</h2>
+        <p>Fasilitas gaya hidup modern yang dirancang untuk kenyamanan bersantap, berolahraga, dan bersosialisasi</p>
       </div>
-      <div class="features-grid">
-        <div
-          v-for="(feature, index) in features"
-          :key="index"
-          class="feature-card glass-card"
-          :class="{ 'highlighted': feature.isHighlighted }"
+
+      <!-- Flagship Spotlight Tier -->
+      <div class="flagship-grid">
+        <article
+          v-for="(feature, idx) in flagshipFeatures"
+          :key="idx"
+          class="flagship-card"
         >
-          <div v-if="feature.isHighlighted" class="exclusive-badge">EXCLUSIVE</div>
-          <div class="feature-icon" v-html="feature.icon"></div>
-          <h3 class="feature-title">{{ feature.title }}</h3>
-          <p class="feature-description">{{ feature.description }}</p>
-        </div>
+          <div class="flagship-top">
+            <div class="flagship-icon-box" aria-hidden="true">
+              <!-- Padel Racket & Ball -->
+              <svg v-if="feature.icon === 'padel'" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M10.5 13.5 5 19a1.4 1.4 0 0 1-2-2l5.5-5.5"/>
+                <path d="M9.6 14.4c-1.5-2.6-1.1-6.5 1.4-9 2.4-2.4 6.1-2.5 8.2-.4s2 5.8-.4 8.2c-2.5 2.5-6.4 2.9-9 .4z"/>
+                <circle cx="14" cy="8.5" r="0.65" fill="currentColor" stroke="none"/>
+                <circle cx="16.5" cy="9.5" r="0.65" fill="currentColor" stroke="none"/>
+                <circle cx="15" cy="11.5" r="0.65" fill="currentColor" stroke="none"/>
+                <circle cx="19" cy="18.5" r="2"/>
+              </svg>
+              <!-- EV Charging Station -->
+              <svg v-else xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M5 20V5.5A1.5 1.5 0 0 1 6.5 4h7A1.5 1.5 0 0 1 15 5.5V20"/>
+                <path d="M3.5 20h13"/>
+                <path d="M15 9h1.5a2 2 0 0 1 2 2v4a1.5 1.5 0 0 0 3 0v-4.5L19.5 8"/>
+                <path d="M10.5 8.5 8.5 12h2.2L9.5 15.5l2.5-4H9.8l.7-3z"/>
+              </svg>
+            </div>
+            <span class="flagship-badge">{{ feature.tag }}</span>
+          </div>
+
+          <div class="flagship-body">
+            <h3 class="flagship-title">{{ feature.title }}</h3>
+            <p class="flagship-desc">{{ feature.description }}</p>
+          </div>
+
+          <div class="flagship-footer">
+            <span class="flagship-location">
+              <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+                <circle cx="12" cy="10" r="3"/>
+              </svg>
+              {{ feature.location }}
+            </span>
+          </div>
+        </article>
+      </div>
+
+      <!-- Lifestyle Pillars Grid -->
+      <div class="pillars-grid">
+        <article
+          v-for="(feature, idx) in lifestyleFeatures"
+          :key="idx"
+          class="pillar-card"
+        >
+          <div class="pillar-header">
+            <div class="pillar-icon-box" aria-hidden="true">
+              <!-- Dining -->
+              <svg v-if="feature.icon === 'dining'" xmlns="http://www.w3.org/2000/svg" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M7 3v7a2.5 2.5 0 0 0 5 0V3"/>
+                <path d="M9.5 3v18"/>
+                <path d="M17 3v18"/>
+                <path d="M17 3c2 1.2 2.8 3.6 2.5 7H17"/>
+              </svg>
+              <!-- Coffee -->
+              <svg v-else-if="feature.icon === 'coffee'" xmlns="http://www.w3.org/2000/svg" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M17 8h1.5a3 3 0 0 1 0 6H17"/>
+                <path d="M4 8h13v7a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4V8z"/>
+                <line x1="7" y1="3" x2="7" y2="5"/>
+                <line x1="11" y1="3" x2="11" y2="5"/>
+                <line x1="15" y1="3" x2="15" y2="5"/>
+              </svg>
+              <!-- Fitness -->
+              <svg v-else-if="feature.icon === 'fitness'" xmlns="http://www.w3.org/2000/svg" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M6.5 6.5v11"/>
+                <path d="M17.5 6.5v11"/>
+                <path d="M3.5 9v6"/>
+                <path d="M20.5 9v6"/>
+                <line x1="6.5" y1="12" x2="17.5" y2="12"/>
+              </svg>
+              <!-- Entertainment -->
+              <svg v-else-if="feature.icon === 'entertainment'" xmlns="http://www.w3.org/2000/svg" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3 9a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v1.5a1.5 1.5 0 0 0 0 3V15a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-1.5a1.5 1.5 0 0 0 0-3V9z"/>
+                <line x1="9" y1="7" x2="9" y2="17" stroke-dasharray="2 2"/>
+              </svg>
+              <!-- Community -->
+              <svg v-else xmlns="http://www.w3.org/2000/svg" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M16 20v-1.5a3.5 3.5 0 0 0-3.5-3.5h-5A3.5 3.5 0 0 0 4 18.5V20"/>
+                <circle cx="10" cy="8" r="3.5"/>
+                <path d="M20 20v-1.5a3.5 3.5 0 0 0-2.5-3.35"/>
+                <path d="M15.5 4.7a3.5 3.5 0 0 1 0 6.6"/>
+              </svg>
+            </div>
+            <span class="pillar-meta">{{ feature.meta }}</span>
+          </div>
+          <h3 class="pillar-title">{{ feature.title }}</h3>
+          <p class="pillar-desc">{{ feature.description }}</p>
+        </article>
       </div>
     </div>
   </section>
@@ -76,172 +169,219 @@ const features = ref([
 
 <style scoped>
 .features-section {
-  padding: 100px 0;
+  background: var(--color-background);
+  border-bottom: 1px solid var(--color-border);
 }
 
-.features-grid {
+/* Flagship Spotlight Row */
+.flagship-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-  gap: 2rem;
-  margin-top: 3rem;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.5rem;
+  margin-bottom: 1.5rem;
 }
 
-.feature-card {
-  text-align: center;
-  padding: 2.5rem 2rem;
-  transition: all 0.3s ease;
-}
-
-.feature-card:hover {
-  transform: translateY(-10px);
-  background: rgba(255, 255, 255, 0.95);
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
-}
-
-.feature-card.highlighted {
-  border: 2px solid var(--color-dark);
-  background: rgba(15, 23, 42, 0.02);
-  transform: scale(1.05);
-  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.08);
+.flagship-card {
   position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: 2.25rem;
+  border-radius: var(--radius-xl);
+  background: linear-gradient(160deg, #15211e 0%, #0e1614 100%);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: #ffffff;
   overflow: hidden;
+  box-shadow: var(--shadow-md);
+  transition: transform var(--transition-base), box-shadow var(--transition-base), border-color var(--transition-base);
 }
 
-.feature-card.highlighted:hover {
-  transform: scale(1.08) translateY(-5px);
-  background: rgba(15, 23, 42, 0.04);
-  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.12);
+.flagship-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-lg);
+  border-color: rgba(255, 255, 255, 0.2);
 }
 
-.exclusive-badge {
-  position: absolute;
-  top: 15px;
-  right: -35px;
-  background: var(--color-dark);
-  color: #fff;
-  font-size: 0.75rem;
-  font-weight: 800;
-  padding: 5px 40px;
-  transform: rotate(45deg);
-  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
-  letter-spacing: 1px;
+.flagship-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.75rem;
 }
 
-.feature-icon {
-  margin: 0 auto 1.5rem;
-  width: 80px;
-  height: 80px;
+.flagship-icon-box {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: rgba(255, 255, 255, 0.9);
   display: flex;
   align-items: center;
   justify-content: center;
-  background: white;
-  border-radius: 20px;
-  color: var(--color-primary);
-  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.05);
-  transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  flex-shrink: 0;
 }
 
-.feature-icon :deep(img) {
-  width: 50px;
-  height: 50px;
-  object-fit: contain;
-  transition: all 0.3s ease;
+.flagship-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.36rem 0.85rem;
+  border-radius: var(--radius-full);
+  background: rgba(198, 157, 89, 0.14);
+  border: 1px solid rgba(198, 157, 89, 0.32);
+  color: #e2c58d;
+  font-family: var(--font-display);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
 }
 
-.feature-card:hover .feature-icon {
-  transform: scale(1.1) rotate(5deg);
+.flagship-body {
+  flex: 1;
 }
 
-.feature-card:hover .feature-icon :deep(img) {
-  transform: scale(1.1);
+.flagship-title {
+  font-size: 1.55rem;
+  font-weight: 800;
+  color: #ffffff;
+  margin-bottom: 0.7rem;
+  letter-spacing: -0.025em;
 }
 
-/* Base Animations */
-.icon-float {
-  animation: float 3s ease-in-out infinite;
+.flagship-desc {
+  font-size: 0.96rem;
+  color: rgba(255, 255, 255, 0.76);
+  line-height: 1.68;
+  margin: 0;
 }
 
-.icon-pulse {
-  animation: pulse-subtle 2s ease-in-out infinite;
+.flagship-footer {
+  margin-top: 1.75rem;
+  padding-top: 1.15rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.09);
 }
 
-.feature-card:hover .feature-icon :deep(svg) {
-  transform: scale(1.1);
+.flagship-location {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-family: var(--font-display);
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.78);
 }
 
-/* Path Animations */
-.path-lightning {
-  animation: lightning-flicker 1.5s infinite;
+/* Lifestyle Pillars Row */
+.pillars-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 1.25rem;
 }
 
-@keyframes float {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-5px); }
+.pillar-card {
+  display: flex;
+  flex-direction: column;
+  padding: 1.5rem;
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  box-shadow: var(--shadow-xs);
+  transition:
+    transform var(--transition-base),
+    box-shadow var(--transition-base),
+    border-color var(--transition-base);
 }
 
-@keyframes pulse-subtle {
-  0%, 100% { transform: scale(1); opacity: 1; }
-  50% { transform: scale(1.1); opacity: 0.9; }
+.pillar-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-md);
+  border-color: var(--color-border-strong);
 }
 
-@keyframes lightning-flicker {
-  0%, 100% { opacity: 1; }
-  10%, 30%, 50% { opacity: 0.8; stroke-width: 2; }
-  20%, 40% { opacity: 1; stroke-width: 1.5; }
+.pillar-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 1.15rem;
 }
 
-.highlighted .feature-icon {
-  background: var(--color-dark);
-  color: white;
+.pillar-icon-box {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--color-background);
+  border: 1px solid var(--color-border);
+  color: var(--color-text);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: border-color var(--transition-fast), background-color var(--transition-fast);
 }
 
-.feature-title {
-  font-size: 1.5rem;
+.pillar-card:hover .pillar-icon-box {
+  border-color: var(--color-border-strong);
+  background: var(--color-surface-muted);
+}
+
+.pillar-meta {
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--color-text-muted);
+  text-align: right;
+}
+
+.pillar-title {
+  font-size: 1.05rem;
   font-weight: 700;
   color: var(--color-text);
-  margin-bottom: 1rem;
+  margin-bottom: 0.5rem;
 }
 
-.feature-description {
+.pillar-desc {
+  font-size: 0.875rem;
   color: var(--color-text-secondary);
   line-height: 1.6;
-  font-size: 1rem;
+  margin: 0;
 }
 
-@media (max-width: 768px) {
-  .features-grid {
+@media (max-width: 1120px) {
+  .pillars-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (max-width: 820px) {
+  .flagship-grid {
     grid-template-columns: 1fr;
-    gap: 1.5rem;
+    gap: 1.15rem;
   }
 
-  .feature-card {
-    padding: 2rem 1.5rem;
+  .flagship-card {
+    padding: 1.75rem;
+    border-radius: var(--radius-lg);
   }
 
-  .feature-icon {
-    font-size: 3rem;
+  .flagship-title {
+    font-size: 1.35rem;
   }
 
-  .feature-title {
-    font-size: 1.25rem;
+  .pillars-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem;
   }
 }
 
-@media (max-width: 480px) {
-  .feature-card {
-    padding: 1.75rem 1.25rem;
+@media (max-width: 520px) {
+  .pillars-grid {
+    grid-template-columns: 1fr;
   }
 
-  .feature-icon {
-    font-size: 2.5rem;
-  }
-
-  .feature-title {
-    font-size: 1.125rem;
-  }
-
-  .feature-description {
-    font-size: 0.9rem;
+  .flagship-top {
+    flex-direction: column;
+    gap: 0.85rem;
   }
 }
 </style>

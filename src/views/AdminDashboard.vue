@@ -2,6 +2,8 @@
 import { ref, onMounted, reactive, computed } from 'vue';
 import { eventService } from '../services/eventService';
 import { newsService } from '../services/newsService';
+import { promoService } from '../services/promoService';
+import { storageService } from '../services/storageService';
 import { authService } from '../services/authService';
 import { useRouter } from 'vue-router';
 
@@ -9,7 +11,8 @@ const router = useRouter();
 
 const events = ref([]);
 const newsItems = ref([]);
-const activeTab = ref('events'); // 'events' or 'news'
+const promos = ref([]);
+const activeTab = ref('events'); // 'events', 'news', 'promotions'
 const isModalOpen = ref(false);
 const isEditing = ref(false);
 
@@ -25,17 +28,20 @@ const initialFormState = {
   fullDescription: '',
   gradient: 'linear-gradient(135deg, #10b981 0%, #059669 100%)',
   image: 'https://images.unsplash.com/photo-1501281668745-f7f57925c3b4?w=1200&h=600&fit=crop',
-  terms: []
+  terms: [],
+  content: ''
 };
 
 const form = reactive({ ...initialFormState });
 const newTerm = ref('');
+const selectedFile = ref(null);
 
 const isLoading = ref(false);
 
 onMounted(async () => {
   await loadEvents();
   await loadNews();
+  await loadPromos();
 });
 
 const loadNews = async () => {
@@ -51,6 +57,15 @@ const loadEvents = async () => {
   isLoading.value = true;
   try {
     events.value = await eventService.getAll();
+  } finally {
+    isLoading.value = false;
+  }
+};
+
+const loadPromos = async () => {
+  isLoading.value = true;
+  try {
+    promos.value = await promoService.getAll();
   } finally {
     isLoading.value = false;
   }
@@ -72,18 +87,26 @@ const openAddModal = () => {
   isEditing.value = false;
   Object.assign(form, initialFormState);
   form.terms = [];
+  selectedFile.value = null;
+  
+  if (activeTab.value === 'promotions') {
+    form.image = '';
+  }
+  
   isModalOpen.value = true;
 };
 
-const openEditModal = (event) => {
+const openEditModal = (item) => {
   isEditing.value = true;
-  Object.assign(form, event);
+  Object.assign(form, item);
   if (!form.terms) form.terms = [];
+  selectedFile.value = null;
   isModalOpen.value = true;
 };
 
 const closeModal = () => {
   isModalOpen.value = false;
+  selectedFile.value = null;
 };
 
 const addTerm = () => {
@@ -97,8 +120,14 @@ const removeTerm = (index) => {
   form.terms.splice(index, 1);
 };
 
-const newPhoto = ref('');
-const newVideo = ref('');
+const handleFileChange = (event) => {
+  const file = event.target.files[0];
+  if (file) {
+    selectedFile.value = file;
+    // Create local preview URL
+    form.image = URL.createObjectURL(file);
+  }
+};
 
 const handleDelete = async (id) => {
   if (confirm('Are you sure you want to delete this?')) {
@@ -107,9 +136,12 @@ const handleDelete = async (id) => {
       if (activeTab.value === 'events') {
         await eventService.delete(id);
         await loadEvents();
-      } else {
+      } else if (activeTab.value === 'news') {
         await newsService.delete(id);
         await loadNews();
+      } else {
+        await promoService.delete(id);
+        await loadPromos();
       }
     } catch (error) {
       alert('Error deleting: ' + error.message);
@@ -122,12 +154,23 @@ const handleDelete = async (id) => {
 const handleSave = async () => {
   try {
     isLoading.value = true;
+    
+    // Upload file if selected
+    if (selectedFile.value) {
+      const folder = activeTab.value;
+      const publicUrl = await storageService.uploadImage(selectedFile.value, folder);
+      form.image = publicUrl;
+    }
+
     if (activeTab.value === 'events') {
       await eventService.save({ ...form });
       await loadEvents();
-    } else {
+    } else if (activeTab.value === 'news') {
       await newsService.save({ ...form });
       await loadNews();
+    } else {
+      await promoService.save({ ...form });
+      await loadPromos();
     }
     closeModal();
   } catch (error) {
@@ -164,9 +207,9 @@ const handleLogout = async () => {
 <template>
   <div class="admin-dashboard">
     <header class="admin-header">
-      <h1>{{ activeTab === 'events' ? 'Events Management' : 'News Management' }}</h1>
+      <h1>{{ activeTab === 'events' ? 'Events Management' : activeTab === 'news' ? 'News Management' : 'Promotions Management' }}</h1>
       <div class="header-actions">
-        <button @click="openAddModal" class="btn btn-primary">Add New {{ activeTab === 'events' ? 'Event' : 'News' }}</button>
+        <button @click="openAddModal" class="btn btn-primary">Add New {{ activeTab === 'events' ? 'Event' : activeTab === 'news' ? 'News' : 'Promotion' }}</button>
         <button v-if="activeTab === 'events'" @click="handleReset" class="btn btn-secondary">Reset to Default</button>
         <button @click="handleLogout" class="btn btn-outline">Logout</button>
       </div>
@@ -185,12 +228,18 @@ const handleLogout = async () => {
       >
         News
       </button>
+      <button 
+        :class="['tab-btn', { active: activeTab === 'promotions' }]" 
+        @click="activeTab = 'promotions'"
+      >
+        Promotions
+      </button>
     </div>
 
     <div class="stats-grid">
       <div class="stat-card">
-        <h3>Total {{ activeTab === 'events' ? 'Events' : 'News' }}</h3>
-        <p class="stat-value">{{ activeTab === 'events' ? events.length : newsItems.length }}</p>
+        <h3>Total {{ activeTab === 'events' ? 'Events' : activeTab === 'news' ? 'News' : 'Promotions' }}</h3>
+        <p class="stat-value">{{ activeTab === 'events' ? events.length : activeTab === 'news' ? newsItems.length : promos.length }}</p>
       </div>
     </div>
 
@@ -204,10 +253,16 @@ const handleLogout = async () => {
             <th>Date</th>
             <th>Actions</th>
           </tr>
-          <tr v-else>
+          <tr v-else-if="activeTab === 'news'">
             <th>ID</th>
             <th>Title</th>
             <th>Published Date</th>
+            <th>Actions</th>
+          </tr>
+          <tr v-else>
+            <th>ID</th>
+            <th>Title</th>
+            <th>Image</th>
             <th>Actions</th>
           </tr>
         </thead>
@@ -226,7 +281,7 @@ const handleLogout = async () => {
               </td>
             </tr>
           </template>
-          <template v-else>
+          <template v-else-if="activeTab === 'news'">
             <tr v-for="news in newsItems" :key="news.id">
               <td>#{{ news.id }}</td>
               <td><strong>{{ news.title }}</strong></td>
@@ -239,6 +294,19 @@ const handleLogout = async () => {
               </td>
             </tr>
           </template>
+          <template v-else>
+            <tr v-for="promo in promos" :key="promo.id">
+              <td>#{{ promo.id }}</td>
+              <td><strong>{{ promo.title }}</strong></td>
+              <td><img :src="promo.image" alt="Promo" style="height: 40px; border-radius: 4px;" /></td>
+              <td>
+                <div class="table-actions">
+                  <button @click="openEditModal(promo)" class="btn-icon">Edit</button>
+                  <button @click="handleDelete(promo.id)" class="btn-icon delete">Delete</button>
+                </div>
+              </td>
+            </tr>
+          </template>
         </tbody>
       </table>
     </div>
@@ -247,7 +315,7 @@ const handleLogout = async () => {
     <div v-if="isModalOpen" class="modal-overlay">
       <div class="modal-content">
         <header class="modal-header">
-          <h2>{{ isEditing ? 'Edit' : 'Add New' }} {{ activeTab === 'events' ? 'Event' : 'News' }}</h2>
+          <h2>{{ isEditing ? 'Edit' : 'Add New' }} {{ activeTab === 'events' ? 'Event' : activeTab === 'news' ? 'News' : 'Promotion' }}</h2>
           <button @click="closeModal" class="btn-close">&times;</button>
         </header>
         
@@ -282,8 +350,10 @@ const handleLogout = async () => {
               <input v-model="form.location" type="text" placeholder="e.g. Atrium Utama">
             </div>
             <div class="form-group">
-              <label>Image URL</label>
-              <input v-model="form.image" type="url">
+              <label>Image Upload</label>
+              <input type="file" accept="image/*" @change="handleFileChange">
+              <input v-model="form.image" type="url" placeholder="Or enter URL" style="margin-top: 0.5rem;">
+              <img v-if="form.image" :src="form.image" alt="Preview" style="height: 60px; object-fit: contain; margin-top: 0.5rem; border-radius: 8px;">
             </div>
             
             <div class="form-group full-width">
@@ -306,7 +376,7 @@ const handleLogout = async () => {
             </div>
           </div>
 
-          <div v-else class="form-grid">
+          <div v-else-if="activeTab === 'news'" class="form-grid">
             <div class="form-group full-width">
               <label>News Title</label>
               <input v-model="form.title" type="text" required placeholder="e.g. Pembukaan Tenant Baru">
@@ -316,8 +386,10 @@ const handleLogout = async () => {
               <input v-model="form.date" type="date" required>
             </div>
             <div class="form-group">
-              <label>Image URL</label>
-              <input v-model="form.image" type="url" placeholder="https://...">
+              <label>Image Upload</label>
+              <input type="file" accept="image/*" @change="handleFileChange">
+              <input v-model="form.image" type="url" placeholder="Or enter URL" style="margin-top: 0.5rem;">
+              <img v-if="form.image" :src="form.image" alt="Preview" style="height: 60px; object-fit: contain; margin-top: 0.5rem; border-radius: 8px;">
             </div>
             <div class="form-group full-width">
               <label>Content</label>
@@ -325,9 +397,22 @@ const handleLogout = async () => {
             </div>
           </div>
 
+          <div v-else class="form-grid">
+            <div class="form-group full-width">
+              <label>Promotion Title</label>
+              <input v-model="form.title" type="text" required placeholder="e.g. Promo Merdeka">
+            </div>
+            <div class="form-group full-width">
+              <label>Image Upload</label>
+              <input type="file" accept="image/*" @change="handleFileChange">
+              <input v-model="form.image" type="url" placeholder="Or enter URL" style="margin-top: 0.5rem;">
+              <img v-if="form.image" :src="form.image" alt="Preview" style="height: 100px; object-fit: contain; margin-top: 0.5rem; border-radius: 8px;">
+            </div>
+          </div>
+
           <footer class="form-actions">
             <button type="button" @click="closeModal" class="btn btn-secondary">Cancel</button>
-            <button type="submit" class="btn btn-primary">{{ isEditing ? 'Update' : 'Create' }}</button>
+            <button type="submit" class="btn btn-primary" :disabled="isLoading">{{ isEditing ? 'Update' : 'Create' }} <span v-if="isLoading">...</span></button>
           </footer>
         </form>
       </div>

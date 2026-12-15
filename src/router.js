@@ -38,7 +38,7 @@ const routes = [
     path: '/admin',
     name: 'AdminDashboard',
     component: AdminDashboard,
-    meta: { layout: 'AdminLayout', requiresAuth: false }
+    meta: { layout: 'AdminLayout', requiresAuth: true }
   }
 ]
 
@@ -55,8 +55,19 @@ const router = createRouter({
 })
 
 // Navigation Guard
-router.beforeEach((to, from, next) => {
-  next();
+router.beforeEach(async (to, from, next) => {
+  const requiresAuth = to.matched.some(record => record.meta.requiresAuth);
+  
+  if (requiresAuth) {
+    const session = await authService.getSession();
+    if (!session) {
+      next('/login');
+    } else {
+      next();
+    }
+  } else {
+    next();
+  }
 });
 
 export default router

@@ -1,171 +1,295 @@
 <script setup>
-import { ref } from "vue";
+import { ref, computed } from 'vue';
 
-const storesByFloor = ref([
+const storesByFloor = [
   {
-    floor: "Ground Floor",
+    id: 'ground',
+    floor: 'Ground Floor',
+    shortLabel: 'Ground',
     stores: [
       {
-        name: "Yoshinoya",
-        category: "Japanese Food Restaurant",
-        logo: "/logo/yoshinoya.png",
-        hours: "Setiap Hari | 10.00 - 22.00",
+        name: 'Yoshinoya',
+        category: 'Japanese Food Restaurant',
+        logo: '/logo/yoshinoya.png',
+        hours: 'Setiap Hari | 10.00 - 22.00',
       },
       {
-        name: "Solaria",
-        category: "Indonesian Food Restaurant",
-        logo: "/logo/solaria.png",
-        hours: "Setiap Hari | 08.00 - 22.00",
+        name: 'Solaria',
+        category: 'Indonesian Food Restaurant',
+        logo: '/logo/solaria.png',
+        hours: 'Setiap Hari | 08.00 - 22.00',
       },
       {
-        name: "Fore Coffee",
-        category: "Coffee & Beverages",
-        logo: "/logo/fore-sg.png",
-        hours: "Setiap Hari | 08.00 - 23.00",
+        name: 'Fore Coffee',
+        category: 'Coffee & Beverages',
+        logo: '/logo/fore-sg.png',
+        hours: 'Setiap Hari | 08.00 - 23.00',
       },
       {
-        name: "Coffee Agam",
-        category: "Coffee & Beverages",
-        logo: "/logo/agam web.png",
-        hours: "Setiap Hari | 09.00 - 22.00",
+        name: 'Coffee Agam',
+        category: 'Coffee & Beverages',
+        logo: '/logo/agam web.png',
+        hours: 'Setiap Hari | 09.00 - 22.00',
       },
       {
-        name: "Pisang Goreng Madu Bu Nanik",
-        category: "Snacks & Desserts",
-        logo: "/logo/Logo PGM PNG.png",
-        hours: "Setiap Hari | 07.00 - 22.00",
+        name: 'Pisang Goreng Madu Bu Nanik',
+        category: 'Snacks & Desserts',
+        logo: '/logo/Logo PGM PNG.png',
+        hours: 'Setiap Hari | 07.00 - 22.00',
       },
       {
-        name: "Paparonz Pizza",
-        category: "Italian Food Restaurant",
-        logo: "/logo/paparonz.png",
-        hours: "Setiap Hari | 10.00 - 22.00",
+        name: 'Paparonz Pizza',
+        category: 'Italian Food Restaurant',
+        logo: '/logo/paparonz.png',
+        hours: 'Setiap Hari | 10.00 - 22.00',
       },
     ],
   },
   {
-    floor: "Floor 1",
+    id: 'floor-1',
+    floor: 'Floor 1',
+    shortLabel: 'Floor 1',
     stores: [
       {
-        name: "Sate Malibu",
-        category: "Indonesian Food Restaurant",
-        logo: "/logo/Sate Malibu Tegal.png",
-        hours: "Setiap Hari | 10.00 - 22.00",
+        name: 'Sate Malibu',
+        category: 'Indonesian Food Restaurant',
+        logo: '/logo/Sate Malibu Tegal.png',
+        hours: 'Setiap Hari | 10.00 - 22.00',
       },
       {
-        name: "Kiddie Crabs",
-        category: "Playground",
-        logo: "/logo/logo Kiddie Crab.png",
-        hours: "Setiap Hari | 10.00 - 22.00",
+        name: 'Kiddie Crabs',
+        category: 'Playground',
+        logo: '/logo/logo Kiddie Crab.png',
+        hours: 'Setiap Hari | 10.00 - 22.00',
       },
       {
-        name: "Gemilang Edukasi Indonesia (GEI)",
-        category: "Education",
-        logo: "/logo/Gemilang.png",
-        hours: "Setiap Hari | 10.00 - 22.00",
+        name: 'Gemilang Edukasi Indonesia (GEI)',
+        category: 'Education',
+        logo: '/logo/Gemilang.png',
+        hours: 'Setiap Hari | 10.00 - 22.00',
       },
       {
-        name: "Gereja GBI",
-        category: "Community",
-        logo: "/logo/Logo GBI new.png",
-        hours: "Minggu | 09.00 - 15.00",
+        name: 'Gereja GBI',
+        category: 'Community',
+        logo: '/logo/Logo GBI new.png',
+        hours: 'Minggu | 09.00 - 15.00',
       },
       {
-        name: "Bakso Abang",
-        category: "Indonesian Food Restaurant",
-        logo: "/logo/bakso abang web.png",
-        hours: "Setiap Hari | 10.00 - 22.00",
+        name: 'Bakso Abang',
+        category: 'Indonesian Food Restaurant',
+        logo: '/logo/bakso abang web.png',
+        hours: 'Setiap Hari | 10.00 - 22.00',
       },
       {
-        name: "Bakmie Now",
-        category: "Noodles Restaurant",
-        logo: "/logo/Bakmi Now Logo.png",
-        hours: "Setiap Hari | 10.00 - 22.00",
+        name: 'Bakmie Now',
+        category: 'Noodles Restaurant',
+        logo: '/logo/Bakmi Now Logo.png',
+        hours: 'Setiap Hari | 10.00 - 22.00',
       },
       {
-        name: "Dapur Biranda",
-        category: "Indonesian Food Restaurant",
-        logo: "/logo/Dapur Biranda.png",
-        hours: "Setiap Hari | 10.00 - 22.00",
+        name: 'Dapur Biranda',
+        category: 'Indonesian Food Restaurant',
+        logo: '/logo/Dapur Biranda.png',
+        hours: 'Setiap Hari | 10.00 - 22.00',
       },
       {
-        name: "Street Sushi",
-        category: "Japanese Food Restaurant",
-        logo: "/logo/Street Sushi.png",
-        hours: "Setiap Hari | 10.00 - 22.00",
+        name: 'Street Sushi',
+        category: 'Japanese Food Restaurant',
+        logo: '/logo/Street Sushi.png',
+        hours: 'Setiap Hari | 10.00 - 22.00',
       },
       {
-        name: "Ayam Berkah",
-        category: "Indonesian Food Restaurant",
-        logo: "/logo/AyBer Signature.png",
-        hours: "Setiap Hari | 10.00 - 22.00",
+        name: 'Ayam Berkah',
+        category: 'Indonesian Food Restaurant',
+        logo: '/logo/AyBer Signature.png',
+        hours: 'Setiap Hari | 10.00 - 22.00',
       },
       {
-        name: "Teh Kotjok",
-        category: "Beverages",
-        logo: "/logo/teh kotjok.png",
-        hours: "Setiap Hari | 10.00 - 22.00",
+        name: 'Teh Kotjok',
+        category: 'Beverages',
+        logo: '/logo/teh kotjok.png',
+        hours: 'Setiap Hari | 10.00 - 22.00',
       },
     ],
   },
   {
-    floor: "Floor 2",
+    id: 'floor-2',
+    floor: 'Floor 2',
+    shortLabel: 'Floor 2',
     stores: [
       {
-        name: "Anytime Fitness",
-        category: "Gym & Fitness",
-        logo: "/logo/Anytime-Fitness-logowhite.png",
-        hours: "Setiap Hari | 24 Jam",
+        name: 'Anytime Fitness',
+        category: 'Gym & Fitness',
+        logo: '/logo/Anytime-Fitness-logowhite.png',
+        hours: 'Setiap Hari | 24 Jam',
+        darkLogo: true,
       },
       {
-        name: "Outbreak",
-        category: "Entertainment",
-        logo: "/logo/Outbreak 1.jpg",
-        hours: "Setiap Hari | 12.00 - 03.00",
+        name: 'Outbreak',
+        category: 'Entertainment',
+        logo: '/logo/Outbreak 1.jpg',
+        hours: 'Setiap Hari | 12.00 - 03.00',
+        darkLogo: true,
       },
-      { name: "Tomlex", category: "Bar & lounge", logo: "/logo/tomlex.png", hours: "Senin - Sabtu | 11.00 - 03.00 " },
+      {
+        name: 'Tomlex',
+        category: 'Bar & Lounge',
+        logo: '/logo/tomlex.png',
+        hours: 'Senin - Sabtu | 11.00 - 03.00',
+        darkLogo: true,
+      },
     ],
   },
   {
-    floor: "Floor 3",
+    id: 'floor-3',
+    floor: 'Floor 3 · Rooftop',
+    shortLabel: 'Rooftop',
     stores: [
       {
-        name: "Padeleon",
-        category: "Sports & Recreation",
-        logo: "/logo/Padeleon.png",
+        name: 'Padeleon',
+        category: 'Sports & Recreation',
+        logo: '/logo/Padeleon.png',
         comingSoon: false,
-        hours: "Setiap Hari | 06.00 - 23.00",
+        hours: 'Setiap Hari | 06.00 - 23.00',
+        darkLogo: true,
       },
     ],
   },
-]);
+];
+
+const selectedFloor = ref('all');
+const searchQuery = ref('');
+
+const totalCount = storesByFloor.reduce((sum, f) => sum + f.stores.length, 0);
+
+const floorTabs = [
+  { id: 'all', label: 'All Floors', count: totalCount },
+  ...storesByFloor.map((f) => ({
+    id: f.id,
+    label: f.shortLabel,
+    count: f.stores.length,
+  })),
+];
+
+const filteredGroups = computed(() => {
+  const q = searchQuery.value.trim().toLowerCase();
+
+  return storesByFloor
+    .filter((group) => selectedFloor.value === 'all' || group.id === selectedFloor.value)
+    .map((group) => ({
+      ...group,
+      stores: q
+        ? group.stores.filter(
+            (s) =>
+              s.name.toLowerCase().includes(q) ||
+              s.category.toLowerCase().includes(q)
+          )
+        : group.stores,
+    }))
+    .filter((group) => group.stores.length > 0);
+});
+
+const selectFloor = (floorId, event) => {
+  selectedFloor.value = floorId;
+  event?.currentTarget?.scrollIntoView?.({
+    behavior: 'smooth',
+    inline: 'center',
+    block: 'nearest',
+  });
+};
+
+const resetFilters = () => {
+  selectedFloor.value = 'all';
+  searchQuery.value = '';
+};
+
+const parseHours = (hoursStr) => {
+  if (!hoursStr) return { day: '', time: '' };
+  if (hoursStr.includes('|')) {
+    const [day, time] = hoursStr.split('|');
+    return { day: day.trim(), time: time.trim() };
+  }
+  return { day: hoursStr.trim(), time: '' };
+};
 </script>
 
 <template>
   <section id="stores" class="stores-section section">
     <div class="container">
       <div class="section-header text-center">
-        <h2 class="text-gradient">Our Tenants</h2>
-        <p>Berbagai tenant pilihan di setiap lantai JTown Mall</p>
+        <span class="section-eyebrow">Tenant Directory</span>
+        <h2>Our Tenants</h2>
+        <p>Temukan beragam tenant kuliner, kopi, kebugaran, dan hiburan di setiap lantai JTown Mall</p>
       </div>
 
-      <div class="floors-container">
+      <!-- Filter Bar: Floor Tabs + Search -->
+      <div class="directory-controls">
+        <div class="floor-tabs" role="tablist" aria-label="Filter berdasarkan lantai">
+          <button
+            v-for="tab in floorTabs"
+            :key="tab.id"
+            type="button"
+            role="tab"
+            class="floor-tab"
+            :class="{ active: selectedFloor === tab.id }"
+            :aria-selected="selectedFloor === tab.id"
+            @click="selectFloor(tab.id, $event)"
+          >
+            <span>{{ tab.label }}</span>
+            <span class="floor-tab-count">{{ tab.count }}</span>
+          </button>
+        </div>
+
+        <div class="search-box">
+          <svg class="search-icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="8"/>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+          </svg>
+          <input
+            v-model="searchQuery"
+            type="search"
+            class="search-input"
+            placeholder="Cari tenant atau kategori..."
+            aria-label="Cari tenant atau kategori"
+          />
+          <button
+            v-if="searchQuery"
+            type="button"
+            class="search-clear"
+            aria-label="Hapus pencarian"
+            @click="searchQuery = ''"
+          >
+            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="18" y1="6" x2="6" y2="18"/>
+              <line x1="6" y1="6" x2="18" y2="18"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Floors & Tenants List -->
+      <div v-if="filteredGroups.length > 0" class="floors-container">
         <div
-          v-for="(floorData, index) in storesByFloor"
-          :key="index"
-          class="floor-section"
+          v-for="floorData in filteredGroups"
+          :key="floorData.id"
+          class="floor-group"
         >
-          <div class="floor-header">
+          <div class="floor-divider">
             <h3 class="floor-title">{{ floorData.floor }}</h3>
+            <span class="floor-count">{{ floorData.stores.length }} Tenant</span>
           </div>
+
           <div class="stores-grid">
-            <div
+            <article
               v-for="(store, storeIndex) in floorData.stores"
               :key="storeIndex"
-              class="store-card glass-card"
+              class="store-card"
               :class="{ 'coming-soon': store.comingSoon }"
             >
-              <div class="store-logo-container">
+              <div
+                class="store-logo-stage"
+                :class="{ 'store-logo-stage--dark': store.darkLogo }"
+              >
                 <img
                   :src="store.logo"
                   :alt="store.name"
@@ -174,20 +298,40 @@ const storesByFloor = ref([
                   decoding="async"
                 />
               </div>
+
               <div class="store-info">
-                <div class="store-name">{{ store.name }}</div>
-                <div class="store-category">{{ store.category }}</div>
-                <div class="store-hours" v-if="store.hours">
-                  <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
-                  {{ store.hours }}
+                <span class="store-category">{{ store.category }}</span>
+                <h4 class="store-name">{{ store.name }}</h4>
+
+                <div v-if="store.hours" class="store-hours">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="12" cy="12" r="10"/>
+                    <polyline points="12 6 12 12 16 14"/>
+                  </svg>
+                  <span class="hours-text">
+                    <span>{{ parseHours(store.hours).day }}</span>
+                    <template v-if="parseHours(store.hours).time">
+                      <span class="hours-sep">&middot;</span>
+                      <strong>{{ parseHours(store.hours).time }}</strong>
+                    </template>
+                  </span>
                 </div>
               </div>
-              <div v-if="store.comingSoon" class="coming-soon-badge">
+
+              <span v-if="store.comingSoon" class="coming-soon-badge">
                 Coming Soon
-              </div>
-            </div>
+              </span>
+            </article>
           </div>
         </div>
+      </div>
+
+      <!-- Empty Search State -->
+      <div v-else class="stores-empty">
+        <p>Tenant "{{ searchQuery }}" tidak ditemukan pada lantai yang dipilih.</p>
+        <button type="button" class="btn btn-secondary" @click="resetFilters">
+          Tampilkan Semua Tenant
+        </button>
       </div>
     </div>
   </section>
@@ -195,212 +339,412 @@ const storesByFloor = ref([
 
 <style scoped>
 .stores-section {
-  padding: 100px 0;
-  background: transparent;
+  background: var(--color-surface);
+  border-bottom: 1px solid var(--color-border);
 }
 
+/* Directory Filter Controls */
+.directory-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem;
+  margin-bottom: 2.75rem;
+  flex-wrap: wrap;
+}
+
+.floor-tabs {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.35rem;
+  background: var(--color-surface-muted);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-full);
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x proximity;
+  -webkit-overflow-scrolling: touch;
+  max-width: 100%;
+  scrollbar-width: none;
+}
+
+.floor-tabs::-webkit-scrollbar {
+  display: none;
+}
+
+.floor-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-height: 38px;
+  padding: 0.55rem 1.05rem;
+  border: none;
+  border-radius: var(--radius-full);
+  background: transparent;
+  color: var(--color-text-secondary);
+  font-family: var(--font-display);
+  font-size: 0.85rem;
+  font-weight: 600;
+  white-space: nowrap;
+  scroll-snap-align: center;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.floor-tab:hover {
+  color: var(--color-text);
+}
+
+.floor-tab.active {
+  background: var(--color-dark);
+  color: #ffffff;
+  box-shadow: var(--shadow-xs);
+}
+
+.floor-tab-count {
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 0.1rem 0.45rem;
+  border-radius: var(--radius-full);
+  background: rgba(15, 23, 21, 0.08);
+  color: var(--color-text-secondary);
+}
+
+.floor-tab.active .floor-tab-count {
+  background: rgba(52, 211, 153, 0.22);
+  color: #6ee7b7;
+}
+
+.search-box {
+  position: relative;
+  width: 280px;
+  max-width: 100%;
+}
+
+.search-icon {
+  position: absolute;
+  left: 0.95rem;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--color-text-muted);
+  pointer-events: none;
+}
+
+.search-input {
+  width: 100%;
+  padding: 0.68rem 2.25rem 0.68rem 2.55rem;
+  border-radius: var(--radius-full);
+  border: 1px solid var(--color-border-strong);
+  background: var(--color-background);
+  color: var(--color-text);
+  font-size: 0.88rem;
+  transition: border-color var(--transition-fast), background-color var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.search-input::placeholder {
+  color: var(--color-text-muted);
+}
+
+.search-input:focus {
+  outline: none;
+  border-color: var(--color-primary);
+  background: #ffffff;
+  box-shadow: 0 0 0 3px var(--color-primary-soft);
+}
+
+.search-clear {
+  position: absolute;
+  right: 0.3rem;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 36px;
+  height: 36px;
+  border: none;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--color-text-secondary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.search-clear:hover {
+  background: rgba(15, 23, 21, 0.08);
+  color: var(--color-text);
+}
+
+/* Floor Groups */
 .floors-container {
-  margin-top: 3rem;
   display: flex;
   flex-direction: column;
-  gap: 4rem;
+  gap: 3.25rem;
 }
 
-.floor-section {
-  width: 100%;
-}
-
-.floor-header {
-  margin-bottom: 2rem;
-  padding: 1.5rem 2rem;
-  background: rgba(16, 185, 129, 0.15);
-  border-left: 4px solid var(--color-emerald);
-  border-radius: 12px;
-  backdrop-filter: blur(10px);
-  box-shadow: 0 4px 12px rgba(5, 150, 105, 0.1);
+.floor-divider {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-bottom: 0.9rem;
+  margin-bottom: 1.5rem;
+  border-bottom: 1px solid var(--color-border);
 }
 
 .floor-title {
-  font-size: 2rem;
+  font-size: 1.35rem;
   font-weight: 800;
   color: var(--color-text);
-  margin: 0;
-  text-transform: uppercase;
-  letter-spacing: 2px;
+  letter-spacing: -0.02em;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
 }
 
+.floor-title::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--color-primary);
+}
+
+.floor-count {
+  font-family: var(--font-display);
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--color-text-muted);
+  background: var(--color-surface-muted);
+  padding: 0.3rem 0.75rem;
+  border-radius: var(--radius-full);
+}
+
+/* Tenant Grid & Card */
 .stores-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-  gap: 2rem;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.25rem;
 }
 
 .store-card {
-  text-align: center;
-  padding: 2rem 1.5rem;
-  cursor: pointer;
-  transition: all 0.3s ease;
   position: relative;
+  display: flex;
+  flex-direction: column;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  transition:
+    transform var(--transition-base),
+    box-shadow var(--transition-base),
+    border-color var(--transition-base);
+}
+
+.store-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-md);
+  border-color: var(--color-primary-border);
+}
+
+.store-logo-stage {
+  height: 118px;
+  padding: 1.15rem 1.5rem;
+  background: #faf9f6;
+  border-bottom: 1px solid var(--color-border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.store-logo-stage--dark {
+  background: #0a0d0c;
+  border-bottom-color: rgba(255, 255, 255, 0.08);
+}
+
+.store-logo {
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  transition: transform 0.38s var(--ease-out);
+}
+
+.store-card:hover .store-logo {
+  transform: scale(1.06);
+}
+
+.store-info {
+  padding: 1.1rem 1.15rem 1.2rem;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+}
+
+.store-category {
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--color-primary);
+  letter-spacing: 0.03em;
+  margin-bottom: 0.3rem;
+}
+
+.store-name {
+  font-size: 1.02rem;
+  font-weight: 700;
+  color: var(--color-text);
+  line-height: 1.32;
+  margin-bottom: 0.85rem;
+}
+
+.store-hours {
+  margin-top: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.78rem;
+  color: var(--color-text-secondary);
+  background: var(--color-background);
+  border: 1px solid var(--color-border);
+  padding: 0.4rem 0.65rem;
+  border-radius: var(--radius-sm);
+  width: fit-content;
+  max-width: 100%;
+}
+
+.store-hours svg {
+  color: var(--color-primary);
+  flex-shrink: 0;
+}
+
+.hours-text {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem;
+  line-height: 1.35;
+}
+
+.hours-text strong {
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+.hours-sep {
+  opacity: 0.5;
+}
+
+.coming-soon-badge {
+  position: absolute;
+  top: 0.75rem;
+  right: 0.75rem;
+  padding: 0.28rem 0.65rem;
+  border-radius: var(--radius-full);
+  background: var(--color-primary);
+  color: #ffffff;
+  font-family: var(--font-display);
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.stores-empty {
+  text-align: center;
+  padding: 3.5rem 1.5rem;
+  border-radius: var(--radius-lg);
+  background: var(--color-background);
+  border: 1px dashed var(--color-border-strong);
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: 1rem;
 }
 
-.store-card:hover {
-  transform: translateY(-8px);
-  background: rgba(255, 255, 255, 0.95);
-  box-shadow:
-    0 10px 30px rgba(0, 0, 0, 0.15),
-    0 0 20px rgba(16, 185, 129, 0.2);
-  border-color: rgba(16, 185, 129, 0.3);
+.stores-empty p {
+  margin: 0;
+  font-size: 0.95rem;
 }
 
-.store-card.coming-soon {
-  opacity: 0.8;
-  border: 2px dashed rgba(16, 185, 129, 0.5);
+@media (max-width: 1120px) {
+  .stores-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
 }
 
-.store-logo-container {
-  width: 150px;
-  height: 80px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: white;
-  border-radius: 12px;
-  padding: 0.5rem;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
-  overflow: hidden;
-}
+@media (max-width: 820px) {
+  .directory-controls {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.9rem;
+    margin-bottom: 2rem;
+  }
 
-.store-logo {
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-}
+  .floor-tab {
+    min-height: 44px;
+    padding: 0.6rem 1.1rem;
+  }
 
-.store-info {
-  width: 100%;
-}
+  .search-box {
+    width: 100%;
+  }
 
-.store-name {
-  font-size: 1.25rem;
-  font-weight: 700;
-  color: var(--color-text);
-  margin-bottom: 0.5rem;
-  line-height: 1.3;
-}
-
-.store-category {
-  font-size: 0.875rem;
-  color: var(--color-text-secondary);
-  font-weight: 500;
-  text-transform: uppercase;
-  letter-spacing: 1px;
-  margin-bottom: 0.5rem;
-}
-
-.store-hours {
-  display: flex;
-  align-items: center; /* keep centered if 1 line, or flex-start if we want top align. let's use center */
-  justify-content: center;
-  gap: 0.4rem;
-  font-size: 0.85rem;
-  color: var(--color-emerald);
-  font-weight: 600;
-  background: rgba(16, 185, 129, 0.1);
-  padding: 0.4rem 0.8rem;
-  border-radius: 12px;
-  width: fit-content;
-  max-width: 100%;
-  margin: 0 auto;
-  text-align: center;
-  line-height: 1.4;
-  word-break: break-word;
-}
-
-.store-hours svg {
-  flex-shrink: 0;
-}
-
-.coming-soon-badge {
-  margin-top: 0.5rem;
-  display: inline-block;
-  padding: 0.4rem 1.2rem;
-  background: linear-gradient(135deg, #10b981 0%, #14b8a6 100%);
-  color: white;
-  border-radius: 50px;
-  font-size: 0.75rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 1px;
-  box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3);
-}
-
-@media (max-width: 768px) {
-  .stores-section {
-    padding: 60px 0;
+  .search-input {
+    min-height: 46px;
+    font-size: 1rem;
+    padding: 0.72rem 2.75rem 0.72rem 2.65rem;
   }
 
   .stores-grid {
-    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
-    gap: 1.5rem;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.9rem;
   }
 
-  .floor-title {
-    font-size: 1.5rem;
+  .store-logo-stage {
+    height: 96px;
+    padding: 0.9rem 1rem;
   }
 
-  .floor-header {
-    padding: 1rem 1.5rem;
+  .store-info {
+    padding: 0.9rem;
   }
 
   .store-name {
-    font-size: 1.125rem;
+    font-size: 0.94rem;
+    margin-bottom: 0.65rem;
   }
 
-  .store-logo-container {
-    width: 130px;
-    height: 70px;
+  .store-hours {
+    font-size: 0.73rem;
+    padding: 0.32rem 0.55rem;
   }
 }
 
-@media (max-width: 480px) {
-  .stores-section {
-    padding: 40px 0;
-  }
-
+@media (max-width: 460px) {
   .stores-grid {
     grid-template-columns: 1fr;
-    gap: 1.25rem;
-  }
-
-  .floor-title {
-    font-size: 1.25rem;
-    letter-spacing: 1px;
-  }
-
-  .floor-header {
-    padding: 0.875rem 1.25rem;
-    margin-bottom: 1.5rem;
   }
 
   .store-card {
-    padding: 1.5rem 1.25rem;
+    flex-direction: row;
+    align-items: stretch;
   }
 
-  .store-name {
-    font-size: 1rem;
+  .store-logo-stage {
+    width: 112px;
+    height: auto;
+    min-height: 96px;
+    flex-shrink: 0;
+    border-bottom: none;
+    border-right: 1px solid var(--color-border);
+    padding: 0.75rem;
   }
 
-  .store-category {
-    font-size: 0.8rem;
-  }
-
-  .store-logo-container {
-    width: 120px;
-    height: 65px;
+  .store-logo-stage--dark {
+    border-right-color: rgba(255, 255, 255, 0.08);
   }
 }
 </style>
