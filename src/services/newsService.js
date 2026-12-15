@@ -1,83 +1,69 @@
-import { supabase } from './supabaseClient';
+import { isSheetsConfigured, sheetsGet, sheetsPost } from './sheetsClient';
 
-const mapFromDB = (news) => {
+const normalizeNews = (news) => {
   if (!news) return null;
   return {
     id: news.id,
-    title: news.title,
-    content: news.content,
-    image: news.image_url,
-    date: news.published_date || news.created_at,
-    createdAt: news.created_at
-  };
-};
-
-const mapToDB = (news) => {
-  return {
-    title: news.title,
-    content: news.content,
-    image_url: news.image,
-    published_date: news.date || new Date().toISOString()
+    title: news.title || '',
+    content: news.content || '',
+    image: news.image || news.image_url || '',
+    date: news.date || news.published_date || news.createdAt || '',
+    createdAt: news.createdAt || news.created_at || '',
   };
 };
 
 export const newsService = {
   async getAll() {
-    const { data: news, error } = await supabase
-      .from('news')
-      .select('*')
-      .order('published_date', { ascending: false });
-
-    if (error) {
-      console.error('Error fetching news:', error);
+    if (!isSheetsConfigured()) {
       return [];
     }
-    return news.map(mapFromDB);
+
+    try {
+      const news = await sheetsGet('news');
+      if (!Array.isArray(news)) return [];
+      return news
+        .map(normalizeNews)
+        .sort((a, b) => new Date(b.date || 0) - new Date(a.date || 0));
+    } catch (error) {
+      console.error('Error fetching news from Google Sheets:', error);
+      return [];
+    }
   },
 
   async getById(id) {
-    const { data, error } = await supabase
-      .from('news')
-      .select('*')
-      .eq('id', id)
-      .single();
-    
-    if (error) {
+    if (!isSheetsConfigured()) {
+      return null;
+    }
+
+    try {
+      const item = await sheetsGet('news', id);
+      return normalizeNews(item);
+    } catch (error) {
       console.error('Error fetching news by id:', error);
       return null;
     }
-    return mapFromDB(data);
   },
 
   async save(newsItem) {
-    const isNew = !newsItem.id;
-    const newsData = mapToDB(newsItem);
-
-    if (isNew) {
-      const { data, error } = await supabase
-        .from('news')
-        .insert([newsData])
-        .select()
-        .single();
-      if (error) throw error;
-      return mapFromDB(data);
-    } else {
-      const { data, error } = await supabase
-        .from('news')
-        .update(newsData)
-        .eq('id', newsItem.id)
-        .select()
-        .single();
-      if (error) throw error;
-      return mapFromDB(data);
-    }
+    const result = await sheetsPost({
+      action: 'save',
+      resource: 'news',
+      data: {
+        id: newsItem.id,
+        title: newsItem.title,
+        content: newsItem.content,
+        image: newsItem.image,
+        date: newsItem.date || new Date().toISOString(),
+      },
+    });
+    return normalizeNews(result.data);
   },
 
   async delete(id) {
-    const { error } = await supabase
-      .from('news')
-      .delete()
-      .eq('id', id);
-    if (error) throw error;
-  }
+    await sheetsPost({
+      action: 'delete',
+      resource: 'news',
+      id,
+    });
+  },
 };

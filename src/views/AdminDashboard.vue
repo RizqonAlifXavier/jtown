@@ -181,10 +181,10 @@ const handleSave = async () => {
 };
 
 const handleReset = async () => {
-  if (confirm('Reset all events to original defaults? This will add any missing default events to Supabase.')) {
+  if (confirm('Isi ulang event bawaan ke Google Sheets? (Hanya berjalan jika sheet events masih kosong.)')) {
     try {
       isLoading.value = true;
-      await eventService.migrateLocalToSupabase();
+      await eventService.migrateLocalToSheets();
       await loadEvents();
     } catch (error) {
       alert('Error resetting events: ' + error.message);

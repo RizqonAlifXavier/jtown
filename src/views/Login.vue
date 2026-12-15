@@ -13,8 +13,11 @@ const handleLogin = async () => {
   errorMsg.value = '';
   isLoading.value = true;
 
-  if (!import.meta.env.VITE_SUPABASE_URL) {
-    console.error('VITE_SUPABASE_URL is missing in environment');
+  if (!import.meta.env.VITE_GOOGLE_SCRIPT_URL) {
+    errorMsg.value =
+      'VITE_GOOGLE_SCRIPT_URL belum dikonfigurasi. Lihat panduan GOOGLE_SHEETS_SETUP.md untuk menghubungkan Google Sheets.';
+    isLoading.value = false;
+    return;
   }
 
   try {
