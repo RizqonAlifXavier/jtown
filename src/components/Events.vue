@@ -477,8 +477,16 @@ const viewEventDetail = (eventId) => {
   color: var(--color-primary);
 }
 
+.events-showcase {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+}
+
 .events-viewport {
   width: 100%;
+  max-width: 100%;
+  min-width: 0;
 }
 
 .events-grid {
@@ -562,6 +570,8 @@ const viewEventDetail = (eventId) => {
   display: flex;
   flex-direction: column;
   flex: 1;
+  min-width: 0;
+  max-width: 100%;
 }
 
 .event-meta-row {
@@ -569,6 +579,8 @@ const viewEventDetail = (eventId) => {
   flex-wrap: wrap;
   gap: 0.5rem 1rem;
   margin-bottom: 0.85rem;
+  min-width: 0;
+  max-width: 100%;
 }
 
 .meta-chip {
@@ -578,6 +590,8 @@ const viewEventDetail = (eventId) => {
   font-size: 0.78rem;
   font-weight: 500;
   color: var(--color-text-muted);
+  min-width: 0;
+  max-width: 100%;
 }
 
 .meta-chip svg {
@@ -727,12 +741,15 @@ const viewEventDetail = (eventId) => {
 
   .events-tabs {
     width: 100%;
+    max-width: 100%;
   }
 
   .tab-btn {
     flex: 1;
+    min-width: 0;
     justify-content: center;
     min-height: 44px;
+    padding: 0.55rem 0.75rem;
   }
 
   /* Butter-smooth GPU translate3d 1-Card Slider on Mobile */
@@ -760,11 +777,15 @@ const viewEventDetail = (eventId) => {
 
   .event-slide {
     flex: 0 0 100%;
+    width: 100%;
     min-width: 100%;
+    max-width: 100%;
     padding: 0 1px;
   }
 
   .event-card {
+    max-width: 100%;
+    min-width: 0;
     box-shadow: var(--shadow-xs);
     transform: translateZ(0);
     backface-visibility: hidden;

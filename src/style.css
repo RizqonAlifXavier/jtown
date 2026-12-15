@@ -98,6 +98,8 @@
 html {
   scroll-behavior: smooth;
   scroll-padding-top: 84px;
+  overflow-x: clip;
+  max-width: 100%;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
@@ -108,7 +110,8 @@ body {
   background-color: var(--color-background);
   color: var(--color-text);
   line-height: 1.65;
-  overflow-x: hidden;
+  overflow-x: clip;
+  max-width: 100%;
   -webkit-tap-highlight-color: transparent;
 }
 
@@ -354,6 +357,9 @@ p {
 .section {
   padding: clamp(3rem, 7dvh, 5.5rem) 0;
   position: relative;
+  width: 100%;
+  max-width: 100%;
+  overflow-x: clip;
 }
 
 .text-center {

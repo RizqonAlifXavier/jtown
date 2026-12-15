@@ -536,7 +536,7 @@ const parseHours = (hoursStr) => {
 /* Tenant Grid & Card */
 .stores-grid {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 1.25rem;
 }
 
@@ -544,6 +544,8 @@ const parseHours = (hoursStr) => {
   position: relative;
   display: flex;
   flex-direction: column;
+  min-width: 0;
+  max-width: 100%;
   background: var(--color-surface);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-lg);
@@ -616,6 +618,7 @@ const parseHours = (hoursStr) => {
   font-weight: 700;
   color: var(--color-text);
   line-height: 1.32;
+  overflow-wrap: break-word;
   margin-bottom: 0.85rem;
 }
 
@@ -700,15 +703,23 @@ const parseHours = (hoursStr) => {
     align-items: stretch;
     gap: 0.9rem;
     margin-bottom: 2rem;
+    width: 100%;
+    min-width: 0;
+  }
+
+  .floor-tabs {
+    width: 100%;
+    min-width: 0;
   }
 
   .floor-tab {
     min-height: 44px;
-    padding: 0.6rem 1.1rem;
+    padding: 0.6rem 1.05rem;
   }
 
   .search-box {
     width: 100%;
+    min-width: 0;
   }
 
   .search-input {
@@ -718,8 +729,8 @@ const parseHours = (hoursStr) => {
   }
 
   .stores-grid {
-    grid-template-columns: repeat(2, 1fr);
-    gap: 0.9rem;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.85rem;
   }
 
   .store-logo-stage {
@@ -750,22 +761,23 @@ const parseHours = (hoursStr) => {
 
 @media (max-width: 460px) {
   .stores-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .store-card {
     flex-direction: row;
     align-items: stretch;
+    width: 100%;
   }
 
   .store-logo-stage {
-    width: 112px;
+    width: 104px;
     height: auto;
-    min-height: 96px;
+    min-height: 92px;
     flex-shrink: 0;
     border-bottom: none;
     border-right: 1px solid var(--color-border);
-    padding: 0.75rem;
+    padding: 0.65rem;
   }
 
   .store-logo--tile {

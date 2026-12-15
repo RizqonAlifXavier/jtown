@@ -97,13 +97,21 @@ const currentYear = new Date().getFullYear();
   color: rgba(255, 255, 255, 0.8);
   padding: 4.5rem 0 calc(2rem + env(safe-area-inset-bottom));
   border-top: 1px solid rgba(255, 255, 255, 0.08);
+  width: 100%;
+  max-width: 100%;
+  overflow-x: clip;
 }
 
 .footer-grid {
   display: grid;
-  grid-template-columns: 1.5fr 0.85fr 1.2fr 1.1fr;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 0.85fr) minmax(0, 1.2fr) minmax(0, 1.1fr);
   gap: 2.5rem;
   padding-bottom: 3rem;
+}
+
+.footer-brand,
+.footer-col {
+  min-width: 0;
 }
 
 .footer-logo {
@@ -223,7 +231,7 @@ const currentYear = new Date().getFullYear();
 
 @media (max-width: 960px) {
   .footer-grid {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 2rem;
   }
 }
@@ -238,7 +246,7 @@ const currentYear = new Date().getFullYear();
   }
 
   .footer-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: 2rem;
     padding-bottom: 2.25rem;
   }

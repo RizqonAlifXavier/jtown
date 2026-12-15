@@ -429,12 +429,16 @@ const goHome = () => {
     overscroll-behavior: contain;
     box-shadow: -12px 0 40px rgba(14, 23, 21, 0.16);
     transform: translateX(100%);
-    transition: transform 0.32s var(--ease-out);
+    visibility: hidden;
+    pointer-events: none;
+    transition: transform 0.32s var(--ease-out), visibility 0.32s;
     z-index: 999;
   }
 
   .mobile-drawer.active {
     transform: translateX(0);
+    visibility: visible;
+    pointer-events: auto;
   }
 
   .mobile-drawer-links {

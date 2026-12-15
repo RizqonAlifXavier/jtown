@@ -131,7 +131,7 @@ const mapsEmbedUrl =
 
 .contact-layout {
   display: grid;
-  grid-template-columns: 1.05fr 0.95fr;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
   gap: 1.75rem;
   align-items: stretch;
 }
@@ -145,6 +145,8 @@ const mapsEmbedUrl =
   display: flex;
   flex-direction: column;
   gap: 1.35rem;
+  min-width: 0;
+  max-width: 100%;
 }
 
 .info-row {
@@ -229,6 +231,8 @@ const mapsEmbedUrl =
   border: 1px solid var(--color-border);
   box-shadow: var(--shadow-sm);
   min-height: 400px;
+  min-width: 0;
+  max-width: 100%;
   background: var(--color-surface-muted);
 }
 
@@ -244,6 +248,7 @@ const mapsEmbedUrl =
   position: absolute;
   bottom: 1rem;
   left: 1rem;
+  max-width: calc(100% - 2rem);
   display: inline-flex;
   align-items: center;
   gap: 0.45rem;
@@ -268,7 +273,7 @@ const mapsEmbedUrl =
 
 @media (max-width: 920px) {
   .contact-layout {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .map-panel,

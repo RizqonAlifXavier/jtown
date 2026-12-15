@@ -176,7 +176,7 @@ const lifestyleFeatures = [
 /* Flagship Spotlight Row */
 .flagship-grid {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 1.5rem;
   margin-bottom: 1.5rem;
 }
@@ -185,6 +185,7 @@ const lifestyleFeatures = [
   position: relative;
   display: flex;
   flex-direction: column;
+  min-width: 0;
   padding: 2.25rem;
   border-radius: var(--radius-xl);
   background: linear-gradient(160deg, #15211e 0%, #0e1614 100%);
@@ -275,13 +276,14 @@ const lifestyleFeatures = [
 /* Lifestyle Pillars Row */
 .pillars-grid {
   display: grid;
-  grid-template-columns: repeat(5, 1fr);
+  grid-template-columns: repeat(5, minmax(0, 1fr));
   gap: 1.25rem;
 }
 
 .pillar-card {
   display: flex;
   flex-direction: column;
+  min-width: 0;
   padding: 1.5rem;
   border-radius: var(--radius-lg);
   background: var(--color-surface);
@@ -369,14 +371,14 @@ const lifestyleFeatures = [
   }
 
   .pillars-grid {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 1rem;
   }
 }
 
 @media (max-width: 520px) {
   .pillars-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .flagship-top {

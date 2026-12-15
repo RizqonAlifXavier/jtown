@@ -16,6 +16,9 @@ import Footer from '../components/Footer.vue';
 <style scoped>
 .main-layout {
   min-height: 100vh;
+  width: 100%;
+  max-width: 100%;
+  overflow-x: clip;
   display: flex;
   flex-direction: column;
   background-color: var(--color-background);
@@ -23,5 +26,7 @@ import Footer from '../components/Footer.vue';
 
 .main-content {
   flex: 1;
+  width: 100%;
+  min-width: 0;
 }
 </style>

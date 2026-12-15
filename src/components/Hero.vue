@@ -170,6 +170,8 @@ onMounted(() => {
   position: relative;
   z-index: 2;
   flex: 1;
+  width: 100%;
+  min-width: 0;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -178,6 +180,8 @@ onMounted(() => {
 
 .hero-content {
   max-width: 760px;
+  width: 100%;
+  min-width: 0;
   margin: auto 0;
   padding-top: clamp(0.5rem, 1.5dvh, 1.75rem);
   opacity: 0;
@@ -216,12 +220,13 @@ onMounted(() => {
 }
 
 .hero-title {
-  font-size: clamp(2rem, min(5.2vw, 6.2dvh), 4.2rem);
+  font-size: clamp(1.75rem, min(6.6vw, 6.2dvh), 4.2rem);
   font-weight: 800;
   line-height: 1.08;
   letter-spacing: -0.035em;
   color: #ffffff;
   text-shadow: 0 2px 18px rgba(0, 0, 0, 0.35);
+  overflow-wrap: break-word;
   margin-bottom: clamp(0.65rem, 1.6dvh, 1.25rem);
 }
 
@@ -367,19 +372,23 @@ onMounted(() => {
 
   .hero-actions {
     display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 0.65rem;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.6rem;
+    width: 100%;
   }
 
   .hero-btn-primary,
   .hero-btn-glass {
     width: 100%;
-    padding: 0.78rem 0.9rem;
-    font-size: 0.86rem;
+    min-width: 0;
+    padding: 0.76rem 0.65rem;
+    font-size: 0.82rem;
+    gap: 0.35rem;
     justify-content: center;
   }
 
   .strip-item {
+    min-width: 0;
     padding: 0.75rem 0.85rem;
     gap: 0.65rem;
   }
@@ -396,14 +405,15 @@ onMounted(() => {
 
 @media (max-width: 480px) {
   .hero-strip {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .strip-item {
+    min-width: 0;
     flex-direction: column;
     align-items: flex-start;
     gap: 0.4rem;
-    padding: 0.7rem 0.8rem;
+    padding: 0.68rem 0.72rem;
   }
 
   .strip-icon {
