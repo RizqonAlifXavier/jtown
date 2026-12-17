@@ -62,7 +62,7 @@ const lifestyleFeatures = [
     <div class="container">
       <div class="section-header text-center">
         <span class="section-eyebrow">Destination Highlights</span>
-        <h2>Why Choose JTown Mall?</h2>
+        <h2>Why Choose JTown Food &amp; Entertainment Center?</h2>
         <p>Fasilitas gaya hidup modern yang dirancang untuk kenyamanan bersantap, berolahraga, dan bersosialisasi</p>
       </div>
 

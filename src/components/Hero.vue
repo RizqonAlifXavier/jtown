@@ -1,7 +1,12 @@
 <script setup>
 import { ref, onMounted } from 'vue';
+import FunRunModal from './FunRunModal.vue';
+
+const FUNRUN_POSTER = '/events/jtown-funrun-presale-2026.jpg';
+const FUNRUN_REGISTER_URL = 'https://fun-run-azure.vercel.app/';
 
 const isVisible = ref(false);
+const isFunRunModalOpen = ref(false);
 
 const quickHighlights = [
   {
@@ -26,11 +31,30 @@ const quickHighlights = [
   },
 ];
 
+// Tampilkan pop-up otomatis sekali saat pengunjung membuka website (tidak berulang saat back dari halaman lain)
+let hasAutoShown = false;
+
 onMounted(() => {
   requestAnimationFrame(() => {
     isVisible.value = true;
   });
+
+  if (!window.__jtownFunRunShown && !hasAutoShown) {
+    window.__jtownFunRunShown = true;
+    hasAutoShown = true;
+    setTimeout(() => {
+      isFunRunModalOpen.value = true;
+    }, 320);
+  }
 });
+
+const openFunRunModal = () => {
+  isFunRunModalOpen.value = true;
+};
+
+const closeFunRunModal = () => {
+  isFunRunModalOpen.value = false;
+};
 </script>
 
 <template>
@@ -41,38 +65,87 @@ onMounted(() => {
     </div>
 
     <div class="container hero-container">
-      <div class="hero-content" :class="{ 'is-visible': isVisible }">
-        <div class="hero-pill">
-          <span class="pill-dot"></span>
-          <span>Jatinegara, Jakarta Timur</span>
+      <!-- Main Split: Left Headline + Right Persistent Fun Run Poster Card -->
+      <div class="hero-main" :class="{ 'is-visible': isVisible }">
+        <div class="hero-content">
+          <div class="hero-pill">
+            <span class="pill-dot"></span>
+            <span>Jatinegara, Jakarta Timur</span>
+          </div>
+
+          <h1 class="hero-title">
+            JTown <span class="title-accent">Food &amp;</span><br />
+            Entertainment Center
+          </h1>
+
+          <p class="hero-subtitle">
+            Destinasi hangout terbuka modern di Jakarta Timur — nikmati kuliner favorit,
+            kopi artisan, padel rooftop pertama, dan stasiun pengisian EV 240kW dalam satu tempat.
+          </p>
+
+          <div class="hero-actions">
+            <a href="#stores" class="btn btn-primary hero-btn-primary">
+              <span>Explore Tenants</span>
+              <svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="5" y1="12" x2="19" y2="12"/>
+                <polyline points="12 5 19 12 12 19"/>
+              </svg>
+            </a>
+            <a href="#contact" class="btn hero-btn-glass">
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+                <circle cx="12" cy="10" r="3"/>
+              </svg>
+              <span>Visit Us Today</span>
+            </a>
+          </div>
         </div>
 
-        <h1 class="hero-title">
-          JTown <span class="title-accent">Food &amp;</span><br />
-          Entertainment Center
-        </h1>
+        <!-- Persistent Fun Run Presale Poster Card -->
+        <aside class="hero-event-card" aria-label="JTown Fun Run Presale">
+          <button
+            type="button"
+            class="event-poster-trigger"
+            aria-label="Perbesar poster JTown Fun Run Presale"
+            @click="openFunRunModal"
+          >
+            <img
+              :src="FUNRUN_POSTER"
+              alt="JTown Fun Run Presale Ticket — 5K & 1K Kids Run"
+              class="event-poster-img"
+              decoding="async"
+            />
+            <span class="poster-expand-tag" aria-hidden="true">
+              <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="15 3 21 3 21 9"/>
+                <polyline points="9 21 3 21 3 15"/>
+                <line x1="21" y1="3" x2="14" y2="10"/>
+                <line x1="3" y1="21" x2="10" y2="14"/>
+              </svg>
+              Lihat Poster
+            </span>
+          </button>
 
-        <p class="hero-subtitle">
-          Destinasi hangout terbuka modern di Jakarta Timur — nikmati kuliner favorit,
-          kopi artisan, padel rooftop pertama, dan stasiun pengisian EV 240kW dalam satu tempat.
-        </p>
+          <div class="event-card-bar">
+            <div class="event-card-meta">
+              <span class="event-card-kicker">Presale 14–26 Des</span>
+              <strong class="event-card-title">Fun Run 5K &amp; 1K Kids</strong>
+            </div>
 
-        <div class="hero-actions">
-          <a href="#stores" class="btn btn-primary hero-btn-primary">
-            <span>Explore Tenants</span>
-            <svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <line x1="5" y1="12" x2="19" y2="12"/>
-              <polyline points="12 5 19 12 12 19"/>
-            </svg>
-          </a>
-          <a href="#contact" class="btn hero-btn-glass">
-            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
-              <circle cx="12" cy="10" r="3"/>
-            </svg>
-            <span>Visit Us Today</span>
-          </a>
-        </div>
+            <a
+              :href="FUNRUN_REGISTER_URL"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-primary event-register-cta"
+            >
+              <span>Daftar</span>
+              <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="5" y1="12" x2="19" y2="12"/>
+                <polyline points="12 5 19 12 12 19"/>
+              </svg>
+            </a>
+          </div>
+        </aside>
       </div>
 
       <!-- Quick Highlights Bar -->
@@ -115,6 +188,14 @@ onMounted(() => {
         </div>
       </div>
     </div>
+
+    <!-- Auto-opening Welcome Pop-up Modal -->
+    <FunRunModal
+      :open="isFunRunModalOpen"
+      :poster-src="FUNRUN_POSTER"
+      :register-url="FUNRUN_REGISTER_URL"
+      @close="closeFunRunModal"
+    />
   </section>
 </template>
 
@@ -125,8 +206,8 @@ onMounted(() => {
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
-  padding: calc(clamp(4.75rem, 9dvh, 6.75rem) + env(safe-area-inset-top)) 0
-    calc(clamp(1rem, 2.8dvh, 2.25rem) + env(safe-area-inset-bottom));
+  padding: calc(clamp(4.75rem, 8.8dvh, 6.5rem) + env(safe-area-inset-top)) 0
+    calc(clamp(1rem, 2.6dvh, 2.25rem) + env(safe-area-inset-bottom));
   overflow: hidden;
   background-color: var(--color-dark);
 }
@@ -175,23 +256,31 @@ onMounted(() => {
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  gap: clamp(1.1rem, 3.2dvh, 2.75rem);
+  gap: clamp(1rem, 2.8dvh, 2.4rem);
 }
 
-.hero-content {
-  max-width: 760px;
+.hero-main {
+  margin: auto 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  align-items: center;
+  gap: clamp(1.5rem, 3vw, 3rem);
   width: 100%;
   min-width: 0;
-  margin: auto 0;
-  padding-top: clamp(0.5rem, 1.5dvh, 1.75rem);
   opacity: 0;
   transform: translateY(20px);
   transition: opacity 0.8s var(--ease-out), transform 0.8s var(--ease-out);
 }
 
-.hero-content.is-visible {
+.hero-main.is-visible {
   opacity: 1;
   transform: translateY(0);
+}
+
+.hero-content {
+  max-width: 680px;
+  width: 100%;
+  min-width: 0;
 }
 
 .hero-pill {
@@ -209,7 +298,7 @@ onMounted(() => {
   font-size: clamp(0.74rem, 1.1vw, 0.8rem);
   font-weight: 600;
   letter-spacing: 0.04em;
-  margin-bottom: clamp(0.75rem, 1.9dvh, 1.4rem);
+  margin-bottom: clamp(0.7rem, 1.8dvh, 1.35rem);
 }
 
 .pill-dot {
@@ -220,14 +309,14 @@ onMounted(() => {
 }
 
 .hero-title {
-  font-size: clamp(1.75rem, min(6.6vw, 6.2dvh), 4.2rem);
+  font-size: clamp(1.75rem, min(4.6vw, 5.8dvh), 3.85rem);
   font-weight: 800;
   line-height: 1.08;
   letter-spacing: -0.035em;
   color: #ffffff;
   text-shadow: 0 2px 18px rgba(0, 0, 0, 0.35);
   overflow-wrap: break-word;
-  margin-bottom: clamp(0.65rem, 1.6dvh, 1.25rem);
+  margin-bottom: clamp(0.6rem, 1.5dvh, 1.15rem);
 }
 
 .title-accent {
@@ -235,29 +324,29 @@ onMounted(() => {
 }
 
 .hero-subtitle {
-  font-size: clamp(0.9rem, min(1.3vw, 2dvh), 1.1rem);
+  font-size: clamp(0.88rem, min(1.22vw, 1.9dvh), 1.06rem);
   font-weight: 500;
   color: rgba(248, 250, 249, 0.94);
-  max-width: 540px;
-  line-height: 1.68;
+  max-width: 520px;
+  line-height: 1.65;
   text-shadow: 0 1px 12px rgba(0, 0, 0, 0.55);
-  margin-bottom: clamp(1rem, 2.6dvh, 2rem);
+  margin-bottom: clamp(1rem, 2.4dvh, 1.85rem);
 }
 
 .hero-actions {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.85rem;
+  gap: 0.8rem;
 }
 
 .hero-btn-primary {
-  padding: clamp(0.78rem, 1.5dvh, 0.98rem) clamp(1.35rem, 2.2vw, 1.95rem);
-  font-size: clamp(0.88rem, 1.1vw, 0.96rem);
+  padding: clamp(0.76rem, 1.4dvh, 0.94rem) clamp(1.3rem, 2vw, 1.85rem);
+  font-size: clamp(0.86rem, 1.05vw, 0.95rem);
 }
 
 .hero-btn-glass {
-  padding: clamp(0.78rem, 1.5dvh, 0.98rem) clamp(1.25rem, 2vw, 1.8rem);
-  font-size: clamp(0.88rem, 1.1vw, 0.96rem);
+  padding: clamp(0.76rem, 1.4dvh, 0.94rem) clamp(1.2rem, 1.9vw, 1.7rem);
+  font-size: clamp(0.86rem, 1.05vw, 0.95rem);
   background: rgba(255, 255, 255, 0.12);
   color: #ffffff;
   border-color: rgba(255, 255, 255, 0.28);
@@ -272,10 +361,117 @@ onMounted(() => {
   transform: translateY(-2px);
 }
 
+/* Persistent Fun Run Poster Card on Hero */
+.hero-event-card {
+  width: 100%;
+  max-width: 470px;
+  margin-left: auto;
+  min-width: 0;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  background: rgba(14, 23, 21, 0.84);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  box-shadow: 0 22px 48px rgba(0, 0, 0, 0.42);
+}
+
+.event-poster-trigger {
+  position: relative;
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: none;
+  background: #0a110f;
+  cursor: pointer;
+  overflow: hidden;
+  line-height: 0;
+}
+
+.event-poster-img {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.45s var(--ease-out);
+}
+
+.event-poster-trigger:hover .event-poster-img {
+  transform: scale(1.025);
+}
+
+.poster-expand-tag {
+  position: absolute;
+  right: 0.65rem;
+  bottom: 0.65rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.34rem 0.68rem;
+  border-radius: var(--radius-full);
+  background: rgba(10, 18, 16, 0.82);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  color: #ffffff;
+  font-family: var(--font-display);
+  font-size: 0.7rem;
+  font-weight: 600;
+  opacity: 0;
+  transform: translateY(3px);
+  transition: opacity var(--transition-fast), transform var(--transition-fast);
+}
+
+.event-poster-trigger:hover .poster-expand-tag,
+.event-poster-trigger:focus-visible .poster-expand-tag {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.event-card-bar {
+  padding: 0.85rem 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.85rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.event-card-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 0.12rem;
+  min-width: 0;
+}
+
+.event-card-kicker {
+  font-family: var(--font-display);
+  font-size: 0.68rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #34d399;
+}
+
+.event-card-title {
+  font-family: var(--font-display);
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: #ffffff;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.event-register-cta {
+  padding: 0.62rem 1.1rem;
+  min-height: 40px;
+  font-size: 0.84rem;
+  flex-shrink: 0;
+}
+
 /* Bottom Architectural Info Strip */
 .hero-strip {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 1px;
   background: rgba(255, 255, 255, 0.12);
   border: 1px solid rgba(255, 255, 255, 0.16);
@@ -299,7 +495,8 @@ onMounted(() => {
   display: flex;
   align-items: center;
   gap: 0.85rem;
-  padding: clamp(0.75rem, 1.5dvh, 1.1rem) clamp(0.85rem, 1.5vw, 1.3rem);
+  min-width: 0;
+  padding: clamp(0.7rem, 1.4dvh, 1.05rem) clamp(0.8rem, 1.4vw, 1.25rem);
   background: rgba(14, 23, 21, 0.68);
 }
 
@@ -342,7 +539,19 @@ onMounted(() => {
 
 @media (max-width: 1024px) {
   .hero-strip {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 960px) {
+  .hero-main {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.25rem;
+  }
+
+  .hero-event-card {
+    max-width: 520px;
+    margin-left: 0;
   }
 }
 
@@ -358,16 +567,65 @@ onMounted(() => {
   }
 
   .hero-section {
-    min-height: 100dvh;
-    padding: calc(4.75rem + env(safe-area-inset-top)) 0 calc(1.15rem + env(safe-area-inset-bottom));
+    min-height: auto;
+    padding: calc(4.85rem + env(safe-area-inset-top)) 0 calc(1.35rem + env(safe-area-inset-bottom));
+  }
+
+  .hero-bg {
+    transform: none;
+  }
+
+  .hero-pill,
+  .hero-btn-glass,
+  .hero-event-card,
+  .hero-strip {
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+
+  .hero-pill {
+    background: rgba(10, 18, 16, 0.78);
+  }
+
+  .hero-btn-glass {
+    background: rgba(14, 23, 21, 0.72);
+  }
+
+  .hero-event-card {
+    max-width: 100%;
+    border-radius: var(--radius-md);
+    background: rgba(14, 23, 21, 0.94);
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.34);
+  }
+
+  .hero-strip {
+    background: rgba(255, 255, 255, 0.14);
+  }
+
+  .strip-item {
+    min-width: 0;
+    padding: 0.7rem 0.8rem;
+    gap: 0.6rem;
+    background: rgba(14, 23, 21, 0.9);
   }
 
   .hero-container {
-    gap: clamp(1rem, 2.5dvh, 1.75rem);
+    gap: 1.15rem;
   }
 
-  .hero-content {
-    padding-top: 0.35rem;
+  .hero-main {
+    margin: 0;
+    gap: 1.05rem;
+  }
+
+  .hero-title {
+    font-size: clamp(1.65rem, 6.4vw, 2.2rem);
+  }
+
+  .hero-subtitle {
+    font-size: 0.86rem;
+    line-height: 1.55;
+    margin-bottom: 0.95rem;
   }
 
   .hero-actions {
@@ -381,25 +639,38 @@ onMounted(() => {
   .hero-btn-glass {
     width: 100%;
     min-width: 0;
-    padding: 0.76rem 0.65rem;
+    padding: 0.72rem 0.65rem;
     font-size: 0.82rem;
     gap: 0.35rem;
     justify-content: center;
   }
 
-  .strip-item {
-    min-width: 0;
-    padding: 0.75rem 0.85rem;
+  .event-card-bar {
+    padding: 0.72rem 0.85rem;
     gap: 0.65rem;
   }
 
+  .event-card-title {
+    font-size: 0.86rem;
+  }
+
+  .event-register-cta {
+    min-height: 40px;
+    padding: 0.58rem 0.95rem;
+    font-size: 0.82rem;
+  }
+
+  .poster-expand-tag {
+    display: none;
+  }
+
   .strip-icon {
-    width: 32px;
-    height: 32px;
+    width: 30px;
+    height: 30px;
   }
 
   .strip-value {
-    font-size: 0.82rem;
+    font-size: 0.8rem;
   }
 }
 
@@ -412,8 +683,8 @@ onMounted(() => {
     min-width: 0;
     flex-direction: column;
     align-items: flex-start;
-    gap: 0.4rem;
-    padding: 0.68rem 0.72rem;
+    gap: 0.35rem;
+    padding: 0.65rem 0.72rem;
   }
 
   .strip-icon {
@@ -432,7 +703,7 @@ onMounted(() => {
   }
 
   .strip-value {
-    font-size: 0.78rem;
+    font-size: 0.76rem;
     white-space: normal;
     line-height: 1.25;
   }
@@ -450,9 +721,8 @@ onMounted(() => {
     padding: 4.75rem 0 1.5rem;
   }
 
-  .hero-content {
+  .hero-main {
     margin: 0;
-    padding-top: 0.25rem;
   }
 }
 </style>

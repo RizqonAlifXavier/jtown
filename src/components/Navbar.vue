@@ -20,7 +20,10 @@ const navItems = [
 const isHomeRoute = computed(() => route.path === '/');
 const useLightSurface = computed(() => isScrolled.value || !isHomeRoute.value || isMenuOpen.value);
 
-const handleScroll = () => {
+let scrollRafId = 0;
+
+const updateScrollState = () => {
+  scrollRafId = 0;
   isScrolled.value = window.scrollY > 40;
 
   if (!isHomeRoute.value) {
@@ -42,6 +45,11 @@ const handleScroll = () => {
   activeSection.value = current;
 };
 
+const handleScroll = () => {
+  if (scrollRafId) return;
+  scrollRafId = requestAnimationFrame(updateScrollState);
+};
+
 const handleKeydown = (e) => {
   if (e.key === 'Escape' && isMenuOpen.value) {
     isMenuOpen.value = false;
@@ -61,6 +69,7 @@ onMounted(() => {
 onUnmounted(() => {
   window.removeEventListener('scroll', handleScroll);
   window.removeEventListener('keydown', handleKeydown);
+  if (scrollRafId) cancelAnimationFrame(scrollRafId);
   document.body.style.overflow = '';
 });
 
@@ -98,10 +107,10 @@ const goHome = () => {
     <header class="navbar" :class="{ 'navbar--solid': useLightSurface }">
       <div class="container">
         <div class="nav-content">
-          <button type="button" class="logo-btn" @click="goHome" aria-label="JTown Mall Home">
+          <button type="button" class="logo-btn" @click="goHome" aria-label="JTown Food & Entertainment Center Home">
             <img
               :src="useLightSurface ? '/logo/JTOWN Black no Background.png' : '/logo/JTOWN White no Background.png'"
-              alt="JTown Mall Logo"
+              alt="JTown Food & Entertainment Center Logo"
               class="logo-image"
               fetchpriority="high"
               decoding="async"
@@ -397,15 +406,26 @@ const goHome = () => {
     display: flex;
   }
 
+  .navbar {
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    background: rgba(10, 18, 16, 0.84);
+  }
+
+  .navbar--solid {
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    background: rgba(255, 255, 255, 0.98);
+  }
+
   .mobile-backdrop {
     display: block;
     position: fixed;
     inset: 0;
-    background: rgba(14, 23, 21, 0.55);
-    backdrop-filter: blur(4px);
+    background: rgba(14, 23, 21, 0.62);
     opacity: 0;
     pointer-events: none;
-    transition: opacity 0.28s ease;
+    transition: opacity 0.24s ease;
     z-index: 998;
   }
 

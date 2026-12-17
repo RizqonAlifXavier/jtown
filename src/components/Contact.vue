@@ -1,9 +1,25 @@
 <script setup>
 const whatsappNumber = '6285183279695';
 const displayNumber = '0851-8327-9695';
+const contactEmail = 'info@jtown.id';
 const mapsUrl = 'https://maps.app.goo.gl/PyCVesoXC7FBJF5N8';
 const mapsEmbedUrl =
-  'https://maps.google.com/maps?q=JTown+Mall+Jl.+Raya+Jatinegara+Timur+No.+60+Jakarta+Timur&t=&z=16&ie=UTF8&iwloc=&output=embed';
+  'https://maps.google.com/maps?q=JTown+Food+%26+Entertainment+Center+Jl.+Raya+Jatinegara+Timur+No.+60+Jakarta+Timur+13310&t=&z=16&ie=UTF8&iwloc=&output=embed';
+
+const faqs = [
+  {
+    q: 'Di mana lokasi dan akses menuju JTown Food & Entertainment Center Jatinegara?',
+    a: "JTown Food & Entertainment Center berlokasi di Jl. Raya Jatinegara Timur No. 60, RT.11/RW.3, Bali Mester, Kec. Jatinegara, Kota Jakarta Timur, DKI Jakarta 13310 (bekas area Jatinegara X'tainment, dekat RS Premier Jatinegara, Stasiun Jatinegara, dan Kampung Melayu).",
+  },
+  {
+    q: 'Jam berapa JTown Food & Entertainment Center Jatinegara buka?',
+    a: 'Jam operasional utama JTown Food & Entertainment Center adalah setiap hari pukul 10.00 - 22.00 WIB. Beberapa tenant memiliki jam khusus, seperti Anytime Fitness yang buka 24 jam, Padeleon Rooftop pukul 06.00 - 23.00 WIB, serta Fore Coffee dan Outbreak hingga malam hari.',
+  },
+  {
+    q: 'Apa saja fasilitas unggulan dan tenant di JTown Jakarta Timur?',
+    a: 'Tersedia Padeleon Rooftop Padel pertama di Jakarta Timur, Ultra Fast EV Charging Station 240kW untuk mobil listrik, Anytime Fitness 24 jam, playground Kiddie Crabs, serta 20+ tenant kuliner dan gaya hidup seperti Yoshinoya, Solaria, Fore Coffee, Coffee Agam, Pisang Goreng Madu Bu Nanik, Paparonz Pizza, Street Sushi, Sate Malibu, Bakmie Now, Outbreak, dan Tomlex.',
+  },
+];
 </script>
 
 <template>
@@ -12,7 +28,7 @@ const mapsEmbedUrl =
       <div class="section-header text-center">
         <span class="section-eyebrow">Plan Your Visit</span>
         <h2>Visit Us Today</h2>
-        <p>Berlokasi strategis di jantung Jatinegara, Jakarta Timur — mudah diakses dan siap melayani Anda setiap hari</p>
+        <p>Berlokasi strategis di koridor utama Jatinegara, Jakarta Timur — mudah diakses dan siap melayani Anda setiap hari</p>
       </div>
 
       <div class="contact-layout">
@@ -27,10 +43,11 @@ const mapsEmbedUrl =
             </div>
             <div class="info-text">
               <span class="info-label">Location</span>
-              <h3 class="info-heading">JTown Mall Jakarta Timur</h3>
+              <h3 class="info-heading">JTown Food &amp; Entertainment Center</h3>
               <p class="info-desc">
-                Jl. Raya Jatinegara Timur No. 60, Bali Mester,<br />
-                Kec. Jatinegara, Kota Jakarta Timur
+                Jl. Raya Jatinegara Timur No. 60, RT.11/RW.3,<br />
+                Bali Mester, Kec. Jatinegara, Kota Jakarta Timur,<br />
+                DKI Jakarta 13310
               </p>
             </div>
           </div>
@@ -63,7 +80,7 @@ const mapsEmbedUrl =
             </div>
             <div class="info-text">
               <span class="info-label">Information &amp; Leasing</span>
-              <h3 class="info-heading">{{ displayNumber }}</h3>
+              <h3 class="info-heading">{{ displayNumber }} &middot; {{ contactEmail }}</h3>
               <p class="info-desc">Hubungi tim kami untuk informasi event, fasilitas, atau penyewaan tenant.</p>
             </div>
           </div>
@@ -99,7 +116,7 @@ const mapsEmbedUrl =
         <div class="map-panel">
           <iframe
             :src="mapsEmbedUrl"
-            title="Lokasi JTown Mall di Google Maps"
+            title="Lokasi JTown Food & Entertainment Center di Google Maps"
             class="map-iframe"
             loading="lazy"
             referrerpolicy="no-referrer-when-downgrade"
@@ -118,6 +135,25 @@ const mapsEmbedUrl =
               <line x1="10" y1="14" x2="21" y2="3"/>
             </svg>
           </a>
+        </div>
+      </div>
+
+      <!-- Compact Local Visitor FAQ (matches FAQPage JSON-LD for Google Rich Results) -->
+      <div class="faq-block">
+        <div class="faq-header">
+          <span class="info-label">Visitor Guide</span>
+          <h3 class="faq-heading">Informasi Lokasi &amp; Pertanyaan Umum</h3>
+        </div>
+        <div class="faq-list">
+          <details v-for="(item, idx) in faqs" :key="idx" class="faq-item">
+            <summary class="faq-question">
+              <span>{{ item.q }}</span>
+              <svg class="faq-chevron" xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="6 9 12 15 18 9"/>
+              </svg>
+            </summary>
+            <p class="faq-answer">{{ item.a }}</p>
+          </details>
         </div>
       </div>
     </div>
@@ -189,6 +225,7 @@ const mapsEmbedUrl =
   font-weight: 700;
   color: var(--color-text);
   margin: 0;
+  overflow-wrap: break-word;
 }
 
 .info-desc {
@@ -271,9 +308,86 @@ const mapsEmbedUrl =
   transform: translateY(-2px);
 }
 
+/* Visitor FAQ Block */
+.faq-block {
+  margin-top: 2rem;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-xl);
+  padding: 1.75rem 2.25rem;
+  box-shadow: var(--shadow-xs);
+}
+
+.faq-header {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  margin-bottom: 1rem;
+}
+
+.faq-heading {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--color-text);
+  margin: 0;
+}
+
+.faq-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.faq-item {
+  border-top: 1px solid var(--color-border);
+}
+
+.faq-question {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: 48px;
+  padding: 0.9rem 0;
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--color-text);
+  cursor: pointer;
+  list-style: none;
+}
+
+.faq-question::-webkit-details-marker {
+  display: none;
+}
+
+.faq-chevron {
+  flex-shrink: 0;
+  color: var(--color-text-muted);
+  transition: transform var(--transition-fast), color var(--transition-fast);
+}
+
+.faq-item[open] .faq-chevron {
+  transform: rotate(180deg);
+  color: var(--color-primary);
+}
+
+.faq-answer {
+  font-size: 0.9rem;
+  color: var(--color-text-secondary);
+  line-height: 1.65;
+  padding-bottom: 1rem;
+  margin: 0;
+}
+
 @media (max-width: 920px) {
   .contact-layout {
     grid-template-columns: minmax(0, 1fr);
+  }
+
+  .map-floating-link {
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    background: rgba(14, 23, 21, 0.94);
   }
 
   .map-panel,
@@ -283,8 +397,9 @@ const mapsEmbedUrl =
 }
 
 @media (max-width: 560px) {
-  .contact-info-panel {
-    padding: 1.5rem;
+  .contact-info-panel,
+  .faq-block {
+    padding: 1.45rem;
     border-radius: var(--radius-lg);
   }
 

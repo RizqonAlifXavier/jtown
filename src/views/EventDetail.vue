@@ -1,7 +1,8 @@
 <script setup>
-import { ref, onMounted, watch } from 'vue';
+import { ref, onMounted, onUnmounted, watch } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
 import { eventService } from '../services/eventService';
+import { applyPageSeo, setDynamicJsonLd, clearDynamicJsonLd, toAbsoluteUrl } from '../utils/seo';
 
 const route = useRoute();
 const router = useRouter();
@@ -10,11 +11,65 @@ const event = ref(null);
 
 const loadEvent = async () => {
   const id = parseInt(route.params.id, 10);
-  event.value = await eventService.getById(id);
+  const loaded = await eventService.getById(id);
+  event.value = loaded;
+
+  if (loaded) {
+    const desc =
+      loaded.subtitle ||
+      (loaded.fullDescription ? loaded.fullDescription.slice(0, 155) : 'Event seru di JTown Food & Entertainment Center Jatinegara, Jakarta Timur.');
+    applyPageSeo({
+      title: `${loaded.title} | JTown Food & Entertainment Center Jatinegara`,
+      description: desc,
+      path: `/event/${loaded.id}`,
+      image: loaded.image || '/BG-Homepage.jpeg',
+    });
+    setDynamicJsonLd({
+      '@context': 'https://schema.org',
+      '@type': 'Event',
+      name: loaded.title,
+      description: loaded.fullDescription || desc,
+      image: [toAbsoluteUrl(loaded.image || '/BG-Homepage.jpeg')],
+      endDate: loaded.endDate || undefined,
+      eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
+      eventStatus: 'https://schema.org/EventScheduled',
+      location: {
+        '@type': 'Place',
+        name: loaded.location
+          ? `${loaded.location} — JTown Food & Entertainment Center`
+          : 'JTown Food & Entertainment Center',
+        address: {
+          '@type': 'PostalAddress',
+          streetAddress: 'Jl. Raya Jatinegara Timur No. 60, RT.11/RW.3, Bali Mester',
+          addressLocality: 'Jatinegara, Kota Jakarta Timur',
+          addressRegion: 'DKI Jakarta',
+          postalCode: '13310',
+          addressCountry: 'ID',
+        },
+      },
+      organizer: {
+        '@type': 'Organization',
+        name: 'JTown Food & Entertainment Center',
+        url: 'https://www.jtown.id/',
+      },
+    });
+  } else {
+    clearDynamicJsonLd();
+    applyPageSeo({
+      title: 'Event Tidak Ditemukan | JTown Food & Entertainment Center',
+      description: 'Event yang Anda cari tidak tersedia atau telah berakhir.',
+      path: route.fullPath || '/event',
+      robots: 'noindex, nofollow',
+    });
+  }
 };
 
 onMounted(() => {
   loadEvent();
+});
+
+onUnmounted(() => {
+  clearDynamicJsonLd();
 });
 
 watch(() => route.params.id, loadEvent);
@@ -25,7 +80,7 @@ const goBack = () => {
 
 const shareEvent = (platform) => {
   const url = encodeURIComponent(window.location.href);
-  const title = encodeURIComponent(event.value?.title || 'JTown Mall Event');
+  const title = encodeURIComponent(event.value?.title || 'JTown Food & Entertainment Center Event');
   const targets = {
     facebook: `https://www.facebook.com/sharer/sharer.php?u=${url}`,
     x: `https://twitter.com/intent/tweet?text=${title}&url=${url}`,

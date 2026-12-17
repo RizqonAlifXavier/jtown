@@ -10,7 +10,7 @@ const currentYear = new Date().getFullYear();
         <div class="footer-brand">
           <img
             src="/logo/JTOWN White no Background.png"
-            alt="JTown Mall Logo"
+            alt="JTown Food & Entertainment Center Logo"
             class="footer-logo"
             width="150"
             height="42"
@@ -40,11 +40,12 @@ const currentYear = new Date().getFullYear();
         <div class="footer-col">
           <h4 class="footer-heading">Location &amp; Hours</h4>
           <p class="footer-info">
-            Jl. Raya Jatinegara Timur No. 60,<br />
+            Jl. Raya Jatinegara Timur No. 60, RT.11/RW.3,<br />
             Bali Mester, Kec. Jatinegara,<br />
-            Kota Jakarta Timur
+            Kota Jakarta Timur, DKI Jakarta 13310
           </p>
           <p class="footer-hours">Setiap Hari &middot; 10:00 &ndash; 22:00 WIB</p>
+          <p class="footer-contact">0851-8327-9695 &middot; info@jtown.id</p>
         </div>
 
         <!-- Social Column -->
@@ -57,7 +58,7 @@ const currentYear = new Date().getFullYear();
               target="_blank"
               rel="noopener noreferrer"
               class="social-btn"
-              aria-label="Instagram JTown Mall"
+              aria-label="Instagram JTown Food & Entertainment Center"
             >
               <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
@@ -72,7 +73,7 @@ const currentYear = new Date().getFullYear();
               target="_blank"
               rel="noopener noreferrer"
               class="social-btn"
-              aria-label="Facebook JTown Mall"
+              aria-label="Facebook JTown Food & Entertainment Center"
             >
               <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/>
@@ -84,7 +85,7 @@ const currentYear = new Date().getFullYear();
       </div>
 
       <div class="footer-bottom">
-        <p>&copy; {{ currentYear }} JTown Mall. All rights reserved.</p>
+        <p>&copy; {{ currentYear }} JTown Food &amp; Entertainment Center. All rights reserved.</p>
         <p class="footer-bottom-sub">Jatinegara &middot; Jakarta Timur</p>
       </div>
     </div>
@@ -173,6 +174,12 @@ const currentYear = new Date().getFullYear();
   font-weight: 600;
   color: #6ee7b7;
   margin: 0;
+}
+
+.footer-contact {
+  font-size: 0.84rem;
+  color: rgba(255, 255, 255, 0.62);
+  margin: 0.45rem 0 0;
 }
 
 .social-links {

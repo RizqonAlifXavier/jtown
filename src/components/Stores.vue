@@ -233,7 +233,7 @@ const parseHours = (hoursStr) => {
       <div class="section-header text-center">
         <span class="section-eyebrow">Tenant Directory</span>
         <h2>Our Tenants</h2>
-        <p>Temukan beragam tenant kuliner, kopi, kebugaran, dan hiburan di setiap lantai JTown Mall</p>
+        <p>Temukan beragam tenant kuliner, kopi, kebugaran, dan hiburan di setiap lantai JTown Food &amp; Entertainment Center</p>
       </div>
 
       <!-- Filter Bar: Floor Tabs + Search -->
@@ -303,7 +303,7 @@ const parseHours = (hoursStr) => {
               <div class="store-logo-stage">
                 <img
                   :src="store.logo"
-                  :alt="store.name"
+                  :alt="`${store.name} di JTown Food & Entertainment Center Jatinegara`"
                   class="store-logo"
                   :class="{ 'store-logo--tile': store.squareTile }"
                   :style="store.logoScale ? { '--logo-scale': store.logoScale } : undefined"

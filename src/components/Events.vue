@@ -213,7 +213,7 @@ const viewEventDetail = (eventId) => {
         <div class="section-header">
           <span class="section-eyebrow">What's Happening</span>
           <h2>Events &amp; Community</h2>
-          <p>Rangkaian acara komunitas, pertunjukan hiburan, dan kompetisi seru di JTown Mall</p>
+          <p>Rangkaian acara komunitas, pertunjukan hiburan, dan kompetisi seru di JTown Food &amp; Entertainment Center</p>
         </div>
 
         <div v-if="events.length > 0" class="events-tabs" role="tablist" aria-label="Filter event">
@@ -412,7 +412,7 @@ const viewEventDetail = (eventId) => {
         <p>
           {{
             activeTab === 'upcoming'
-              ? 'Ikuti Instagram @jtown.mall untuk info acara terbaru di JTown Mall.'
+              ? 'Ikuti Instagram @jtown.mall untuk info acara terbaru di JTown Food & Entertainment Center.'
               : 'Highlight hanya menampilkan acara yang berlangsung dalam 3 bulan terakhir.'
           }}
         </p>

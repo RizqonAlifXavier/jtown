@@ -42,13 +42,13 @@ const handleLogin = async () => {
       <div class="login-header">
         <img
           src="/logo/JTOWN Black no Background.png"
-          alt="JTown Mall Logo"
+          alt="JTown Food & Entertainment Center Logo"
           class="login-logo"
           width="140"
           height="38"
         />
         <h1>Admin Login</h1>
-        <p>Masuk untuk mengelola event, berita, dan promosi JTown Mall</p>
+        <p>Masuk untuk mengelola event, berita, dan promosi JTown Food &amp; Entertainment Center</p>
       </div>
 
       <form @submit.prevent="handleLogin" class="login-form">

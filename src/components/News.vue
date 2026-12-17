@@ -32,7 +32,7 @@ const formatDate = (dateString) => {
     <div class="container">
       <div class="section-header text-center">
         <h2 class="text-gradient">Berita Seputar JTown</h2>
-        <p>Ikuti perkembangan terbaru dan info menarik dari JTown Mall</p>
+        <p>Ikuti perkembangan terbaru dan info menarik dari JTown Food &amp; Entertainment Center</p>
       </div>
 
       <div v-if="isLoading" class="loading-state">

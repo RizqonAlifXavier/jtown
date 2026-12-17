@@ -5,7 +5,10 @@ import { promoService } from '../services/promoService';
 const rawPromos = ref([]);
 const selectedPromo = ref(null);
 const isPaused = ref(false);
+const isInView = ref(true);
+const sectionRef = ref(null);
 const closeBtnRef = ref(null);
+let visibilityObserver = null;
 
 const fallbackPromos = [
   { id: 'f1', title: 'Kiddie Crabs Happy Play Promo', image: '/promo/promo1.jpeg' },
@@ -52,6 +55,15 @@ const handleKeydown = (e) => {
 
 onMounted(async () => {
   window.addEventListener('keydown', handleKeydown);
+  if (typeof IntersectionObserver !== 'undefined' && sectionRef.value) {
+    visibilityObserver = new IntersectionObserver(
+      (entries) => {
+        isInView.value = entries[0]?.isIntersecting ?? true;
+      },
+      { rootMargin: '120px 0px' }
+    );
+    visibilityObserver.observe(sectionRef.value);
+  }
   try {
     const data = await promoService.getAll();
     if (data && data.length > 0) {
@@ -64,24 +76,25 @@ onMounted(async () => {
 
 onUnmounted(() => {
   window.removeEventListener('keydown', handleKeydown);
+  visibilityObserver?.disconnect();
   document.body.style.overflow = '';
 });
 </script>
 
 <template>
-  <section id="promotions" class="promotions section">
+  <section id="promotions" ref="sectionRef" class="promotions section">
     <div class="container">
       <div class="section-header text-center">
         <span class="section-eyebrow">Current Deals</span>
         <h2>Hot Promotions</h2>
-        <p>Penawaran spesial dan promo menarik dari tenant pilihan di JTown Mall</p>
+        <p>Penawaran spesial dan promo menarik dari tenant pilihan di JTown Food &amp; Entertainment Center</p>
       </div>
     </div>
 
     <div class="marquee-viewport">
       <div
         class="marquee-track"
-        :class="{ 'is-paused': isPaused || Boolean(selectedPromo) }"
+        :class="{ 'is-paused': isPaused || !isInView || Boolean(selectedPromo) }"
       >
         <!-- First half -->
         <div class="marquee-group">
@@ -192,7 +205,7 @@ onUnmounted(() => {
           </button>
           <img
             :src="selectedPromo.image"
-            :alt="selectedPromo.title || 'Promo JTown Mall'"
+            :alt="selectedPromo.title || 'Promo JTown Food & Entertainment Center'"
             class="lightbox-image"
           />
           <p v-if="selectedPromo.title" class="lightbox-caption">{{ selectedPromo.title }}</p>
@@ -431,8 +444,14 @@ onUnmounted(() => {
 @media (max-width: 768px) {
   .marquee-viewport {
     padding: 0.75rem 0 1.25rem;
-    mask-image: linear-gradient(to right, transparent, black 4%, black 96%, transparent);
-    -webkit-mask-image: linear-gradient(to right, transparent, black 4%, black 96%, transparent);
+    mask-image: none;
+    -webkit-mask-image: none;
+  }
+
+  .lightbox-overlay {
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    background: rgba(10, 18, 16, 0.9);
   }
 
   .marquee-track {

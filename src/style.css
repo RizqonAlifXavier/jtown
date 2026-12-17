@@ -388,6 +388,13 @@ p {
     scroll-padding-top: 72px;
   }
 
+  #features,
+  #stores,
+  #contact {
+    content-visibility: auto;
+    contain-intrinsic-size: auto 600px;
+  }
+
   .section-header {
     margin-bottom: 2rem;
   }

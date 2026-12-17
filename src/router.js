@@ -1,5 +1,6 @@
 import { createRouter, createWebHistory } from 'vue-router'
 import { authService } from './services/authService'
+import { applyPageSeo, clearDynamicJsonLd } from './utils/seo'
 
 const Home = () => import('./views/Home.vue')
 const EventDetail = () => import('./views/EventDetail.vue')
@@ -32,13 +33,13 @@ const routes = [
     path: '/login',
     name: 'Login',
     component: Login,
-    meta: { layout: 'AdminLayout' } // Use same clean layout or none
+    meta: { layout: 'AdminLayout', noIndex: true, title: 'Admin Login | JTown Food & Entertainment Center' }
   },
   {
     path: '/admin',
     name: 'AdminDashboard',
     component: AdminDashboard,
-    meta: { layout: 'AdminLayout', requiresAuth: true }
+    meta: { layout: 'AdminLayout', requiresAuth: true, noIndex: true, title: 'Admin Dashboard | JTown Food & Entertainment Center' }
   }
 ]
 
@@ -67,6 +68,19 @@ router.beforeEach(async (to, from, next) => {
     }
   } else {
     next();
+  }
+});
+
+router.afterEach((to) => {
+  clearDynamicJsonLd();
+  if (to.meta?.noIndex) {
+    applyPageSeo({
+      title: to.meta.title || 'Admin | JTown Food & Entertainment Center',
+      path: to.path,
+      robots: 'noindex, nofollow',
+    });
+  } else if (to.path === '/') {
+    applyPageSeo({ path: '/' });
   }
 });
 

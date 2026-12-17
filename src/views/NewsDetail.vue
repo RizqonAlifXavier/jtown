@@ -1,8 +1,9 @@
 <script setup>
-import { ref, onMounted, watch } from 'vue';
+import { ref, onMounted, onUnmounted, watch } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
 import { newsService } from '../services/newsService';
 import { sanitizeHtml } from '../utils/sanitize';
+import { applyPageSeo, setDynamicJsonLd, clearDynamicJsonLd, toAbsoluteUrl } from '../utils/seo';
 
 const route = useRoute();
 const router = useRouter();
@@ -14,7 +15,38 @@ const loadNews = async () => {
   isLoading.value = true;
   const id = route.params.id;
   try {
-    newsItem.value = await newsService.getById(id);
+    const loaded = await newsService.getById(id);
+    newsItem.value = loaded;
+    if (loaded) {
+      const plainText = String(loaded.content || '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
+      const desc = plainText ? plainText.slice(0, 155) : 'Berita terbaru dari JTown Food & Entertainment Center Jatinegara, Jakarta Timur.';
+      applyPageSeo({
+        title: `${loaded.title} | JTown Food & Entertainment Center`,
+        description: desc,
+        path: `/news/${loaded.id}`,
+        image: loaded.image || '/BG-Homepage.jpeg',
+      });
+      setDynamicJsonLd({
+        '@context': 'https://schema.org',
+        '@type': 'NewsArticle',
+        headline: loaded.title,
+        datePublished: loaded.date || undefined,
+        image: [toAbsoluteUrl(loaded.image || '/BG-Homepage.jpeg')],
+        publisher: {
+          '@type': 'Organization',
+          name: 'JTown Food & Entertainment Center',
+          url: 'https://www.jtown.id/',
+        },
+      });
+    } else {
+      clearDynamicJsonLd();
+      applyPageSeo({
+        title: 'Berita Tidak Ditemukan | JTown Food & Entertainment Center',
+        description: 'Berita yang Anda cari tidak tersedia.',
+        path: route.fullPath || '/news',
+        robots: 'noindex, nofollow',
+      });
+    }
   } catch (error) {
     console.error('Error loading news:', error);
   } finally {
@@ -38,6 +70,10 @@ const formatDate = (dateString) => {
 
 onMounted(() => {
   loadNews();
+});
+
+onUnmounted(() => {
+  clearDynamicJsonLd();
 });
 
 watch(() => route.params.id, loadNews);
