@@ -9,11 +9,11 @@ const currentYear = new Date().getFullYear();
         <!-- Brand Column -->
         <div class="footer-brand">
           <img
-            src="/logo/JTOWN White no Background.png"
+            src="/logo/JTOWN White no Background.webp"
             alt="JTown Food & Entertainment Center Logo"
             class="footer-logo"
-            width="150"
-            height="42"
+            width="98"
+            height="44"
             loading="lazy"
             decoding="async"
           />
@@ -100,6 +100,7 @@ const currentYear = new Date().getFullYear();
   border-top: 1px solid rgba(255, 255, 255, 0.08);
   width: 100%;
   max-width: 100%;
+  overflow-x: hidden;
   overflow-x: clip;
 }
 

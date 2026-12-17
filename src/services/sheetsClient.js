@@ -1,6 +1,7 @@
 const SCRIPT_URL = (import.meta.env.VITE_GOOGLE_SCRIPT_URL || '').trim();
 const SESSION_KEY = 'jtown_admin_session';
 const CACHE_TTL_MS = 60 * 1000; // 60 detik cache ringan di memori
+const FETCH_TIMEOUT_MS = 18000;
 
 const memoryCache = new Map();
 
@@ -39,11 +40,19 @@ export const getStoredSession = () => {
 };
 
 export const saveStoredSession = (sessionData) => {
-  localStorage.setItem(SESSION_KEY, JSON.stringify(sessionData));
+  try {
+    localStorage.setItem(SESSION_KEY, JSON.stringify(sessionData));
+  } catch {
+    // Abaikan jika browser memblokir storage (mis. Private Mode ketat)
+  }
 };
 
 export const clearStoredSession = () => {
-  localStorage.removeItem(SESSION_KEY);
+  try {
+    localStorage.removeItem(SESSION_KEY);
+  } catch {
+    // Abaikan error storage
+  }
 };
 
 export const invalidateCache = (resource) => {
@@ -55,6 +64,40 @@ export const invalidateCache = (resource) => {
     if (key.startsWith(`${resource}:`)) {
       memoryCache.delete(key);
     }
+  }
+};
+
+const fetchWithTimeout = async (url, options = {}, timeoutMs = FETCH_TIMEOUT_MS) => {
+  const hasAbort = typeof AbortController !== 'undefined';
+  const controller = hasAbort ? new AbortController() : null;
+  const timer = controller ? setTimeout(() => controller.abort(), timeoutMs) : null;
+
+  try {
+    const response = await fetch(url, {
+      ...options,
+      credentials: 'omit',
+      referrerPolicy: 'no-referrer',
+      signal: controller ? controller.signal : undefined,
+    });
+    return response;
+  } catch (err) {
+    if (err?.name === 'AbortError') {
+      throw new Error('Koneksi ke server Google Sheets melebihi batas waktu. Silakan coba lagi.');
+    }
+    throw err;
+  } finally {
+    if (timer) clearTimeout(timer);
+  }
+};
+
+const parseJsonSafe = async (response) => {
+  const text = await response.text();
+  try {
+    return JSON.parse(text);
+  } catch {
+    throw new Error(
+      'Respon server tidak valid. Pastikan Google Apps Script sudah di-deploy dengan akses "Anyone".'
+    );
   }
 };
 
@@ -75,7 +118,7 @@ export const sheetsGet = async (resource, id = null) => {
     url.searchParams.set('id', String(id));
   }
 
-  const response = await fetch(url.toString(), {
+  const response = await fetchWithTimeout(url.toString(), {
     method: 'GET',
     redirect: 'follow',
   });
@@ -84,7 +127,7 @@ export const sheetsGet = async (resource, id = null) => {
     throw new Error(`Google Sheets API error (${response.status})`);
   }
 
-  const result = await response.json();
+  const result = await parseJsonSafe(response);
   if (!result.ok) {
     throw new Error(result.error || 'Gagal membaca data dari Google Sheets');
   }
@@ -110,7 +153,7 @@ export const sheetsPost = async (payload, { requireAuth = true } = {}) => {
   }
 
   // Gunakan text/plain agar terhindar dari CORS preflight pada Google Apps Script Web App
-  const response = await fetch(SCRIPT_URL, {
+  const response = await fetchWithTimeout(SCRIPT_URL, {
     method: 'POST',
     redirect: 'follow',
     headers: {
@@ -123,7 +166,7 @@ export const sheetsPost = async (payload, { requireAuth = true } = {}) => {
     throw new Error(`Google Sheets API error (${response.status})`);
   }
 
-  const result = await response.json();
+  const result = await parseJsonSafe(response);
   if (!result.ok) {
     if (result.error?.toLowerCase().includes('unauthorized')) {
       clearStoredSession();

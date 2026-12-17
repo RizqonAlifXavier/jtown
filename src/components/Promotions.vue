@@ -11,8 +11,8 @@ const closeBtnRef = ref(null);
 let visibilityObserver = null;
 
 const fallbackPromos = [
-  { id: 'f1', title: 'Kiddie Crabs Happy Play Promo', image: '/promo/promo1.jpeg' },
-  { id: 'f2', title: 'Pasar Literasi JTown Jatinegara', image: '/promo/promo2.jpeg' },
+  { id: 'f1', title: 'Kiddie Crabs Happy Play Promo', image: '/promo/promo1.webp' },
+  { id: 'f2', title: 'Pasar Literasi JTown Jatinegara', image: '/promo/promo2.webp' },
 ];
 
 const sourcePromos = computed(() =>
@@ -109,9 +109,12 @@ onUnmounted(() => {
             <img
               :src="promo.image"
               :alt="promo.title || 'JTown Promotion'"
+              width="250"
+              height="333"
               class="promo-image"
               loading="lazy"
               decoding="async"
+              referrerpolicy="no-referrer"
             />
             <span class="promo-zoom-pill" aria-hidden="true">
               <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -138,9 +141,12 @@ onUnmounted(() => {
             <img
               :src="promo.image"
               :alt="promo.title || 'JTown Promotion'"
+              width="250"
+              height="333"
               class="promo-image"
               loading="lazy"
               decoding="async"
+              referrerpolicy="no-referrer"
             />
             <span class="promo-zoom-pill">
               <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -207,6 +213,7 @@ onUnmounted(() => {
             :src="selectedPromo.image"
             :alt="selectedPromo.title || 'Promo JTown Food & Entertainment Center'"
             class="lightbox-image"
+            referrerpolicy="no-referrer"
           />
           <p v-if="selectedPromo.title" class="lightbox-caption">{{ selectedPromo.title }}</p>
         </div>
@@ -225,6 +232,7 @@ onUnmounted(() => {
 .marquee-viewport {
   width: 100%;
   max-width: 1360px;
+  min-height: 402px;
   margin: 0 auto;
   overflow: hidden;
   padding: 1rem 0 1.5rem;
@@ -259,7 +267,11 @@ onUnmounted(() => {
 
 .promo-card {
   position: relative;
-  height: 360px;
+  display: block;
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  height: auto;
   width: auto;
   padding: 0;
   border: 1px solid var(--color-border);
@@ -268,10 +280,7 @@ onUnmounted(() => {
   background: var(--color-surface);
   box-shadow: var(--shadow-sm);
   cursor: pointer;
-  flex-shrink: 0;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
+  flex: 0 0 auto;
   transition:
     transform var(--transition-base),
     box-shadow var(--transition-base),
@@ -289,7 +298,7 @@ onUnmounted(() => {
 }
 
 .promo-image {
-  height: 100%;
+  height: 360px;
   width: auto;
   min-width: 190px;
   max-width: 360px;
@@ -392,6 +401,7 @@ onUnmounted(() => {
 .lightbox-dialog {
   position: relative;
   max-width: min(520px, 100%);
+  max-height: 90vh;
   max-height: 90dvh;
   display: flex;
   flex-direction: column;
@@ -424,6 +434,7 @@ onUnmounted(() => {
 }
 
 .lightbox-image {
+  max-height: 78vh;
   max-height: 78dvh;
   max-width: 100%;
   width: auto;
@@ -443,6 +454,7 @@ onUnmounted(() => {
 /* Mobile continuous smooth auto-scroll */
 @media (max-width: 768px) {
   .marquee-viewport {
+    min-height: 324px;
     padding: 0.75rem 0 1.25rem;
     mask-image: none;
     -webkit-mask-image: none;
@@ -464,22 +476,23 @@ onUnmounted(() => {
   }
 
   .promo-card {
-    height: 290px;
     border-radius: var(--radius-md);
   }
 
   .promo-image {
+    height: 290px;
     min-width: 150px;
     max-width: 280px;
   }
 }
 
 @media (max-width: 480px) {
-  .promo-card {
-    height: 260px;
+  .marquee-viewport {
+    min-height: 294px;
   }
 
   .promo-image {
+    height: 260px;
     min-width: 138px;
     max-width: 250px;
   }

@@ -18,6 +18,7 @@ import Footer from '../components/Footer.vue';
   min-height: 100vh;
   width: 100%;
   max-width: 100%;
+  overflow-x: hidden;
   overflow-x: clip;
   display: flex;
   flex-direction: column;

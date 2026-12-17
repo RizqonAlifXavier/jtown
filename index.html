@@ -220,15 +220,45 @@
       }
     </script>
 
-    <!-- Preconnect Google Fonts & Apps Script -->
+    <!-- Preload Critical Above-the-Fold Hero & Fun Run Poster Images -->
+    <link
+      rel="preload"
+      as="image"
+      href="/BG-Homepage.webp"
+      imagesrcset="/BG-Homepage-mobile.webp 760w, /BG-Homepage.webp 1440w"
+      imagesizes="100vw"
+      fetchpriority="high"
+    />
+    <link
+      rel="preload"
+      as="image"
+      href="/events/jtown-funrun-presale-2026.webp"
+      imagesrcset="/events/jtown-funrun-presale-2026-sm.webp 600w, /events/jtown-funrun-presale-2026.webp 1024w"
+      imagesizes="(max-width: 768px) 92vw, 470px"
+    />
+
+    <!-- Preconnect Google Fonts (Non-Blocking) & DNS-Prefetch Apps Script -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link rel="preconnect" href="https://script.google.com" />
-    <link rel="preconnect" href="https://script.googleusercontent.com" />
+    <link rel="dns-prefetch" href="https://script.google.com" />
+    <link rel="dns-prefetch" href="https://script.googleusercontent.com" />
+    <link
+      rel="preload"
+      as="style"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
+    />
     <link
       href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
       rel="stylesheet"
+      media="print"
+      onload="this.media='all'"
     />
+    <noscript>
+      <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
+        rel="stylesheet"
+      />
+    </noscript>
   </head>
   <body>
     <div id="app"></div>

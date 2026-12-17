@@ -1,9 +1,10 @@
 <script setup>
-import { computed } from 'vue';
+import { computed, defineAsyncComponent } from 'vue';
 import { useRoute } from 'vue-router';
 import MainLayout from './layouts/MainLayout.vue';
-import AdminLayout from './layouts/AdminLayout.vue';
 import { Analytics } from '@vercel/analytics/vue';
+
+const AdminLayout = defineAsyncComponent(() => import('./layouts/AdminLayout.vue'));
 
 const route = useRoute();
 const layouts = {

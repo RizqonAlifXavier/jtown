@@ -23,6 +23,10 @@ const normalizeEvent = (event) => {
 };
 
 export const eventService = {
+  getInitialEvents() {
+    return initialEvents.map(normalizeEvent);
+  },
+
   async getAll() {
     if (!isSheetsConfigured()) {
       return initialEvents.map(normalizeEvent);

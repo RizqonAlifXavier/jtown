@@ -1,6 +1,19 @@
 {
   "headers": [
     {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        }
+      ]
+    },
+    {
       "source": "/assets/(.*)",
       "headers": [
         {
@@ -14,7 +27,7 @@
       "headers": [
         {
           "key": "Cache-Control",
-          "value": "public, max-age=2592000"
+          "value": "public, max-age=2592000, stale-while-revalidate=86400"
         }
       ]
     },
@@ -23,7 +36,16 @@
       "headers": [
         {
           "key": "Cache-Control",
-          "value": "public, max-age=3600"
+          "value": "public, max-age=3600, must-revalidate"
+        }
+      ]
+    },
+    {
+      "source": "/((?!assets/|logo/|promo/|events/|robots\\.txt|sitemap\\.xml|favicon\\.ico|BG-Homepage\\.jpeg|BG-Homepage\\.webp|BG-Homepage-mobile\\.webp).*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-cache, no-store, must-revalidate"
         }
       ]
     },
@@ -32,14 +54,14 @@
       "headers": [
         {
           "key": "Cache-Control",
-          "value": "public, max-age=0, must-revalidate"
+          "value": "no-cache, no-store, must-revalidate"
         }
       ]
     }
   ],
   "rewrites": [
     {
-      "source": "/((?!robots\\.txt|sitemap\\.xml|assets/|logo/|promo/|events/|favicon\\.ico|BG-Homepage\\.jpeg).*)",
+      "source": "/((?!robots\\.txt|sitemap\\.xml|assets/|logo/|promo/|events/|favicon\\.ico|BG-Homepage\\.jpeg|BG-Homepage\\.webp|BG-Homepage-mobile\\.webp).*)",
       "destination": "/index.html"
     }
   ],

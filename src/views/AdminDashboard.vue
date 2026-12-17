@@ -316,7 +316,7 @@ const handleLogout = async () => {
             <tr v-for="promo in promos" :key="promo.id">
               <td>#{{ promo.id }}</td>
               <td><strong>{{ promo.title }}</strong></td>
-              <td><img :src="promo.image" alt="Promo" style="height: 40px; border-radius: 4px;" /></td>
+              <td><img :src="promo.image" alt="Promo" referrerpolicy="no-referrer" style="height: 40px; border-radius: 4px;" /></td>
               <td>
                 <div class="table-actions">
                   <button @click="openEditModal(promo)" class="btn-icon">Edit</button>
@@ -371,7 +371,7 @@ const handleLogout = async () => {
               <label>Image Upload</label>
               <input type="file" accept="image/*" @change="handleFileChange">
               <input v-model="form.image" type="url" placeholder="Or enter URL" style="margin-top: 0.5rem;">
-              <img v-if="form.image" :src="form.image" alt="Preview" style="height: 60px; object-fit: contain; margin-top: 0.5rem; border-radius: 8px;">
+              <img v-if="form.image" :src="form.image" alt="Preview" referrerpolicy="no-referrer" style="height: 60px; object-fit: contain; margin-top: 0.5rem; border-radius: 8px;">
             </div>
             
             <div class="form-group full-width">
@@ -407,7 +407,7 @@ const handleLogout = async () => {
               <label>Image Upload</label>
               <input type="file" accept="image/*" @change="handleFileChange">
               <input v-model="form.image" type="url" placeholder="Or enter URL" style="margin-top: 0.5rem;">
-              <img v-if="form.image" :src="form.image" alt="Preview" style="height: 60px; object-fit: contain; margin-top: 0.5rem; border-radius: 8px;">
+              <img v-if="form.image" :src="form.image" alt="Preview" referrerpolicy="no-referrer" style="height: 60px; object-fit: contain; margin-top: 0.5rem; border-radius: 8px;">
             </div>
             <div class="form-group full-width">
               <label>Content</label>
@@ -424,7 +424,7 @@ const handleLogout = async () => {
               <label>Image Upload</label>
               <input type="file" accept="image/*" @change="handleFileChange">
               <input v-model="form.image" type="url" placeholder="Or enter URL" style="margin-top: 0.5rem;">
-              <img v-if="form.image" :src="form.image" alt="Preview" style="height: 100px; object-fit: contain; margin-top: 0.5rem; border-radius: 8px;">
+              <img v-if="form.image" :src="form.image" alt="Preview" referrerpolicy="no-referrer" style="height: 100px; object-fit: contain; margin-top: 0.5rem; border-radius: 8px;">
             </div>
           </div>
 

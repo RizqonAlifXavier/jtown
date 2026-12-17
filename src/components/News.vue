@@ -52,7 +52,7 @@ const formatDate = (dateString) => {
           :style="{ animationDelay: `${index * 0.1}s` }"
         >
           <div class="news-image" v-if="item.image">
-            <img :src="item.image" :alt="item.title">
+            <img :src="item.image" :alt="item.title" referrerpolicy="no-referrer">
           </div>
           <div class="news-content">
             <div class="news-date">{{ item.date }}</div>
@@ -100,7 +100,7 @@ const formatDate = (dateString) => {
 .news-image img {
   width: 100%;
   height: 100%;
-  object-fit: crop;
+  object-fit: cover;
   transition: transform 0.5s ease;
 }
 

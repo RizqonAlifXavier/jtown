@@ -170,12 +170,16 @@ watch(() => route.params.id, loadNews);
 /* Hero Section */
 .news-hero {
   position: relative;
+  min-height: 44vh;
+  min-height: clamp(290px, 44vh, 440px);
   min-height: clamp(290px, 44dvh, 440px);
   background-color: var(--color-dark);
   background-size: cover;
   background-position: center;
   display: flex;
   align-items: flex-end;
+  padding: 5.5rem 0 4rem;
+  padding: calc(clamp(5.25rem, 10vh, 7rem) + env(safe-area-inset-top)) 0 clamp(3.75rem, 7vh, 5rem);
   padding: calc(clamp(5.25rem, 10dvh, 7rem) + env(safe-area-inset-top)) 0 clamp(3.75rem, 7dvh, 5rem);
 }
 

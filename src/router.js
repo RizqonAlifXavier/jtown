@@ -2,7 +2,7 @@ import { createRouter, createWebHistory } from 'vue-router'
 import { authService } from './services/authService'
 import { applyPageSeo, clearDynamicJsonLd } from './utils/seo'
 
-const Home = () => import('./views/Home.vue')
+import Home from './views/Home.vue'
 const EventDetail = () => import('./views/EventDetail.vue')
 const AdminDashboard = () => import('./views/AdminDashboard.vue')
 const Login = () => import('./views/Login.vue')
@@ -55,20 +55,22 @@ const router = createRouter({
   }
 })
 
-// Navigation Guard
-router.beforeEach(async (to, from, next) => {
+// Navigation Guard (synchronous on public routes so initial Home paint has zero CLS)
+router.beforeEach((to, from, next) => {
   const requiresAuth = to.matched.some(record => record.meta.requiresAuth);
-  
-  if (requiresAuth) {
-    const session = await authService.getSession();
+
+  if (!requiresAuth) {
+    next();
+    return;
+  }
+
+  authService.getSession().then((session) => {
     if (!session) {
       next('/login');
     } else {
       next();
     }
-  } else {
-    next();
-  }
+  });
 });
 
 router.afterEach((to) => {

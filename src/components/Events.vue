@@ -4,9 +4,16 @@ import { useRouter } from 'vue-router';
 import { eventService } from '../services/eventService';
 
 const router = useRouter();
-const events = ref([]);
-const isLoading = ref(true);
-const activeTab = ref('upcoming');
+const initialEventList = eventService.getInitialEvents();
+const events = ref(initialEventList);
+const isLoading = ref(false);
+const hasInitialUpcoming = initialEventList.some(
+  (event) => !eventService.isEventEnded(event.endDate)
+);
+const hasInitialRecentPast = initialEventList.some((event) =>
+  eventService.isRecentPastEvent(event.endDate, 3)
+);
+const activeTab = ref(!hasInitialUpcoming && hasInitialRecentPast ? 'past' : 'upcoming');
 
 // Mobile GPU slider state
 const viewportRef = ref(null);
@@ -43,22 +50,29 @@ const updateMediaMatch = (e) => {
 onMounted(async () => {
   mediaQuery = window.matchMedia('(max-width: 768px)');
   isMobile.value = mediaQuery.matches;
-  mediaQuery.addEventListener('change', updateMediaMatch);
+  if (mediaQuery.addEventListener) {
+    mediaQuery.addEventListener('change', updateMediaMatch);
+  } else if (mediaQuery.addListener) {
+    mediaQuery.addListener(updateMediaMatch);
+  }
 
   if (typeof ResizeObserver !== 'undefined') {
     resizeObserver = new ResizeObserver(syncViewportWidth);
   }
 
   try {
-    events.value = await eventService.getAll();
-    const hasUpcoming = events.value.some(
-      (event) => !eventService.isEventEnded(event.endDate)
-    );
-    const hasRecentPast = events.value.some((event) =>
-      eventService.isRecentPastEvent(event.endDate, 3)
-    );
-    if (!hasUpcoming && hasRecentPast) {
-      activeTab.value = 'past';
+    const remoteEvents = await eventService.getAll();
+    if (Array.isArray(remoteEvents) && remoteEvents.length > 0) {
+      events.value = remoteEvents;
+      const hasUpcoming = events.value.some(
+        (event) => !eventService.isEventEnded(event.endDate)
+      );
+      const hasRecentPast = events.value.some((event) =>
+        eventService.isRecentPastEvent(event.endDate, 3)
+      );
+      if (!hasUpcoming && hasRecentPast) {
+        activeTab.value = 'past';
+      }
     }
   } finally {
     isLoading.value = false;
@@ -74,7 +88,11 @@ watch(viewportRef, (el, prevEl) => {
 });
 
 onUnmounted(() => {
-  mediaQuery?.removeEventListener('change', updateMediaMatch);
+  if (mediaQuery?.removeEventListener) {
+    mediaQuery.removeEventListener('change', updateMediaMatch);
+  } else if (mediaQuery?.removeListener) {
+    mediaQuery.removeListener(updateMediaMatch);
+  }
   resizeObserver?.disconnect();
 });
 
@@ -287,10 +305,13 @@ const viewEventDetail = (eventId) => {
                     v-if="event.image"
                     :src="event.image"
                     :alt="event.title"
+                    width="720"
+                    height="450"
                     class="event-cover"
                     loading="lazy"
                     decoding="async"
                     draggable="false"
+                    referrerpolicy="no-referrer"
                   />
                   <div
                     v-else

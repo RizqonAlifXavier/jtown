@@ -41,10 +41,10 @@ const handleLogin = async () => {
     <div class="login-card">
       <div class="login-header">
         <img
-          src="/logo/JTOWN Black no Background.png"
+          src="/logo/JTOWN Black no Background.webp"
           alt="JTown Food & Entertainment Center Logo"
           class="login-logo"
-          width="140"
+          width="85"
           height="38"
         />
         <h1>Admin Login</h1>
@@ -97,6 +97,7 @@ const handleLogin = async () => {
 
 <style scoped>
 .login-container {
+  min-height: 100vh;
   min-height: 100dvh;
   display: flex;
   align-items: center;
@@ -108,6 +109,8 @@ const handleLogin = async () => {
 .login-card {
   width: 100%;
   max-width: 420px;
+  padding: 2rem 1.75rem;
+  padding: clamp(1.75rem, 4vh, 2.5rem) clamp(1.5rem, 4vw, 2.25rem);
   padding: clamp(1.75rem, 4dvh, 2.5rem) clamp(1.5rem, 4vw, 2.25rem);
   border-radius: var(--radius-xl);
   background: var(--color-surface);

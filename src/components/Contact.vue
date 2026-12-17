@@ -1,10 +1,38 @@
 <script setup>
+import { ref, onMounted, onUnmounted } from 'vue';
+
 const whatsappNumber = '6285183279695';
 const displayNumber = '0851-8327-9695';
 const contactEmail = 'info@jtown.id';
 const mapsUrl = 'https://maps.app.goo.gl/PyCVesoXC7FBJF5N8';
 const mapsEmbedUrl =
   'https://maps.google.com/maps?q=JTown+Food+%26+Entertainment+Center+Jl.+Raya+Jatinegara+Timur+No.+60+Jakarta+Timur+13310&t=&z=16&ie=UTF8&iwloc=&output=embed';
+
+const mapPanelRef = ref(null);
+const shouldLoadMap = ref(false);
+let mapObserver = null;
+
+onMounted(() => {
+  if (typeof IntersectionObserver === 'undefined' || !mapPanelRef.value) {
+    shouldLoadMap.value = true;
+    return;
+  }
+  mapObserver = new IntersectionObserver(
+    (entries) => {
+      if (entries.some((entry) => entry.isIntersecting)) {
+        shouldLoadMap.value = true;
+        mapObserver?.disconnect();
+        mapObserver = null;
+      }
+    },
+    { rootMargin: '350px 0px' }
+  );
+  mapObserver.observe(mapPanelRef.value);
+});
+
+onUnmounted(() => {
+  mapObserver?.disconnect();
+});
 
 const faqs = [
   {
@@ -112,9 +140,10 @@ const faqs = [
           </div>
         </div>
 
-        <!-- Right: Interactive Map Card -->
-        <div class="map-panel">
+        <!-- Right: Interactive Map Card (mounted lazily when scrolled near #contact) -->
+        <div ref="mapPanelRef" class="map-panel">
           <iframe
+            v-if="shouldLoadMap"
             :src="mapsEmbedUrl"
             title="Lokasi JTown Food & Entertainment Center di Google Maps"
             class="map-iframe"
@@ -122,6 +151,19 @@ const faqs = [
             referrerpolicy="no-referrer-when-downgrade"
             allowfullscreen
           ></iframe>
+          <div v-else class="map-placeholder">
+            <div class="map-placeholder-pin" aria-hidden="true">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+                <circle cx="12" cy="10" r="3"/>
+              </svg>
+            </div>
+            <strong class="map-placeholder-title">JTown Food &amp; Entertainment Center</strong>
+            <span class="map-placeholder-sub">Jl. Raya Jatinegara Timur No. 60, Jakarta Timur</span>
+            <button type="button" class="btn btn-secondary map-load-btn" @click="shouldLoadMap = true">
+              Muat Peta Interaktif
+            </button>
+          </div>
           <a
             :href="mapsUrl"
             target="_blank"
@@ -281,6 +323,54 @@ const faqs = [
   display: block;
 }
 
+.map-placeholder {
+  width: 100%;
+  height: 100%;
+  min-height: 400px;
+  padding: 2rem 1.5rem 4.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 0.5rem;
+  background:
+    radial-gradient(circle at 50% 40%, rgba(5, 150, 105, 0.08), transparent 65%),
+    var(--color-surface-muted);
+}
+
+.map-placeholder-pin {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  color: var(--color-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 0.25rem;
+  box-shadow: var(--shadow-xs);
+}
+
+.map-placeholder-title {
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--color-text);
+}
+
+.map-placeholder-sub {
+  font-size: 0.86rem;
+  color: var(--color-text-secondary);
+  margin-bottom: 0.5rem;
+}
+
+.map-load-btn {
+  padding: 0.65rem 1.2rem;
+  font-size: 0.85rem;
+}
+
 .map-floating-link {
   position: absolute;
   bottom: 1rem;
@@ -391,7 +481,8 @@ const faqs = [
   }
 
   .map-panel,
-  .map-iframe {
+  .map-iframe,
+  .map-placeholder {
     min-height: 300px;
   }
 }

@@ -109,12 +109,12 @@ const goHome = () => {
         <div class="nav-content">
           <button type="button" class="logo-btn" @click="goHome" aria-label="JTown Food & Entertainment Center Home">
             <img
-              :src="useLightSurface ? '/logo/JTOWN Black no Background.png' : '/logo/JTOWN White no Background.png'"
+              :src="useLightSurface ? '/logo/JTOWN Black no Background.webp' : '/logo/JTOWN White no Background.webp'"
               alt="JTown Food & Entertainment Center Logo"
               class="logo-image"
               fetchpriority="high"
               decoding="async"
-              width="160"
+              width="98"
               height="44"
             />
           </button>
@@ -442,6 +442,7 @@ const goHome = () => {
     top: 0;
     right: 0;
     width: min(320px, 86vw);
+    height: 100vh;
     height: 100dvh;
     background: #ffffff;
     padding: calc(5.5rem + env(safe-area-inset-top)) 1.25rem calc(1.75rem + env(safe-area-inset-bottom));

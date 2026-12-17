@@ -8,7 +8,12 @@ const props = defineProps({
   },
   posterSrc: {
     type: String,
-    default: '/events/jtown-funrun-presale-2026.jpg',
+    default: '/events/jtown-funrun-presale-2026.webp',
+  },
+  posterSrcset: {
+    type: String,
+    default:
+      '/events/jtown-funrun-presale-2026-sm.webp 600w, /events/jtown-funrun-presale-2026.webp 1024w',
   },
   registerUrl: {
     type: String,
@@ -29,10 +34,24 @@ const handleKeydown = (e) => {
   }
 };
 
+const lockBodyScroll = (lock) => {
+  if (typeof window === 'undefined') return;
+  if (lock) {
+    const scrollbarWidth = window.innerWidth - document.documentElement.clientWidth;
+    document.body.style.overflow = 'hidden';
+    if (scrollbarWidth > 0) {
+      document.body.style.paddingRight = `${scrollbarWidth}px`;
+    }
+  } else {
+    document.body.style.overflow = '';
+    document.body.style.paddingRight = '';
+  }
+};
+
 watch(
   () => props.open,
   async (isOpen) => {
-    document.body.style.overflow = isOpen ? 'hidden' : '';
+    lockBodyScroll(isOpen);
     if (isOpen) {
       await nextTick();
       closeBtnRef.value?.focus();
@@ -47,7 +66,7 @@ onMounted(() => {
 
 onUnmounted(() => {
   window.removeEventListener('keydown', handleKeydown);
-  document.body.style.overflow = '';
+  lockBodyScroll(false);
 });
 </script>
 
@@ -79,6 +98,10 @@ onUnmounted(() => {
           <div class="funrun-poster-wrap">
             <img
               :src="posterSrc"
+              :srcset="posterSrcset"
+              sizes="(max-width: 768px) 94vw, 740px"
+              width="1024"
+              height="576"
               alt="JTown Fun Run Presale Ticket 5K & 1K Kids Run — 14-26 Desember 2026"
               class="funrun-poster"
               decoding="async"
@@ -133,6 +156,7 @@ onUnmounted(() => {
 .funrun-dialog {
   position: relative;
   width: min(740px, 100%);
+  max-height: 92vh;
   max-height: 92dvh;
   background: #111b18;
   border: 1px solid rgba(255, 255, 255, 0.14);
@@ -175,6 +199,8 @@ onUnmounted(() => {
 
 .funrun-poster {
   width: 100%;
+  height: auto;
+  max-height: 66vh;
   max-height: 66dvh;
   object-fit: contain;
   display: block;

@@ -235,12 +235,16 @@ const shareEvent = (platform) => {
 /* Hero Section */
 .event-hero {
   position: relative;
+  min-height: 46vh;
+  min-height: clamp(300px, 46vh, 460px);
   min-height: clamp(300px, 46dvh, 460px);
   background-color: var(--color-dark);
   background-size: cover;
   background-position: center;
   display: flex;
   align-items: flex-end;
+  padding: 5.5rem 0 2.5rem;
+  padding: calc(clamp(5.25rem, 10vh, 7rem) + env(safe-area-inset-top)) 0 clamp(2rem, 4vh, 3.25rem);
   padding: calc(clamp(5.25rem, 10dvh, 7rem) + env(safe-area-inset-top)) 0 clamp(2rem, 4dvh, 3.25rem);
   overflow: hidden;
 }

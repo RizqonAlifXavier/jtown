@@ -2,10 +2,11 @@
 import { ref, onMounted } from 'vue';
 import FunRunModal from './FunRunModal.vue';
 
-const FUNRUN_POSTER = '/events/jtown-funrun-presale-2026.jpg';
+const FUNRUN_POSTER = '/events/jtown-funrun-presale-2026.webp';
+const FUNRUN_POSTER_SRCSET =
+  '/events/jtown-funrun-presale-2026-sm.webp 600w, /events/jtown-funrun-presale-2026.webp 1024w';
 const FUNRUN_REGISTER_URL = 'https://fun-run-azure.vercel.app/';
 
-const isVisible = ref(false);
 const isFunRunModalOpen = ref(false);
 
 const quickHighlights = [
@@ -35,16 +36,12 @@ const quickHighlights = [
 let hasAutoShown = false;
 
 onMounted(() => {
-  requestAnimationFrame(() => {
-    isVisible.value = true;
-  });
-
   if (!window.__jtownFunRunShown && !hasAutoShown) {
     window.__jtownFunRunShown = true;
     hasAutoShown = true;
     setTimeout(() => {
       isFunRunModalOpen.value = true;
-    }, 320);
+    }, 150);
   }
 });
 
@@ -60,13 +57,23 @@ const closeFunRunModal = () => {
 <template>
   <section id="home" class="hero-section">
     <div class="hero-media" aria-hidden="true">
-      <div class="hero-bg"></div>
+      <img
+        src="/BG-Homepage.webp"
+        srcset="/BG-Homepage-mobile.webp 760w, /BG-Homepage.webp 1440w"
+        sizes="100vw"
+        width="1440"
+        height="1080"
+        alt=""
+        fetchpriority="high"
+        decoding="sync"
+        class="hero-bg"
+      />
       <div class="hero-scrim"></div>
     </div>
 
     <div class="container hero-container">
       <!-- Main Split: Left Headline + Right Persistent Fun Run Poster Card -->
-      <div class="hero-main" :class="{ 'is-visible': isVisible }">
+      <div class="hero-main">
         <div class="hero-content">
           <div class="hero-pill">
             <span class="pill-dot"></span>
@@ -111,6 +118,10 @@ const closeFunRunModal = () => {
           >
             <img
               :src="FUNRUN_POSTER"
+              :srcset="FUNRUN_POSTER_SRCSET"
+              sizes="(max-width: 768px) 92vw, 470px"
+              width="1024"
+              height="576"
               alt="JTown Fun Run Presale Ticket — 5K & 1K Kids Run"
               class="event-poster-img"
               decoding="async"
@@ -149,7 +160,7 @@ const closeFunRunModal = () => {
       </div>
 
       <!-- Quick Highlights Bar -->
-      <div class="hero-strip" :class="{ 'is-visible': isVisible }">
+      <div class="hero-strip">
         <div v-for="(item, idx) in quickHighlights" :key="idx" class="strip-item">
           <div class="strip-icon" aria-hidden="true">
             <!-- Clock -->
@@ -193,6 +204,7 @@ const closeFunRunModal = () => {
     <FunRunModal
       :open="isFunRunModalOpen"
       :poster-src="FUNRUN_POSTER"
+      :poster-srcset="FUNRUN_POSTER_SRCSET"
       :register-url="FUNRUN_REGISTER_URL"
       @close="closeFunRunModal"
     />
@@ -202,10 +214,14 @@ const closeFunRunModal = () => {
 <style scoped>
 .hero-section {
   position: relative;
+  min-height: 100vh;
   min-height: 100dvh;
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
+  padding: 5.5rem 0 2rem;
+  padding: calc(clamp(4.75rem, 8.8vh, 6.5rem) + env(safe-area-inset-top)) 0
+    calc(clamp(1rem, 2.6vh, 2.25rem) + env(safe-area-inset-bottom));
   padding: calc(clamp(4.75rem, 8.8dvh, 6.5rem) + env(safe-area-inset-top)) 0
     calc(clamp(1rem, 2.6dvh, 2.25rem) + env(safe-area-inset-bottom));
   overflow: hidden;
@@ -221,9 +237,10 @@ const closeFunRunModal = () => {
 .hero-bg {
   position: absolute;
   inset: 0;
-  background-image: url('/BG-Homepage.jpeg');
-  background-size: cover;
-  background-position: center 42%;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 42%;
   transform: scale(1.02);
 }
 
@@ -256,6 +273,7 @@ const closeFunRunModal = () => {
   display: flex;
   flex-direction: column;
   justify-content: space-between;
+  gap: clamp(1rem, 2.8vh, 2.4rem);
   gap: clamp(1rem, 2.8dvh, 2.4rem);
 }
 
@@ -267,14 +285,6 @@ const closeFunRunModal = () => {
   gap: clamp(1.5rem, 3vw, 3rem);
   width: 100%;
   min-width: 0;
-  opacity: 0;
-  transform: translateY(20px);
-  transition: opacity 0.8s var(--ease-out), transform 0.8s var(--ease-out);
-}
-
-.hero-main.is-visible {
-  opacity: 1;
-  transform: translateY(0);
 }
 
 .hero-content {
@@ -298,6 +308,8 @@ const closeFunRunModal = () => {
   font-size: clamp(0.74rem, 1.1vw, 0.8rem);
   font-weight: 600;
   letter-spacing: 0.04em;
+  margin-bottom: 1rem;
+  margin-bottom: clamp(0.7rem, 1.8vh, 1.35rem);
   margin-bottom: clamp(0.7rem, 1.8dvh, 1.35rem);
 }
 
@@ -309,6 +321,7 @@ const closeFunRunModal = () => {
 }
 
 .hero-title {
+  font-size: clamp(1.75rem, min(4.6vw, 5.8vh), 3.85rem);
   font-size: clamp(1.75rem, min(4.6vw, 5.8dvh), 3.85rem);
   font-weight: 800;
   line-height: 1.08;
@@ -316,6 +329,7 @@ const closeFunRunModal = () => {
   color: #ffffff;
   text-shadow: 0 2px 18px rgba(0, 0, 0, 0.35);
   overflow-wrap: break-word;
+  margin-bottom: clamp(0.6rem, 1.5vh, 1.15rem);
   margin-bottom: clamp(0.6rem, 1.5dvh, 1.15rem);
 }
 
@@ -324,12 +338,14 @@ const closeFunRunModal = () => {
 }
 
 .hero-subtitle {
+  font-size: clamp(0.88rem, min(1.22vw, 1.9vh), 1.06rem);
   font-size: clamp(0.88rem, min(1.22vw, 1.9dvh), 1.06rem);
   font-weight: 500;
   color: rgba(248, 250, 249, 0.94);
   max-width: 520px;
   line-height: 1.65;
   text-shadow: 0 1px 12px rgba(0, 0, 0, 0.55);
+  margin-bottom: clamp(1rem, 2.4vh, 1.85rem);
   margin-bottom: clamp(1rem, 2.4dvh, 1.85rem);
 }
 
@@ -340,11 +356,13 @@ const closeFunRunModal = () => {
 }
 
 .hero-btn-primary {
+  padding: clamp(0.76rem, 1.4vh, 0.94rem) clamp(1.3rem, 2vw, 1.85rem);
   padding: clamp(0.76rem, 1.4dvh, 0.94rem) clamp(1.3rem, 2vw, 1.85rem);
   font-size: clamp(0.86rem, 1.05vw, 0.95rem);
 }
 
 .hero-btn-glass {
+  padding: clamp(0.76rem, 1.4vh, 0.94rem) clamp(1.2rem, 1.9vw, 1.7rem);
   padding: clamp(0.76rem, 1.4dvh, 0.94rem) clamp(1.2rem, 1.9vw, 1.7rem);
   font-size: clamp(0.86rem, 1.05vw, 0.95rem);
   background: rgba(255, 255, 255, 0.12);
@@ -479,16 +497,6 @@ const closeFunRunModal = () => {
   overflow: hidden;
   backdrop-filter: blur(18px);
   -webkit-backdrop-filter: blur(18px);
-  opacity: 0;
-  transform: translateY(20px);
-  transition:
-    opacity 0.9s var(--ease-out) 0.15s,
-    transform 0.9s var(--ease-out) 0.15s;
-}
-
-.hero-strip.is-visible {
-  opacity: 1;
-  transform: translateY(0);
 }
 
 .strip-item {
@@ -496,6 +504,7 @@ const closeFunRunModal = () => {
   align-items: center;
   gap: 0.85rem;
   min-width: 0;
+  padding: clamp(0.7rem, 1.4vh, 1.05rem) clamp(0.8rem, 1.4vw, 1.25rem);
   padding: clamp(0.7rem, 1.4dvh, 1.05rem) clamp(0.8rem, 1.4vw, 1.25rem);
   background: rgba(14, 23, 21, 0.68);
 }
