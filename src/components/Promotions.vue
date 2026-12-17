@@ -246,7 +246,8 @@ onUnmounted(() => {
 
 .promo-card {
   position: relative;
-  width: 268px;
+  height: 360px;
+  width: auto;
   padding: 0;
   border: 1px solid var(--color-border);
   border-radius: var(--radius-lg);
@@ -255,6 +256,9 @@ onUnmounted(() => {
   box-shadow: var(--shadow-sm);
   cursor: pointer;
   flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   transition:
     transform var(--transition-base),
     box-shadow var(--transition-base),
@@ -272,10 +276,11 @@ onUnmounted(() => {
 }
 
 .promo-image {
-  width: 100%;
-  aspect-ratio: 4 / 5;
-  object-fit: contain;
-  background: #ffffff;
+  height: 100%;
+  width: auto;
+  min-width: 190px;
+  max-width: 360px;
+  object-fit: cover;
   display: block;
   transition: transform var(--transition-slow);
 }
@@ -440,14 +445,24 @@ onUnmounted(() => {
   }
 
   .promo-card {
-    width: 210px;
+    height: 290px;
     border-radius: var(--radius-md);
+  }
+
+  .promo-image {
+    min-width: 150px;
+    max-width: 280px;
   }
 }
 
 @media (max-width: 480px) {
   .promo-card {
-    width: 188px;
+    height: 260px;
+  }
+
+  .promo-image {
+    min-width: 138px;
+    max-width: 250px;
   }
 }
 </style>

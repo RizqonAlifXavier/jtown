@@ -44,31 +44,13 @@ export const authService = {
     notifyListeners('SIGNED_OUT', null);
   },
 
+  // Cek sesi lokal secara instan tanpa memblokir navigasi dengan round-trip ekstra;
+  // server Google Apps Script tetap memverifikasi tanda tangan HMAC di setiap aksi tulis/hapus/upload.
   async getSession() {
+    if (!isSheetsConfigured()) return null;
     const stored = getStoredSession();
-    if (!stored) return null;
-
-    if (!isSheetsConfigured()) {
-      return null;
-    }
-
-    try {
-      const res = await sheetsPost(
-        {
-          action: 'verifySession',
-          token: stored.token,
-        },
-        { requireAuth: false }
-      );
-      if (res.ok && res.session) {
-        return stored;
-      }
-      clearStoredSession();
-      return null;
-    } catch {
-      // Jika jaringan sedang lambat tetapi token lokal belum kedaluwarsa, tetap kembalikan sesi lokal
-      return stored;
-    }
+    if (!stored || !stored.token) return null;
+    return stored;
   },
 
   onAuthStateChange(callback) {

@@ -35,39 +35,44 @@ const initialFormState = {
 const form = reactive({ ...initialFormState });
 const newTerm = ref('');
 const selectedFile = ref(null);
+let preparedImagePromise = null;
 
 const isLoading = ref(false);
+const saveStatus = ref('');
 
 onMounted(async () => {
-  await loadEvents();
-  await loadNews();
-  await loadPromos();
+  await loadAllData();
 });
 
-const loadNews = async () => {
+const loadAllData = async () => {
   isLoading.value = true;
   try {
-    newsItems.value = await newsService.getAll();
+    const [eventsData, newsData, promosData] = await Promise.all([
+      eventService.getAll(),
+      newsService.getAll(),
+      promoService.getAll(),
+    ]);
+    events.value = eventsData;
+    newsItems.value = newsData;
+    promos.value = promosData;
   } finally {
     isLoading.value = false;
   }
 };
 
 const loadEvents = async () => {
-  isLoading.value = true;
-  try {
-    events.value = await eventService.getAll();
-  } finally {
-    isLoading.value = false;
-  }
+  events.value = await eventService.getAll();
 };
 
-const loadPromos = async () => {
-  isLoading.value = true;
-  try {
-    promos.value = await promoService.getAll();
-  } finally {
-    isLoading.value = false;
+const upsertItem = (listRef, savedItem, prepend = false) => {
+  if (!savedItem) return;
+  const idx = listRef.value.findIndex((item) => String(item.id) === String(savedItem.id));
+  if (idx !== -1) {
+    listRef.value.splice(idx, 1, savedItem);
+  } else if (prepend) {
+    listRef.value.unshift(savedItem);
+  } else {
+    listRef.value.push(savedItem);
   }
 };
 
@@ -88,6 +93,8 @@ const openAddModal = () => {
   Object.assign(form, initialFormState);
   form.terms = [];
   selectedFile.value = null;
+  preparedImagePromise = null;
+  saveStatus.value = '';
   
   if (activeTab.value === 'promotions') {
     form.image = '';
@@ -101,12 +108,16 @@ const openEditModal = (item) => {
   Object.assign(form, item);
   if (!form.terms) form.terms = [];
   selectedFile.value = null;
+  preparedImagePromise = null;
+  saveStatus.value = '';
   isModalOpen.value = true;
 };
 
 const closeModal = () => {
   isModalOpen.value = false;
   selectedFile.value = null;
+  preparedImagePromise = null;
+  saveStatus.value = '';
 };
 
 const addTerm = () => {
@@ -124,8 +135,9 @@ const handleFileChange = (event) => {
   const file = event.target.files[0];
   if (file) {
     selectedFile.value = file;
-    // Create local preview URL
+    // Preview lokal instan & mulai kompresi di background selagi user mengisi form
     form.image = URL.createObjectURL(file);
+    preparedImagePromise = storageService.prepareImage(file);
   }
 };
 
@@ -135,13 +147,13 @@ const handleDelete = async (id) => {
       isLoading.value = true;
       if (activeTab.value === 'events') {
         await eventService.delete(id);
-        await loadEvents();
+        events.value = events.value.filter((item) => String(item.id) !== String(id));
       } else if (activeTab.value === 'news') {
         await newsService.delete(id);
-        await loadNews();
+        newsItems.value = newsItems.value.filter((item) => String(item.id) !== String(id));
       } else {
         await promoService.delete(id);
-        await loadPromos();
+        promos.value = promos.value.filter((item) => String(item.id) !== String(id));
       }
     } catch (error) {
       alert('Error deleting: ' + error.message);
@@ -155,28 +167,34 @@ const handleSave = async () => {
   try {
     isLoading.value = true;
     
-    // Upload file if selected
+    // Upload gambar yang sudah dikompres jika user memilih file
     if (selectedFile.value) {
+      saveStatus.value = 'Mengunggah gambar...';
       const folder = activeTab.value;
-      const publicUrl = await storageService.uploadImage(selectedFile.value, folder);
+      const prepared = preparedImagePromise
+        ? await preparedImagePromise
+        : selectedFile.value;
+      const publicUrl = await storageService.uploadImage(prepared, folder);
       form.image = publicUrl;
     }
 
+    saveStatus.value = 'Menyimpan data...';
     if (activeTab.value === 'events') {
-      await eventService.save({ ...form });
-      await loadEvents();
+      const saved = await eventService.save({ ...form });
+      upsertItem(events, saved);
     } else if (activeTab.value === 'news') {
-      await newsService.save({ ...form });
-      await loadNews();
+      const saved = await newsService.save({ ...form });
+      upsertItem(newsItems, saved, true);
     } else {
-      await promoService.save({ ...form });
-      await loadPromos();
+      const saved = await promoService.save({ ...form });
+      upsertItem(promos, saved, true);
     }
     closeModal();
   } catch (error) {
     alert('Error saving: ' + error.message);
   } finally {
     isLoading.value = false;
+    saveStatus.value = '';
   }
 };
 
@@ -411,8 +429,10 @@ const handleLogout = async () => {
           </div>
 
           <footer class="form-actions">
-            <button type="button" @click="closeModal" class="btn btn-secondary">Cancel</button>
-            <button type="submit" class="btn btn-primary" :disabled="isLoading">{{ isEditing ? 'Update' : 'Create' }} <span v-if="isLoading">...</span></button>
+            <button type="button" @click="closeModal" class="btn btn-secondary" :disabled="isLoading">Cancel</button>
+            <button type="submit" class="btn btn-primary" :disabled="isLoading">
+              {{ isLoading ? (saveStatus || 'Menyimpan...') : (isEditing ? 'Update' : 'Create') }}
+            </button>
           </footer>
         </form>
       </div>
