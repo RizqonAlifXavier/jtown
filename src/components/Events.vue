@@ -54,7 +54,10 @@ onMounted(async () => {
     const hasUpcoming = events.value.some(
       (event) => !eventService.isEventEnded(event.endDate)
     );
-    if (!hasUpcoming && events.value.length > 0) {
+    const hasRecentPast = events.value.some((event) =>
+      eventService.isRecentPastEvent(event.endDate, 3)
+    );
+    if (!hasUpcoming && hasRecentPast) {
       activeTab.value = 'past';
     }
   } finally {
@@ -76,11 +79,23 @@ onUnmounted(() => {
 });
 
 const upcomingEvents = computed(() =>
-  events.value.filter((event) => !eventService.isEventEnded(event.endDate))
+  events.value
+    .filter((event) => !eventService.isEventEnded(event.endDate))
+    .sort((a, b) => {
+      const dateA = eventService.parseEndDate(a.endDate)?.getTime() || 0;
+      const dateB = eventService.parseEndDate(b.endDate)?.getTime() || 0;
+      return dateA - dateB;
+    })
 );
 
 const pastEvents = computed(() =>
-  events.value.filter((event) => eventService.isEventEnded(event.endDate))
+  events.value
+    .filter((event) => eventService.isRecentPastEvent(event.endDate, 3))
+    .sort((a, b) => {
+      const dateA = eventService.parseEndDate(a.endDate)?.getTime() || 0;
+      const dateB = eventService.parseEndDate(b.endDate)?.getTime() || 0;
+      return dateB - dateA;
+    })
 );
 
 const displayedEvents = computed(() =>
@@ -387,8 +402,20 @@ const viewEventDetail = (eventId) => {
             <line x1="3" y1="10" x2="21" y2="10"/>
           </svg>
         </div>
-        <h3>Belum ada event mendatang saat ini</h3>
-        <p>Ikuti Instagram @jtown.mall atau lihat kembali highlight acara sebelumnya.</p>
+        <h3>
+          {{
+            activeTab === 'upcoming'
+              ? 'Belum ada event mendatang saat ini'
+              : 'Belum ada highlight event dalam 3 bulan terakhir'
+          }}
+        </h3>
+        <p>
+          {{
+            activeTab === 'upcoming'
+              ? 'Ikuti Instagram @jtown.mall untuk info acara terbaru di JTown Mall.'
+              : 'Highlight hanya menampilkan acara yang berlangsung dalam 3 bulan terakhir.'
+          }}
+        </p>
         <button
           v-if="activeTab === 'upcoming' && pastEvents.length > 0"
           type="button"

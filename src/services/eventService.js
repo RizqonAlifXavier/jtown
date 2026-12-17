@@ -89,16 +89,37 @@ export const eventService = {
     return this.migrateLocalToSheets();
   },
 
+  parseEndDate(endDate) {
+    if (!endDate) return null;
+    if (typeof endDate === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(endDate.trim())) {
+      const [y, m, d] = endDate.trim().split('-').map(Number);
+      return new Date(y, m - 1, d, 23, 59, 59, 999);
+    }
+    const parsed = new Date(endDate);
+    if (isNaN(parsed.getTime())) return null;
+    parsed.setHours(23, 59, 59, 999);
+    return parsed;
+  },
+
   isEventEnded(endDate) {
-    if (!endDate) return false;
+    const eventEnd = this.parseEndDate(endDate);
+    if (!eventEnd) return false;
 
     const today = new Date();
     today.setHours(0, 0, 0, 0);
-
-    const eventEnd = new Date(endDate);
-    if (isNaN(eventEnd.getTime())) return false;
-
-    eventEnd.setHours(23, 59, 59, 999);
     return today > eventEnd;
+  },
+
+  isRecentPastEvent(endDate, months = 3) {
+    const eventEnd = this.parseEndDate(endDate);
+    if (!eventEnd) return false;
+
+    const today = new Date();
+    today.setHours(0, 0, 0, 0);
+    if (today <= eventEnd) return false;
+
+    const cutoff = new Date(today);
+    cutoff.setMonth(cutoff.getMonth() - months);
+    return eventEnd >= cutoff;
   },
 };
