@@ -139,7 +139,7 @@ const goHome = () => {
               rel="noopener noreferrer"
               class="nav-cta"
             >
-              <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
                 <circle cx="12" cy="10" r="3"/>
               </svg>
@@ -183,7 +183,7 @@ const goHome = () => {
           @click.prevent="scrollToSection(item.id)"
         >
           <span>{{ item.label }}</span>
-          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <polyline points="9 18 15 12 9 6"/>
           </svg>
         </a>
@@ -197,13 +197,13 @@ const goHome = () => {
           class="btn btn-primary mobile-cta"
           @click="isMenuOpen = false"
         >
-          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
             <circle cx="12" cy="10" r="3"/>
           </svg>
           <span>Get Directions</span>
         </a>
-        <p class="mobile-hours">Open Daily &middot; 10:00 &ndash; 22:00 WIB</p>
+        <p class="mobile-hours">Buka setiap hari, 10:00–22:00 WIB</p>
       </div>
     </nav>
   </div>
@@ -216,11 +216,11 @@ const goHome = () => {
   left: 0;
   right: 0;
   z-index: 1000;
-  padding: calc(1.05rem + env(safe-area-inset-top)) 0 1.05rem;
-  background: linear-gradient(180deg, rgba(10, 18, 16, 0.72) 0%, rgba(10, 18, 16, 0.15) 100%);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  padding: calc(16px + env(safe-area-inset-top)) 0 16px;
+  background: rgba(17, 25, 23, 0.72);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
   transition:
     background-color var(--transition-base),
     padding var(--transition-base),
@@ -229,19 +229,19 @@ const goHome = () => {
 }
 
 .navbar--solid {
-  padding: calc(0.75rem + env(safe-area-inset-top)) 0 0.75rem;
-  background: rgba(255, 255, 255, 0.94);
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
+  padding: calc(12px + env(safe-area-inset-top)) 0 12px;
+  background: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
   border-bottom: 1px solid var(--color-border);
-  box-shadow: 0 4px 24px rgba(14, 23, 21, 0.06);
+  box-shadow: var(--shadow-xs);
 }
 
 .nav-content {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  gap: 1.5rem;
+  gap: 24px;
 }
 
 .logo-btn {
@@ -260,7 +260,7 @@ const goHome = () => {
 }
 
 .logo-image {
-  height: 44px;
+  height: 40px;
   width: auto;
   object-fit: contain;
 }
@@ -268,17 +268,20 @@ const goHome = () => {
 .nav-desktop {
   display: flex;
   align-items: center;
-  gap: 0.35rem;
+  gap: 4px;
 }
 
 .nav-link {
-  font-family: var(--font-display);
-  font-size: 0.9rem;
-  font-weight: 600;
-  color: rgba(255, 255, 255, 0.86);
+  font-family: var(--font-family);
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.82);
   text-decoration: none;
-  padding: 0.5rem 0.9rem;
-  border-radius: var(--radius-full);
+  height: 36px;
+  padding: 0 12px;
+  display: inline-flex;
+  align-items: center;
+  border-radius: var(--radius-sm);
   transition:
     color var(--transition-fast),
     background-color var(--transition-fast);
@@ -286,12 +289,12 @@ const goHome = () => {
 
 .nav-link:hover {
   color: #ffffff;
-  background: rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.1);
 }
 
 .nav-link.active {
   color: #ffffff;
-  background: rgba(16, 185, 129, 0.28);
+  background: rgba(255, 255, 255, 0.14);
 }
 
 .navbar--solid .nav-link {
@@ -311,41 +314,43 @@ const goHome = () => {
 .nav-actions {
   display: flex;
   align-items: center;
-  gap: 0.75rem;
+  gap: 12px;
   z-index: 1002;
 }
 
 .nav-cta {
   display: inline-flex;
   align-items: center;
-  gap: 0.45rem;
-  padding: 0.6rem 1.15rem;
-  border-radius: var(--radius-full);
-  font-family: var(--font-display);
-  font-size: 0.85rem;
-  font-weight: 600;
+  gap: 8px;
+  height: 36px;
+  padding: 0 16px;
+  border-radius: var(--radius-sm);
+  font-family: var(--font-family);
+  font-size: 0.875rem;
+  font-weight: 500;
   text-decoration: none;
   color: #ffffff;
   background: var(--color-primary);
-  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14);
   transition:
     background-color var(--transition-fast),
-    transform var(--transition-fast),
-    box-shadow var(--transition-fast);
+    transform var(--transition-fast);
 }
 
 .nav-cta:hover {
   background: var(--color-primary-hover);
-  transform: translateY(-1px);
-  box-shadow: 0 8px 20px rgba(5, 150, 105, 0.35);
+}
+
+.nav-cta:active {
+  transform: scale(0.98);
 }
 
 .menu-toggle {
   display: none;
-  width: 44px;
-  height: 44px;
+  width: 40px;
+  height: 40px;
   border-radius: var(--radius-sm);
-  border: 1px solid rgba(255, 255, 255, 0.22);
+  border: 1px solid rgba(255, 255, 255, 0.18);
   background: rgba(255, 255, 255, 0.08);
   flex-direction: column;
   align-items: center;
@@ -361,11 +366,11 @@ const goHome = () => {
 }
 
 .menu-toggle span {
-  width: 20px;
-  height: 2px;
+  width: 18px;
+  height: 1.5px;
   background: #ffffff;
   border-radius: 2px;
-  transition: transform 0.25s var(--ease-out), opacity 0.2s ease;
+  transition: transform 220ms var(--ease-out), opacity 160ms var(--ease-out);
 }
 
 .navbar--solid .menu-toggle span {
@@ -373,7 +378,7 @@ const goHome = () => {
 }
 
 .menu-toggle.is-open span:nth-child(1) {
-  transform: translateY(7px) rotate(45deg);
+  transform: translateY(6.5px) rotate(45deg);
 }
 
 .menu-toggle.is-open span:nth-child(2) {
@@ -381,7 +386,7 @@ const goHome = () => {
 }
 
 .menu-toggle.is-open span:nth-child(3) {
-  transform: translateY(-7px) rotate(-45deg);
+  transform: translateY(-6.5px) rotate(-45deg);
 }
 
 /* Mobile Backdrop & Drawer */
@@ -407,9 +412,10 @@ const goHome = () => {
   }
 
   .navbar {
+    padding: calc(12px + env(safe-area-inset-top)) 0 12px;
     backdrop-filter: none;
     -webkit-backdrop-filter: none;
-    background: rgba(10, 18, 16, 0.84);
+    background: rgba(17, 25, 23, 0.92);
   }
 
   .navbar--solid {
@@ -422,10 +428,10 @@ const goHome = () => {
     display: block;
     position: fixed;
     inset: 0;
-    background: rgba(14, 23, 21, 0.62);
+    background: rgba(17, 25, 23, 0.56);
     opacity: 0;
     pointer-events: none;
-    transition: opacity 0.24s ease;
+    transition: opacity 200ms var(--ease-out);
     z-index: 998;
   }
 
@@ -441,18 +447,19 @@ const goHome = () => {
     position: fixed;
     top: 0;
     right: 0;
-    width: min(320px, 86vw);
+    width: min(304px, 84vw);
     height: 100vh;
     height: 100dvh;
     background: #ffffff;
-    padding: calc(5.5rem + env(safe-area-inset-top)) 1.25rem calc(1.75rem + env(safe-area-inset-bottom));
+    padding: calc(80px + env(safe-area-inset-top)) 16px calc(24px + env(safe-area-inset-bottom));
     overflow-y: auto;
     overscroll-behavior: contain;
-    box-shadow: -12px 0 40px rgba(14, 23, 21, 0.16);
+    border-left: 1px solid var(--color-border);
+    box-shadow: -8px 0 32px rgba(17, 25, 23, 0.12);
     transform: translateX(100%);
     visibility: hidden;
     pointer-events: none;
-    transition: transform 0.32s var(--ease-out), visibility 0.32s;
+    transition: transform 260ms var(--ease-out), visibility 260ms;
     z-index: 999;
   }
 
@@ -465,19 +472,19 @@ const goHome = () => {
   .mobile-drawer-links {
     display: flex;
     flex-direction: column;
-    gap: 0.35rem;
+    gap: 4px;
   }
 
   .mobile-link {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    min-height: 48px;
-    padding: 0.85rem 1rem;
-    border-radius: var(--radius-md);
-    font-family: var(--font-display);
-    font-size: 1rem;
-    font-weight: 600;
+    min-height: 44px;
+    padding: 0 12px;
+    border-radius: var(--radius-sm);
+    font-family: var(--font-family);
+    font-size: 0.9375rem;
+    font-weight: 500;
     color: var(--color-text);
     text-decoration: none;
     transition: background-color var(--transition-fast), color var(--transition-fast);
@@ -495,10 +502,10 @@ const goHome = () => {
 
   .mobile-drawer-footer {
     border-top: 1px solid var(--color-border);
-    padding-top: 1.25rem;
+    padding-top: 16px;
     display: flex;
     flex-direction: column;
-    gap: 0.85rem;
+    gap: 12px;
   }
 
   .mobile-cta {
@@ -507,7 +514,8 @@ const goHome = () => {
 
   .mobile-hours {
     text-align: center;
-    font-size: 0.8rem;
+    font-size: 0.8125rem;
+    font-variant-numeric: tabular-nums;
     color: var(--color-text-muted);
     margin: 0;
   }

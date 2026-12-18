@@ -124,6 +124,11 @@ const canScrollPrev = computed(() => activeSlide.value > 0);
 const canScrollNext = computed(
   () => activeSlide.value < displayedEvents.value.length - 1
 );
+const slideProgress = computed(() => {
+  const total = displayedEvents.value.length;
+  if (total <= 1) return 1;
+  return (activeSlide.value + 1) / total;
+});
 
 const trackStyle = computed(() => {
   if (!isMobile.value) return {};
@@ -229,9 +234,9 @@ const viewEventDetail = (eventId) => {
     <div class="container">
       <div class="events-header">
         <div class="section-header">
-          <span class="section-eyebrow">What's Happening</span>
+          <span class="section-eyebrow">Agenda &amp; komunitas</span>
           <h2>Events &amp; Community</h2>
-          <p>Rangkaian acara komunitas, pertunjukan hiburan, dan kompetisi seru di JTown Food &amp; Entertainment Center</p>
+          <p>Rangkaian acara komunitas, pertunjukan hiburan, dan kompetisi di JTown Food &amp; Entertainment Center</p>
         </div>
 
         <div v-if="events.length > 0" class="events-tabs" role="tablist" aria-label="Filter event">
@@ -327,7 +332,7 @@ const viewEventDetail = (eventId) => {
                 <div class="event-body">
                   <div class="event-meta-row">
                     <span class="meta-chip">
-                      <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                         <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
                         <line x1="16" y1="2" x2="16" y2="6"/>
                         <line x1="8" y1="2" x2="8" y2="6"/>
@@ -336,7 +341,7 @@ const viewEventDetail = (eventId) => {
                       <span>{{ event.date }}</span>
                     </span>
                     <span v-if="event.location" class="meta-chip">
-                      <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                         <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
                         <circle cx="12" cy="10" r="3"/>
                       </svg>
@@ -353,8 +358,8 @@ const viewEventDetail = (eventId) => {
                       class="event-link"
                       @click.stop="viewEventDetail(event.id)"
                     >
-                      <span>Lihat Detail</span>
-                      <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <span>Lihat detail</span>
+                      <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                         <line x1="5" y1="12" x2="19" y2="12"/>
                         <polyline points="12 5 19 12 12 19"/>
                       </svg>
@@ -366,23 +371,17 @@ const viewEventDetail = (eventId) => {
           </div>
         </div>
 
-        <!-- Mobile Left/Right Navigation Controls -->
+        <!-- Mobile Left/Right Navigation Controls (clean counter + progress rail, zero dots) -->
         <div v-if="displayedEvents.length > 1" class="mobile-slider-controls">
           <div class="slider-progress" aria-live="polite">
             <span class="slider-counter">
               {{ activeSlide + 1 }} <span class="slider-counter-sep">/</span> {{ displayedEvents.length }}
             </span>
-            <div class="slider-dots" role="tablist" aria-label="Pilih slide event">
-              <button
-                v-for="(item, idx) in displayedEvents"
-                :key="item.id"
-                type="button"
-                class="slider-dot"
-                :class="{ active: activeSlide === idx }"
-                :aria-label="`Ke event ${idx + 1}: ${item.title}`"
-                :aria-current="activeSlide === idx ? 'true' : undefined"
-                @click="goToSlide(idx)"
-              ></button>
+            <div class="slider-rail" aria-hidden="true">
+              <div
+                class="slider-rail-fill"
+                :style="{ transform: `scaleX(${slideProgress})` }"
+              ></div>
             </div>
           </div>
 
@@ -394,7 +393,7 @@ const viewEventDetail = (eventId) => {
               aria-label="Event sebelumnya"
               @click="slideBy(-1)"
             >
-              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <polyline points="15 18 9 12 15 6"/>
               </svg>
             </button>
@@ -405,7 +404,7 @@ const viewEventDetail = (eventId) => {
               aria-label="Event berikutnya"
               @click="slideBy(1)"
             >
-              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <polyline points="9 18 15 12 9 6"/>
               </svg>
             </button>
@@ -460,40 +459,43 @@ const viewEventDetail = (eventId) => {
   display: flex;
   align-items: flex-end;
   justify-content: space-between;
-  gap: 2rem;
-  margin-bottom: 2.75rem;
+  gap: 24px;
+  margin-bottom: 36px;
   flex-wrap: wrap;
 }
 
 .events-header .section-header {
   margin-bottom: 0;
-  max-width: 580px;
+  max-width: 560px;
 }
 
 .events-tabs {
   display: inline-flex;
-  padding: 0.3rem;
+  padding: 4px;
   background: var(--color-surface-muted);
   border: 1px solid var(--color-border);
-  border-radius: var(--radius-full);
-  gap: 0.25rem;
+  border-radius: var(--radius-md);
+  gap: 4px;
 }
 
 .tab-btn {
   display: inline-flex;
   align-items: center;
-  gap: 0.45rem;
-  min-height: 40px;
-  padding: 0.55rem 1.15rem;
+  gap: 8px;
+  min-height: 36px;
+  padding: 0 16px;
   border: none;
-  border-radius: var(--radius-full);
+  border-radius: var(--radius-sm);
   background: transparent;
   color: var(--color-text-secondary);
-  font-family: var(--font-display);
+  font-family: var(--font-family);
   font-size: 0.875rem;
-  font-weight: 600;
+  font-weight: 500;
   cursor: pointer;
-  transition: all var(--transition-fast);
+  transition:
+    color var(--transition-fast),
+    background-color var(--transition-fast),
+    box-shadow var(--transition-fast);
 }
 
 .tab-btn:hover {
@@ -507,21 +509,13 @@ const viewEventDetail = (eventId) => {
 }
 
 .tab-count {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-width: 20px;
-  height: 20px;
-  padding: 0 6px;
-  border-radius: var(--radius-full);
-  background: rgba(15, 23, 21, 0.07);
-  font-size: 0.72rem;
-  font-weight: 700;
-  color: var(--color-text-secondary);
+  font-size: 0.75rem;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  color: var(--color-text-muted);
 }
 
 .tab-btn.active .tab-count {
-  background: var(--color-primary-soft);
   color: var(--color-primary);
 }
 
@@ -539,8 +533,8 @@ const viewEventDetail = (eventId) => {
 
 .events-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 1.5rem;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
 }
 
 .event-slide {
@@ -558,15 +552,13 @@ const viewEventDetail = (eventId) => {
   overflow: hidden;
   cursor: pointer;
   transition:
-    transform var(--transition-base),
-    box-shadow var(--transition-base),
-    border-color var(--transition-base);
+    box-shadow var(--transition-fast),
+    border-color var(--transition-fast);
 }
 
 .event-card:hover {
-  transform: translateY(-5px);
-  box-shadow: var(--shadow-lg);
-  border-color: var(--color-primary-border);
+  box-shadow: var(--shadow-md);
+  border-color: var(--color-border-strong);
 }
 
 .event-media {
@@ -582,39 +574,31 @@ const viewEventDetail = (eventId) => {
   height: 100%;
   object-fit: cover;
   user-select: none;
-  transition: transform 0.6s var(--ease-out);
-}
-
-.event-card:hover .event-cover {
-  transform: scale(1.06);
 }
 
 .event-media-scrim {
   position: absolute;
   inset: 0;
-  background: linear-gradient(180deg, rgba(14, 23, 21, 0.12) 0%, rgba(14, 23, 21, 0.42) 100%);
+  background: linear-gradient(180deg, rgba(17, 25, 23, 0.08) 0%, rgba(17, 25, 23, 0.36) 100%);
   pointer-events: none;
 }
 
 .event-badge {
   position: absolute;
-  top: 0.9rem;
-  left: 0.9rem;
-  padding: 0.32rem 0.75rem;
-  border-radius: var(--radius-full);
-  background: rgba(255, 255, 255, 0.96);
-  border: 1px solid rgba(14, 23, 21, 0.08);
+  top: 12px;
+  left: 12px;
+  padding: 4px 10px;
+  border-radius: var(--radius-xs);
+  background: rgba(255, 255, 255, 0.95);
+  border: 1px solid var(--color-border);
   color: var(--color-text);
-  font-family: var(--font-display);
-  font-size: 0.72rem;
-  font-weight: 700;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  box-shadow: var(--shadow-xs);
+  font-family: var(--font-family);
+  font-size: 0.75rem;
+  font-weight: 500;
 }
 
 .event-body {
-  padding: 1.4rem 1.45rem 1.5rem;
+  padding: 20px;
   display: flex;
   flex-direction: column;
   flex: 1;
@@ -625,8 +609,8 @@ const viewEventDetail = (eventId) => {
 .event-meta-row {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.5rem 1rem;
-  margin-bottom: 0.85rem;
+  gap: 6px 12px;
+  margin-bottom: 12px;
   min-width: 0;
   max-width: 100%;
 }
@@ -634,9 +618,10 @@ const viewEventDetail = (eventId) => {
 .meta-chip {
   display: inline-flex;
   align-items: center;
-  gap: 0.38rem;
-  font-size: 0.78rem;
-  font-weight: 500;
+  gap: 6px;
+  font-size: 0.75rem;
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
   color: var(--color-text-muted);
   min-width: 0;
   max-width: 100%;
@@ -648,11 +633,11 @@ const viewEventDetail = (eventId) => {
 }
 
 .event-title {
-  font-size: 1.18rem;
-  font-weight: 700;
+  font-size: 1.0625rem;
+  font-weight: 600;
   color: var(--color-text);
-  line-height: 1.32;
-  margin-bottom: 0.55rem;
+  line-height: 1.35;
+  margin-bottom: 8px;
   display: -webkit-box;
   -webkit-line-clamp: 2;
   -webkit-box-orient: vertical;
@@ -660,10 +645,10 @@ const viewEventDetail = (eventId) => {
 }
 
 .event-subtitle {
-  font-size: 0.9rem;
+  font-size: 0.875rem;
   color: var(--color-text-secondary);
-  line-height: 1.6;
-  margin-bottom: 1.25rem;
+  line-height: 1.55;
+  margin-bottom: 16px;
   display: -webkit-box;
   -webkit-line-clamp: 2;
   -webkit-box-orient: vertical;
@@ -672,28 +657,27 @@ const viewEventDetail = (eventId) => {
 
 .event-footer {
   margin-top: auto;
-  padding-top: 1rem;
+  padding-top: 12px;
   border-top: 1px solid var(--color-border);
 }
 
 .event-link {
   display: inline-flex;
   align-items: center;
-  gap: 0.45rem;
+  gap: 6px;
   background: none;
   border: none;
-  min-height: 40px;
-  padding: 0.25rem 0;
-  font-family: var(--font-display);
-  font-size: 0.88rem;
-  font-weight: 700;
+  min-height: 36px;
+  padding: 0;
+  font-family: var(--font-family);
+  font-size: 0.875rem;
+  font-weight: 500;
   color: var(--color-primary);
   cursor: pointer;
-  transition: gap var(--transition-fast), color var(--transition-fast);
+  transition: color var(--transition-fast);
 }
 
 .event-card:hover .event-link {
-  gap: 0.7rem;
   color: var(--color-primary-hover);
 }
 
@@ -717,15 +701,15 @@ const viewEventDetail = (eventId) => {
 }
 
 .skeleton-body {
-  padding: 1.4rem;
+  padding: 20px;
   display: flex;
   flex-direction: column;
-  gap: 0.75rem;
+  gap: 12px;
 }
 
 .skeleton-line {
-  height: 14px;
-  border-radius: 6px;
+  height: 12px;
+  border-radius: 4px;
   background: var(--color-surface-muted);
 }
 
@@ -740,51 +724,51 @@ const viewEventDetail = (eventId) => {
 /* Empty State */
 .empty-state {
   text-align: center;
-  padding: 3.5rem 1.5rem;
+  padding: 48px 24px;
   border-radius: var(--radius-lg);
   background: var(--color-background);
-  border: 1px dashed var(--color-border-strong);
+  border: 1px solid var(--color-border);
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 0.75rem;
+  gap: 12px;
 }
 
 .empty-icon {
-  width: 48px;
-  height: 48px;
-  border-radius: 50%;
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius-sm);
   background: var(--color-surface);
   border: 1px solid var(--color-border);
-  color: var(--color-text);
+  color: var(--color-text-secondary);
   display: flex;
   align-items: center;
   justify-content: center;
-  margin-bottom: 0.25rem;
+  margin-bottom: 4px;
 }
 
 .empty-state h3 {
-  font-size: 1.2rem;
+  font-size: 1.125rem;
   margin: 0;
 }
 
 .empty-state p {
-  font-size: 0.92rem;
+  font-size: 0.875rem;
   max-width: 420px;
-  margin-bottom: 0.5rem;
+  margin-bottom: 8px;
 }
 
 @media (max-width: 1024px) {
   .events-grid {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
 @media (max-width: 768px) {
   .events-header {
     align-items: flex-start;
-    margin-bottom: 1.5rem;
-    gap: 1.15rem;
+    margin-bottom: 20px;
+    gap: 16px;
   }
 
   .events-tabs {
@@ -796,15 +780,15 @@ const viewEventDetail = (eventId) => {
     flex: 1;
     min-width: 0;
     justify-content: center;
-    min-height: 44px;
-    padding: 0.55rem 0.75rem;
+    min-height: 40px;
+    padding: 0 12px;
   }
 
   /* Butter-smooth GPU translate3d 1-Card Slider on Mobile */
   .events-viewport {
     overflow: hidden;
     touch-action: pan-y;
-    padding: 2px 0 6px;
+    padding: 2px 0 4px;
   }
 
   .events-grid {
@@ -816,7 +800,7 @@ const viewEventDetail = (eventId) => {
     backface-visibility: hidden;
     -webkit-backface-visibility: hidden;
     will-change: transform;
-    transition: transform 0.34s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    transition: transform 320ms var(--ease-out);
   }
 
   .events-grid.is-dragging {
@@ -834,6 +818,7 @@ const viewEventDetail = (eventId) => {
   .event-card {
     max-width: 100%;
     min-width: 0;
+    border-radius: var(--radius-md);
     box-shadow: var(--shadow-xs);
     transform: translateZ(0);
     backface-visibility: hidden;
@@ -847,31 +832,22 @@ const viewEventDetail = (eventId) => {
     border-color: var(--color-border);
   }
 
-  .event-card:hover .event-cover {
-    transform: none;
-  }
-
-  .event-card:hover .event-link {
-    gap: 0.45rem;
-    color: var(--color-primary);
-  }
-
   .event-media,
   .skeleton-media {
     aspect-ratio: 16 / 9;
   }
 
   .event-body {
-    padding: 1.1rem 1.15rem 1.15rem;
+    padding: 16px;
   }
 
   .event-meta-row {
-    gap: 0.35rem 0.75rem;
-    margin-bottom: 0.65rem;
+    gap: 4px 12px;
+    margin-bottom: 8px;
   }
 
   .meta-chip {
-    font-size: 0.74rem;
+    font-size: 0.75rem;
     max-width: 100%;
   }
 
@@ -882,23 +858,23 @@ const viewEventDetail = (eventId) => {
   }
 
   .event-title {
-    font-size: 1.06rem;
-    margin-bottom: 0.4rem;
+    font-size: 1rem;
+    margin-bottom: 6px;
   }
 
   .event-subtitle {
-    font-size: 0.85rem;
+    font-size: 0.875rem;
     line-height: 1.5;
-    margin-bottom: 0.9rem;
+    margin-bottom: 12px;
   }
 
   .event-footer {
-    padding-top: 0.75rem;
+    padding-top: 12px;
   }
 
   .event-link {
     min-height: 36px;
-    font-size: 0.84rem;
+    font-size: 0.875rem;
   }
 
   /* Mobile Slider Controls */
@@ -906,21 +882,22 @@ const viewEventDetail = (eventId) => {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 1rem;
-    margin-top: 0.85rem;
+    gap: 16px;
+    margin-top: 12px;
   }
 
   .slider-progress {
     display: flex;
     align-items: center;
-    gap: 0.75rem;
+    gap: 12px;
+    flex: 1;
     min-width: 0;
   }
 
   .slider-counter {
-    font-family: var(--font-display);
-    font-size: 0.84rem;
-    font-weight: 700;
+    font-family: var(--font-family);
+    font-size: 0.8125rem;
+    font-weight: 500;
     color: var(--color-text);
     font-variant-numeric: tabular-nums;
     white-space: nowrap;
@@ -928,43 +905,36 @@ const viewEventDetail = (eventId) => {
 
   .slider-counter-sep {
     color: var(--color-text-muted);
-    font-weight: 500;
   }
 
-  .slider-dots {
-    display: flex;
-    align-items: center;
-    gap: 0.35rem;
-    flex-wrap: wrap;
-  }
-
-  .slider-dot {
-    width: 7px;
-    height: 7px;
-    padding: 0;
-    border: none;
-    border-radius: var(--radius-full);
+  .slider-rail {
+    flex: 1;
+    max-width: 144px;
+    height: 2px;
+    border-radius: 2px;
     background: var(--color-border-strong);
-    cursor: pointer;
-    transition: width 0.25s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.25s ease;
+    overflow: hidden;
   }
 
-  .slider-dot.active {
-    width: 20px;
+  .slider-rail-fill {
+    width: 100%;
+    height: 100%;
     background: var(--color-primary);
+    transform-origin: left center;
+    transition: transform 280ms var(--ease-out);
   }
 
   .slider-nav-group {
     display: flex;
     align-items: center;
-    gap: 0.55rem;
+    gap: 8px;
     flex-shrink: 0;
   }
 
   .slider-nav-btn {
-    width: 44px;
-    height: 44px;
-    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    border-radius: var(--radius-sm);
     border: 1px solid var(--color-border-strong);
     background: var(--color-surface);
     color: var(--color-text);
@@ -982,13 +952,12 @@ const viewEventDetail = (eventId) => {
   }
 
   .slider-nav-btn:hover:not(:disabled) {
-    border-color: var(--color-primary);
-    color: var(--color-primary);
+    border-color: rgba(20, 28, 25, 0.28);
+    background: var(--color-surface-muted);
   }
 
   .slider-nav-btn:active:not(:disabled) {
-    transform: scale(0.95);
-    background: var(--color-surface-muted);
+    transform: scale(0.96);
   }
 
   .slider-nav-btn:disabled {

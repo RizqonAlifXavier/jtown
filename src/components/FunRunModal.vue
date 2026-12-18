@@ -89,7 +89,7 @@ onUnmounted(() => {
             aria-label="Tutup pop-up Fun Run"
             @click="handleClose"
           >
-            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <line x1="18" y1="6" x2="6" y2="18"/>
               <line x1="6" y1="6" x2="18" y2="18"/>
             </svg>
@@ -111,7 +111,7 @@ onUnmounted(() => {
           <div class="funrun-footer">
             <div class="funrun-info">
               <span class="funrun-kicker">Presale 14–26 Desember 2026</span>
-              <strong class="funrun-heading">JTown Fun Run &middot; 5K &amp; 1K Kids Run</strong>
+              <strong class="funrun-heading">JTown Fun Run — 5K &amp; 1K Kids Run</strong>
             </div>
 
             <div class="funrun-actions">
@@ -122,7 +122,7 @@ onUnmounted(() => {
                 class="btn btn-primary funrun-register-btn"
               >
                 <span>Daftar Sekarang</span>
-                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <line x1="5" y1="12" x2="19" y2="12"/>
                   <polyline points="12 5 19 12 12 19"/>
                 </svg>
@@ -143,40 +143,40 @@ onUnmounted(() => {
   position: fixed;
   inset: 0;
   z-index: 2200;
-  background: rgba(10, 18, 16, 0.82);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
+  background: rgba(12, 19, 17, 0.78);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: calc(1rem + env(safe-area-inset-top)) 1rem calc(1rem + env(safe-area-inset-bottom));
+  padding: calc(16px + env(safe-area-inset-top)) 16px calc(16px + env(safe-area-inset-bottom));
   overscroll-behavior: contain;
 }
 
 .funrun-dialog {
   position: relative;
-  width: min(740px, 100%);
+  width: min(720px, 100%);
   max-height: 92vh;
   max-height: 92dvh;
-  background: #111b18;
-  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: #141d1a;
+  border: 1px solid rgba(255, 255, 255, 0.12);
   border-radius: var(--radius-xl);
   overflow: hidden;
   display: flex;
   flex-direction: column;
-  box-shadow: 0 28px 70px rgba(0, 0, 0, 0.55);
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.5);
 }
 
 .funrun-close {
   position: absolute;
-  top: 0.75rem;
-  right: 0.75rem;
+  top: 12px;
+  right: 12px;
   z-index: 3;
-  width: 44px;
-  height: 44px;
-  border-radius: 50%;
-  border: 1px solid rgba(255, 255, 255, 0.24);
-  background: rgba(10, 18, 16, 0.78);
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-sm);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: rgba(17, 25, 23, 0.84);
   color: #ffffff;
   display: flex;
   align-items: center;
@@ -186,13 +186,13 @@ onUnmounted(() => {
 }
 
 .funrun-close:hover {
-  background: rgba(10, 18, 16, 0.96);
-  border-color: rgba(255, 255, 255, 0.48);
+  background: rgba(17, 25, 23, 0.98);
+  border-color: rgba(255, 255, 255, 0.36);
 }
 
 .funrun-poster-wrap {
   width: 100%;
-  background: #0a110f;
+  background: #0d1412;
   overflow: hidden;
   line-height: 0;
 }
@@ -207,35 +207,34 @@ onUnmounted(() => {
 }
 
 .funrun-footer {
-  padding: 1.1rem 1.35rem;
+  padding: 16px 20px;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 1rem;
-  background: #111b18;
-  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  gap: 16px;
+  background: #141d1a;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
 }
 
 .funrun-info {
   display: flex;
   flex-direction: column;
-  gap: 0.2rem;
+  gap: 4px;
   min-width: 0;
 }
 
 .funrun-kicker {
-  font-family: var(--font-display);
-  font-size: 0.72rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  color: #34d399;
+  font-family: var(--font-family);
+  font-size: 0.75rem;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  color: rgba(255, 255, 255, 0.68);
 }
 
 .funrun-heading {
   font-family: var(--font-display);
-  font-size: 1rem;
-  font-weight: 700;
+  font-size: 0.9375rem;
+  font-weight: 600;
   color: #ffffff;
   line-height: 1.3;
 }
@@ -243,26 +242,26 @@ onUnmounted(() => {
 .funrun-actions {
   display: flex;
   align-items: center;
-  gap: 0.65rem;
+  gap: 8px;
   flex-shrink: 0;
 }
 
 .funrun-register-btn {
-  min-height: 44px;
-  padding: 0.72rem 1.35rem;
-  font-size: 0.9rem;
+  min-height: 40px;
+  padding: 0 16px;
+  font-size: 0.875rem;
 }
 
 .funrun-dismiss-btn {
-  min-height: 44px;
-  padding: 0.72rem 1.05rem;
-  border-radius: var(--radius-full);
-  border: 1px solid rgba(255, 255, 255, 0.2);
+  min-height: 40px;
+  padding: 0 16px;
+  border-radius: var(--radius-sm);
+  border: 1px solid rgba(255, 255, 255, 0.16);
   background: rgba(255, 255, 255, 0.06);
-  color: rgba(255, 255, 255, 0.86);
-  font-family: var(--font-display);
-  font-size: 0.86rem;
-  font-weight: 600;
+  color: rgba(255, 255, 255, 0.84);
+  font-family: var(--font-family);
+  font-size: 0.875rem;
+  font-weight: 500;
   cursor: pointer;
   transition: background-color var(--transition-fast), color var(--transition-fast);
 }
@@ -275,12 +274,12 @@ onUnmounted(() => {
 /* Modal transitions */
 .funrun-modal-enter-active,
 .funrun-modal-leave-active {
-  transition: opacity 0.24s ease;
+  transition: opacity 200ms var(--ease-out);
 }
 
 .funrun-modal-enter-active .funrun-dialog,
 .funrun-modal-leave-active .funrun-dialog {
-  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.24s ease;
+  transition: transform 220ms var(--ease-out), opacity 200ms var(--ease-out);
 }
 
 .funrun-modal-enter-from,
@@ -290,7 +289,7 @@ onUnmounted(() => {
 
 .funrun-modal-enter-from .funrun-dialog,
 .funrun-modal-leave-to .funrun-dialog {
-  transform: scale(0.96) translateY(10px);
+  transform: translateY(8px);
   opacity: 0;
 }
 
@@ -298,23 +297,23 @@ onUnmounted(() => {
   .funrun-overlay {
     backdrop-filter: none;
     -webkit-backdrop-filter: none;
-    background: rgba(10, 18, 16, 0.88);
+    background: rgba(12, 19, 17, 0.88);
   }
 
   .funrun-dialog {
     border-radius: var(--radius-lg);
-    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.48);
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45);
   }
 
   .funrun-footer {
     flex-direction: column;
     align-items: stretch;
-    padding: 1rem;
-    gap: 0.85rem;
+    padding: 16px;
+    gap: 12px;
   }
 
   .funrun-heading {
-    font-size: 0.94rem;
+    font-size: 0.9375rem;
   }
 
   .funrun-actions {
@@ -325,8 +324,13 @@ onUnmounted(() => {
 
   .funrun-register-btn {
     width: 100%;
-    padding: 0.72rem 1rem;
-    font-size: 0.86rem;
+    min-height: 44px;
+    padding: 0 16px;
+    font-size: 0.875rem;
+  }
+
+  .funrun-dismiss-btn {
+    min-height: 44px;
   }
 }
 </style>

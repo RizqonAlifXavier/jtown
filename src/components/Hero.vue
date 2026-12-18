@@ -11,22 +11,22 @@ const isFunRunModalOpen = ref(false);
 
 const quickHighlights = [
   {
-    label: 'Opening Hours',
-    value: 'Daily, 10:00 – 22:00',
+    label: 'Opening hours',
+    value: 'Daily, 10:00–22:00',
     icon: 'clock',
   },
   {
-    label: 'Rooftop Sports',
+    label: 'Rooftop sports',
     value: 'Padeleon Court',
     icon: 'padel',
   },
   {
-    label: 'EV Infrastructure',
+    label: 'EV charging',
     value: '240kW Ultra Fast',
     icon: 'bolt',
   },
   {
-    label: 'Curated Directory',
+    label: 'Directory',
     value: '20+ Dining & Play',
     icon: 'store',
   },
@@ -75,35 +75,32 @@ const closeFunRunModal = () => {
       <!-- Main Split: Left Headline + Right Persistent Fun Run Poster Card -->
       <div class="hero-main">
         <div class="hero-content">
-          <div class="hero-pill">
-            <span class="pill-dot"></span>
-            <span>Jatinegara, Jakarta Timur</span>
-          </div>
+          <p class="hero-location">Jatinegara, Jakarta Timur</p>
 
           <h1 class="hero-title">
-            JTown <span class="title-accent">Food &amp;</span><br />
+            JTown Food &amp;<br />
             Entertainment Center
           </h1>
 
           <p class="hero-subtitle">
-            Destinasi hangout terbuka modern di Jakarta Timur — nikmati kuliner favorit,
-            kopi artisan, padel rooftop pertama, dan stasiun pengisian EV 240kW dalam satu tempat.
+            Destinasi hangout terbuka di Jakarta Timur dengan kuliner pilihan, kopi artisan,
+            padel rooftop pertama, dan stasiun pengisian EV 240kW dalam satu lokasi
           </p>
 
           <div class="hero-actions">
             <a href="#stores" class="btn btn-primary hero-btn-primary">
               <span>Explore Tenants</span>
-              <svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <line x1="5" y1="12" x2="19" y2="12"/>
                 <polyline points="12 5 19 12 12 19"/>
               </svg>
             </a>
-            <a href="#contact" class="btn hero-btn-glass">
-              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <a href="#contact" class="btn hero-btn-secondary">
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
                 <circle cx="12" cy="10" r="3"/>
               </svg>
-              <span>Visit Us Today</span>
+              <span>Visit Us</span>
             </a>
           </div>
         </div>
@@ -127,13 +124,13 @@ const closeFunRunModal = () => {
               decoding="async"
             />
             <span class="poster-expand-tag" aria-hidden="true">
-              <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
                 <polyline points="15 3 21 3 21 9"/>
                 <polyline points="9 21 3 21 3 15"/>
                 <line x1="21" y1="3" x2="14" y2="10"/>
                 <line x1="3" y1="21" x2="10" y2="14"/>
               </svg>
-              Lihat Poster
+              Lihat poster
             </span>
           </button>
 
@@ -150,7 +147,7 @@ const closeFunRunModal = () => {
               class="btn btn-primary event-register-cta"
             >
               <span>Daftar</span>
-              <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <line x1="5" y1="12" x2="19" y2="12"/>
                 <polyline points="12 5 19 12 12 19"/>
               </svg>
@@ -164,28 +161,25 @@ const closeFunRunModal = () => {
         <div v-for="(item, idx) in quickHighlights" :key="idx" class="strip-item">
           <div class="strip-icon" aria-hidden="true">
             <!-- Clock -->
-            <svg v-if="item.icon === 'clock'" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <svg v-if="item.icon === 'clock'" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
               <circle cx="12" cy="12" r="9"/>
               <path d="M12 7v5l3.2 2"/>
             </svg>
             <!-- Padel Racket & Ball -->
-            <svg v-else-if="item.icon === 'padel'" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <svg v-else-if="item.icon === 'padel'" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
               <path d="M10.5 13.5 5 19a1.4 1.4 0 0 1-2-2l5.5-5.5"/>
               <path d="M9.6 14.4c-1.5-2.6-1.1-6.5 1.4-9 2.4-2.4 6.1-2.5 8.2-.4s2 5.8-.4 8.2c-2.5 2.5-6.4 2.9-9 .4z"/>
-              <circle cx="14" cy="8.5" r="0.6" fill="currentColor" stroke="none"/>
-              <circle cx="16.5" cy="9.5" r="0.6" fill="currentColor" stroke="none"/>
-              <circle cx="15" cy="11.5" r="0.6" fill="currentColor" stroke="none"/>
               <circle cx="19" cy="18.5" r="2"/>
             </svg>
             <!-- EV Charging Station -->
-            <svg v-else-if="item.icon === 'bolt'" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <svg v-else-if="item.icon === 'bolt'" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
               <path d="M5 20V5.5A1.5 1.5 0 0 1 6.5 4h7A1.5 1.5 0 0 1 15 5.5V20"/>
               <path d="M3.5 20h13"/>
               <path d="M15 9h1.5a2 2 0 0 1 2 2v4a1.5 1.5 0 0 0 3 0v-4.5L19.5 8"/>
               <path d="M10.5 8.5 8.5 12h2.2L9.5 15.5l2.5-4H9.8l.7-3z"/>
             </svg>
             <!-- Dining Utensils -->
-            <svg v-else xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <svg v-else xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
               <path d="M7 3v7a2.5 2.5 0 0 0 5 0V3"/>
               <path d="M9.5 3v18"/>
               <path d="M17 3v18"/>
@@ -219,11 +213,7 @@ const closeFunRunModal = () => {
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
-  padding: 5.5rem 0 2rem;
-  padding: calc(clamp(4.75rem, 8.8vh, 6.5rem) + env(safe-area-inset-top)) 0
-    calc(clamp(1rem, 2.6vh, 2.25rem) + env(safe-area-inset-bottom));
-  padding: calc(clamp(4.75rem, 8.8dvh, 6.5rem) + env(safe-area-inset-top)) 0
-    calc(clamp(1rem, 2.6dvh, 2.25rem) + env(safe-area-inset-bottom));
+  padding: calc(96px + env(safe-area-inset-top)) 0 calc(32px + env(safe-area-inset-bottom));
   overflow: hidden;
   background-color: var(--color-dark);
 }
@@ -241,7 +231,8 @@ const closeFunRunModal = () => {
   height: 100%;
   object-fit: cover;
   object-position: center 42%;
-  transform: scale(1.02);
+  pointer-events: none;
+  user-select: none;
 }
 
 .hero-scrim {
@@ -250,17 +241,17 @@ const closeFunRunModal = () => {
   background:
     linear-gradient(
       90deg,
-      rgba(10, 18, 16, 0.88) 0%,
-      rgba(10, 18, 16, 0.76) 40%,
-      rgba(10, 18, 16, 0.36) 72%,
-      rgba(10, 18, 16, 0.24) 100%
+      rgba(12, 19, 17, 0.88) 0%,
+      rgba(12, 19, 17, 0.74) 44%,
+      rgba(12, 19, 17, 0.42) 76%,
+      rgba(12, 19, 17, 0.34) 100%
     ),
     linear-gradient(
       180deg,
-      rgba(10, 18, 16, 0.68) 0%,
-      rgba(10, 18, 16, 0.22) 38%,
-      rgba(10, 18, 16, 0.82) 86%,
-      rgba(10, 18, 16, 0.96) 100%
+      rgba(12, 19, 17, 0.64) 0%,
+      rgba(12, 19, 17, 0.24) 40%,
+      rgba(12, 19, 17, 0.84) 86%,
+      rgba(12, 19, 17, 0.96) 100%
     );
 }
 
@@ -273,8 +264,7 @@ const closeFunRunModal = () => {
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  gap: clamp(1rem, 2.8vh, 2.4rem);
-  gap: clamp(1rem, 2.8dvh, 2.4rem);
+  gap: 32px;
 }
 
 .hero-main {
@@ -282,116 +272,80 @@ const closeFunRunModal = () => {
   display: grid;
   grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
   align-items: center;
-  gap: clamp(1.5rem, 3vw, 3rem);
+  gap: 40px;
   width: 100%;
   min-width: 0;
 }
 
 .hero-content {
-  max-width: 680px;
+  max-width: 600px;
   width: 100%;
   min-width: 0;
 }
 
-.hero-pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.55rem;
-  padding: 0.42rem 0.95rem;
-  border-radius: var(--radius-full);
-  background: rgba(10, 18, 16, 0.62);
-  border: 1px solid rgba(255, 255, 255, 0.2);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  color: rgba(255, 255, 255, 0.95);
-  font-family: var(--font-display);
-  font-size: clamp(0.74rem, 1.1vw, 0.8rem);
-  font-weight: 600;
-  letter-spacing: 0.04em;
-  margin-bottom: 1rem;
-  margin-bottom: clamp(0.7rem, 1.8vh, 1.35rem);
-  margin-bottom: clamp(0.7rem, 1.8dvh, 1.35rem);
-}
-
-.pill-dot {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: #34d399;
+.hero-location {
+  font-family: var(--font-family);
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.76);
+  margin-bottom: 12px;
 }
 
 .hero-title {
-  font-size: clamp(1.75rem, min(4.6vw, 5.8vh), 3.85rem);
-  font-size: clamp(1.75rem, min(4.6vw, 5.8dvh), 3.85rem);
-  font-weight: 800;
+  font-size: clamp(2.125rem, 4.2vw, 3.5rem);
+  font-weight: 600;
   line-height: 1.08;
-  letter-spacing: -0.035em;
+  letter-spacing: -0.025em;
   color: #ffffff;
-  text-shadow: 0 2px 18px rgba(0, 0, 0, 0.35);
   overflow-wrap: break-word;
-  margin-bottom: clamp(0.6rem, 1.5vh, 1.15rem);
-  margin-bottom: clamp(0.6rem, 1.5dvh, 1.15rem);
-}
-
-.title-accent {
-  color: #34d399;
+  margin-bottom: 16px;
 }
 
 .hero-subtitle {
-  font-size: clamp(0.88rem, min(1.22vw, 1.9vh), 1.06rem);
-  font-size: clamp(0.88rem, min(1.22vw, 1.9dvh), 1.06rem);
-  font-weight: 500;
-  color: rgba(248, 250, 249, 0.94);
+  font-size: clamp(0.9375rem, 1.15vw, 1.0625rem);
+  font-weight: 400;
+  color: rgba(240, 244, 242, 0.86);
   max-width: 520px;
-  line-height: 1.65;
-  text-shadow: 0 1px 12px rgba(0, 0, 0, 0.55);
-  margin-bottom: clamp(1rem, 2.4vh, 1.85rem);
-  margin-bottom: clamp(1rem, 2.4dvh, 1.85rem);
+  line-height: 1.6;
+  margin-bottom: 28px;
 }
 
 .hero-actions {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.8rem;
+  gap: 12px;
 }
 
-.hero-btn-primary {
-  padding: clamp(0.76rem, 1.4vh, 0.94rem) clamp(1.3rem, 2vw, 1.85rem);
-  padding: clamp(0.76rem, 1.4dvh, 0.94rem) clamp(1.3rem, 2vw, 1.85rem);
-  font-size: clamp(0.86rem, 1.05vw, 0.95rem);
+.hero-btn-primary,
+.hero-btn-secondary {
+  min-height: 44px;
+  padding: 0 20px;
+  font-size: 0.9375rem;
 }
 
-.hero-btn-glass {
-  padding: clamp(0.76rem, 1.4vh, 0.94rem) clamp(1.2rem, 1.9vw, 1.7rem);
-  padding: clamp(0.76rem, 1.4dvh, 0.94rem) clamp(1.2rem, 1.9vw, 1.7rem);
-  font-size: clamp(0.86rem, 1.05vw, 0.95rem);
-  background: rgba(255, 255, 255, 0.12);
+.hero-btn-secondary {
+  background: rgba(255, 255, 255, 0.1);
   color: #ffffff;
-  border-color: rgba(255, 255, 255, 0.28);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
+  border-color: rgba(255, 255, 255, 0.2);
 }
 
-.hero-btn-glass:hover {
-  background: rgba(255, 255, 255, 0.22);
-  border-color: rgba(255, 255, 255, 0.55);
+.hero-btn-secondary:hover {
+  background: rgba(255, 255, 255, 0.16);
+  border-color: rgba(255, 255, 255, 0.32);
   color: #ffffff;
-  transform: translateY(-2px);
 }
 
 /* Persistent Fun Run Poster Card on Hero */
 .hero-event-card {
   width: 100%;
-  max-width: 470px;
+  max-width: 464px;
   margin-left: auto;
   min-width: 0;
   border-radius: var(--radius-lg);
   overflow: hidden;
-  background: rgba(14, 23, 21, 0.84);
-  border: 1px solid rgba(255, 255, 255, 0.18);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  box-shadow: 0 22px 48px rgba(0, 0, 0, 0.42);
+  background: rgba(17, 25, 23, 0.92);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.36);
 }
 
 .event-poster-trigger {
@@ -400,7 +354,7 @@ const closeFunRunModal = () => {
   width: 100%;
   padding: 0;
   border: none;
-  background: #0a110f;
+  background: #0d1412;
   cursor: pointer;
   overflow: hidden;
   line-height: 0;
@@ -411,68 +365,65 @@ const closeFunRunModal = () => {
   aspect-ratio: 16 / 9;
   object-fit: cover;
   display: block;
-  transition: transform 0.45s var(--ease-out);
+  transition: opacity var(--transition-fast);
 }
 
 .event-poster-trigger:hover .event-poster-img {
-  transform: scale(1.025);
+  opacity: 0.94;
 }
 
 .poster-expand-tag {
   position: absolute;
-  right: 0.65rem;
-  bottom: 0.65rem;
+  right: 12px;
+  bottom: 12px;
   display: inline-flex;
   align-items: center;
-  gap: 0.35rem;
-  padding: 0.34rem 0.68rem;
-  border-radius: var(--radius-full);
-  background: rgba(10, 18, 16, 0.82);
-  border: 1px solid rgba(255, 255, 255, 0.18);
+  gap: 6px;
+  padding: 6px 10px;
+  border-radius: var(--radius-xs);
+  background: rgba(17, 25, 23, 0.88);
+  border: 1px solid rgba(255, 255, 255, 0.14);
   color: #ffffff;
-  font-family: var(--font-display);
-  font-size: 0.7rem;
-  font-weight: 600;
+  font-family: var(--font-family);
+  font-size: 0.75rem;
+  font-weight: 500;
   opacity: 0;
-  transform: translateY(3px);
-  transition: opacity var(--transition-fast), transform var(--transition-fast);
+  transition: opacity var(--transition-fast);
 }
 
 .event-poster-trigger:hover .poster-expand-tag,
 .event-poster-trigger:focus-visible .poster-expand-tag {
   opacity: 1;
-  transform: translateY(0);
 }
 
 .event-card-bar {
-  padding: 0.85rem 1rem;
+  padding: 12px 16px;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 0.85rem;
-  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  gap: 12px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
 }
 
 .event-card-meta {
   display: flex;
   flex-direction: column;
-  gap: 0.12rem;
+  gap: 2px;
   min-width: 0;
 }
 
 .event-card-kicker {
-  font-family: var(--font-display);
-  font-size: 0.68rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  color: #34d399;
+  font-family: var(--font-family);
+  font-size: 0.75rem;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  color: rgba(255, 255, 255, 0.68);
 }
 
 .event-card-title {
   font-family: var(--font-display);
-  font-size: 0.92rem;
-  font-weight: 700;
+  font-size: 0.9375rem;
+  font-weight: 600;
   color: #ffffff;
   white-space: nowrap;
   overflow: hidden;
@@ -480,9 +431,9 @@ const closeFunRunModal = () => {
 }
 
 .event-register-cta {
-  padding: 0.62rem 1.1rem;
+  padding: 0 16px;
   min-height: 40px;
-  font-size: 0.84rem;
+  font-size: 0.875rem;
   flex-shrink: 0;
 }
 
@@ -491,31 +442,28 @@ const closeFunRunModal = () => {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 1px;
-  background: rgba(255, 255, 255, 0.12);
-  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.12);
   border-radius: var(--radius-lg);
   overflow: hidden;
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
 }
 
 .strip-item {
   display: flex;
   align-items: center;
-  gap: 0.85rem;
+  gap: 12px;
   min-width: 0;
-  padding: clamp(0.7rem, 1.4vh, 1.05rem) clamp(0.8rem, 1.4vw, 1.25rem);
-  padding: clamp(0.7rem, 1.4dvh, 1.05rem) clamp(0.8rem, 1.4vw, 1.25rem);
-  background: rgba(14, 23, 21, 0.68);
+  padding: 16px 20px;
+  background: rgba(17, 25, 23, 0.86);
 }
 
 .strip-icon {
-  width: 38px;
-  height: 38px;
-  border-radius: 50%;
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-sm);
   background: rgba(255, 255, 255, 0.06);
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  color: rgba(255, 255, 255, 0.82);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: rgba(255, 255, 255, 0.74);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -525,21 +473,21 @@ const closeFunRunModal = () => {
 .strip-text {
   display: flex;
   flex-direction: column;
+  gap: 2px;
   min-width: 0;
 }
 
 .strip-label {
-  font-size: 0.72rem;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
+  font-size: 0.75rem;
   color: rgba(255, 255, 255, 0.62);
-  font-weight: 600;
+  font-weight: 400;
 }
 
 .strip-value {
   font-family: var(--font-display);
-  font-size: 0.92rem;
-  font-weight: 700;
+  font-size: 0.875rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
   color: #ffffff;
   white-space: nowrap;
   overflow: hidden;
@@ -555,7 +503,7 @@ const closeFunRunModal = () => {
 @media (max-width: 960px) {
   .hero-main {
     grid-template-columns: minmax(0, 1fr);
-    gap: 1.25rem;
+    gap: 24px;
   }
 
   .hero-event-card {
@@ -568,157 +516,120 @@ const closeFunRunModal = () => {
   .hero-scrim {
     background: linear-gradient(
       180deg,
-      rgba(10, 18, 16, 0.78) 0%,
-      rgba(10, 18, 16, 0.72) 52%,
-      rgba(10, 18, 16, 0.9) 88%,
-      rgba(10, 18, 16, 0.96) 100%
+      rgba(12, 19, 17, 0.8) 0%,
+      rgba(12, 19, 17, 0.74) 52%,
+      rgba(12, 19, 17, 0.9) 86%,
+      rgba(12, 19, 17, 0.96) 100%
     );
   }
 
   .hero-section {
     min-height: auto;
-    padding: calc(4.85rem + env(safe-area-inset-top)) 0 calc(1.35rem + env(safe-area-inset-bottom));
-  }
-
-  .hero-bg {
-    transform: none;
-  }
-
-  .hero-pill,
-  .hero-btn-glass,
-  .hero-event-card,
-  .hero-strip {
-    backdrop-filter: none;
-    -webkit-backdrop-filter: none;
-  }
-
-  .hero-pill {
-    background: rgba(10, 18, 16, 0.78);
-  }
-
-  .hero-btn-glass {
-    background: rgba(14, 23, 21, 0.72);
-  }
-
-  .hero-event-card {
-    max-width: 100%;
-    border-radius: var(--radius-md);
-    background: rgba(14, 23, 21, 0.94);
-    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.34);
-  }
-
-  .hero-strip {
-    background: rgba(255, 255, 255, 0.14);
-  }
-
-  .strip-item {
-    min-width: 0;
-    padding: 0.7rem 0.8rem;
-    gap: 0.6rem;
-    background: rgba(14, 23, 21, 0.9);
+    padding: calc(84px + env(safe-area-inset-top)) 0 calc(24px + env(safe-area-inset-bottom));
   }
 
   .hero-container {
-    gap: 1.15rem;
+    gap: 20px;
   }
 
   .hero-main {
     margin: 0;
-    gap: 1.05rem;
+    gap: 20px;
+  }
+
+  .hero-location {
+    font-size: 0.8125rem;
+    margin-bottom: 8px;
   }
 
   .hero-title {
-    font-size: clamp(1.65rem, 6.4vw, 2.2rem);
+    font-size: clamp(1.875rem, 7vw, 2.25rem);
+    margin-bottom: 12px;
   }
 
   .hero-subtitle {
-    font-size: 0.86rem;
+    font-size: 0.875rem;
     line-height: 1.55;
-    margin-bottom: 0.95rem;
+    margin-bottom: 20px;
   }
 
   .hero-actions {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 0.6rem;
+    gap: 8px;
     width: 100%;
   }
 
   .hero-btn-primary,
-  .hero-btn-glass {
+  .hero-btn-secondary {
     width: 100%;
     min-width: 0;
-    padding: 0.72rem 0.65rem;
-    font-size: 0.82rem;
-    gap: 0.35rem;
+    padding: 0 12px;
+    font-size: 0.875rem;
+    gap: 6px;
     justify-content: center;
   }
 
+  .hero-event-card {
+    max-width: 100%;
+    border-radius: var(--radius-md);
+    background: rgba(17, 25, 23, 0.94);
+    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.3);
+  }
+
   .event-card-bar {
-    padding: 0.72rem 0.85rem;
-    gap: 0.65rem;
+    padding: 12px;
+    gap: 12px;
   }
 
   .event-card-title {
-    font-size: 0.86rem;
+    font-size: 0.875rem;
   }
 
   .event-register-cta {
     min-height: 40px;
-    padding: 0.58rem 0.95rem;
-    font-size: 0.82rem;
+    padding: 0 14px;
+    font-size: 0.8125rem;
   }
 
   .poster-expand-tag {
     display: none;
   }
 
-  .strip-icon {
-    width: 30px;
-    height: 30px;
-  }
-
-  .strip-value {
-    font-size: 0.8rem;
-  }
-}
-
-@media (max-width: 480px) {
   .hero-strip {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    border-radius: var(--radius-md);
   }
 
   .strip-item {
     min-width: 0;
-    flex-direction: column;
     align-items: flex-start;
-    gap: 0.35rem;
-    padding: 0.65rem 0.72rem;
+    padding: 12px;
+    gap: 10px;
+    background: rgba(17, 25, 23, 0.92);
   }
 
   .strip-icon {
-    width: 28px;
-    height: 28px;
-    border-radius: 50%;
+    width: 32px;
+    height: 32px;
   }
 
   .strip-icon svg {
-    width: 15px;
-    height: 15px;
+    width: 16px;
+    height: 16px;
   }
 
   .strip-label {
-    font-size: 0.64rem;
+    font-size: 0.75rem;
   }
 
   .strip-value {
-    font-size: 0.76rem;
+    font-size: 0.8125rem;
     white-space: normal;
-    line-height: 1.25;
+    line-height: 1.3;
   }
 }
 
-@media (max-width: 340px) {
+@media (max-width: 360px) {
   .hero-actions {
     grid-template-columns: 1fr;
   }
@@ -727,7 +638,7 @@ const closeFunRunModal = () => {
 @media (max-height: 520px) and (orientation: landscape) {
   .hero-section {
     min-height: auto;
-    padding: 4.75rem 0 1.5rem;
+    padding: 76px 0 24px;
   }
 
   .hero-main {

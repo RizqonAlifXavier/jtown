@@ -194,7 +194,7 @@ const storesByFloor = [
   },
   {
     id: 'floor-3',
-    floor: 'Floor 3 · Rooftop',
+    floor: 'Floor 3 — Rooftop',
     shortLabel: 'Rooftop',
     stores: [
       {
@@ -271,9 +271,9 @@ const parseHours = (hoursStr) => {
   <section id="stores" class="stores-section section">
     <div class="container">
       <div class="section-header text-center">
-        <span class="section-eyebrow">Tenant Directory</span>
-        <h2>Our Tenants</h2>
-        <p>Temukan beragam tenant kuliner, kopi, kebugaran, dan hiburan di setiap lantai JTown Food &amp; Entertainment Center</p>
+        <span class="section-eyebrow">Direktori lantai</span>
+        <h2>Tenants</h2>
+        <p>Temukan tenant kuliner, kopi, kebugaran, dan hiburan di setiap lantai JTown Food &amp; Entertainment Center</p>
       </div>
 
       <!-- Filter Bar: Floor Tabs + Search -->
@@ -295,7 +295,7 @@ const parseHours = (hoursStr) => {
         </div>
 
         <div class="search-box">
-          <svg class="search-icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <svg class="search-icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <circle cx="11" cy="11" r="8"/>
             <line x1="21" y1="21" x2="16.65" y2="16.65"/>
           </svg>
@@ -303,7 +303,7 @@ const parseHours = (hoursStr) => {
             v-model="searchQuery"
             type="search"
             class="search-input"
-            placeholder="Cari tenant atau kategori..."
+            placeholder="Cari tenant atau kategori"
             aria-label="Cari tenant atau kategori"
           />
           <button
@@ -313,7 +313,7 @@ const parseHours = (hoursStr) => {
             aria-label="Hapus pencarian"
             @click="searchQuery = ''"
           >
-            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
               <line x1="18" y1="6" x2="6" y2="18"/>
               <line x1="6" y1="6" x2="18" y2="18"/>
             </svg>
@@ -359,14 +359,14 @@ const parseHours = (hoursStr) => {
                 <h4 class="store-name">{{ store.name }}</h4>
 
                 <div v-if="store.hours" class="store-hours">
-                  <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                     <circle cx="12" cy="12" r="10"/>
                     <polyline points="12 6 12 12 16 14"/>
                   </svg>
                   <span class="hours-text">
                     <span>{{ parseHours(store.hours).day }}</span>
                     <template v-if="parseHours(store.hours).time">
-                      <span class="hours-sep">&middot;</span>
+                      <span class="hours-sep">,</span>
                       <strong>{{ parseHours(store.hours).time }}</strong>
                     </template>
                   </span>
@@ -403,19 +403,19 @@ const parseHours = (hoursStr) => {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 1.25rem;
-  margin-bottom: 2.75rem;
+  gap: 16px;
+  margin-bottom: 36px;
   flex-wrap: wrap;
 }
 
 .floor-tabs {
   display: flex;
   align-items: center;
-  gap: 0.4rem;
-  padding: 0.35rem;
+  gap: 4px;
+  padding: 4px;
   background: var(--color-surface-muted);
   border: 1px solid var(--color-border);
-  border-radius: var(--radius-full);
+  border-radius: var(--radius-md);
   overflow-x: auto;
   overscroll-behavior-x: contain;
   scroll-snap-type: x proximity;
@@ -431,20 +431,22 @@ const parseHours = (hoursStr) => {
 .floor-tab {
   display: inline-flex;
   align-items: center;
-  gap: 0.45rem;
-  min-height: 38px;
-  padding: 0.55rem 1.05rem;
+  gap: 8px;
+  min-height: 36px;
+  padding: 0 14px;
   border: none;
-  border-radius: var(--radius-full);
+  border-radius: var(--radius-sm);
   background: transparent;
   color: var(--color-text-secondary);
-  font-family: var(--font-display);
-  font-size: 0.85rem;
-  font-weight: 600;
+  font-family: var(--font-family);
+  font-size: 0.875rem;
+  font-weight: 500;
   white-space: nowrap;
   scroll-snap-align: center;
   cursor: pointer;
-  transition: all var(--transition-fast);
+  transition:
+    color var(--transition-fast),
+    background-color var(--transition-fast);
 }
 
 .floor-tab:hover {
@@ -454,21 +456,17 @@ const parseHours = (hoursStr) => {
 .floor-tab.active {
   background: var(--color-dark);
   color: #ffffff;
-  box-shadow: var(--shadow-xs);
 }
 
 .floor-tab-count {
-  font-size: 0.72rem;
-  font-weight: 700;
-  padding: 0.1rem 0.45rem;
-  border-radius: var(--radius-full);
-  background: rgba(15, 23, 21, 0.08);
-  color: var(--color-text-secondary);
+  font-size: 0.75rem;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  color: var(--color-text-muted);
 }
 
 .floor-tab.active .floor-tab-count {
-  background: rgba(52, 211, 153, 0.22);
-  color: #6ee7b7;
+  color: rgba(255, 255, 255, 0.7);
 }
 
 .search-box {
@@ -479,7 +477,7 @@ const parseHours = (hoursStr) => {
 
 .search-icon {
   position: absolute;
-  left: 0.95rem;
+  left: 12px;
   top: 50%;
   transform: translateY(-50%);
   color: var(--color-text-muted);
@@ -488,12 +486,13 @@ const parseHours = (hoursStr) => {
 
 .search-input {
   width: 100%;
-  padding: 0.68rem 2.25rem 0.68rem 2.55rem;
-  border-radius: var(--radius-full);
+  min-height: 44px;
+  padding: 0 36px 0 38px;
+  border-radius: var(--radius-sm);
   border: 1px solid var(--color-border-strong);
   background: var(--color-background);
   color: var(--color-text);
-  font-size: 0.88rem;
+  font-size: 0.875rem;
   transition: border-color var(--transition-fast), background-color var(--transition-fast), box-shadow var(--transition-fast);
 }
 
@@ -510,13 +509,13 @@ const parseHours = (hoursStr) => {
 
 .search-clear {
   position: absolute;
-  right: 0.3rem;
+  right: 4px;
   top: 50%;
   transform: translateY(-50%);
   width: 36px;
   height: 36px;
   border: none;
-  border-radius: 50%;
+  border-radius: var(--radius-xs);
   background: transparent;
   color: var(--color-text-secondary);
   display: flex;
@@ -526,7 +525,7 @@ const parseHours = (hoursStr) => {
 }
 
 .search-clear:hover {
-  background: rgba(15, 23, 21, 0.08);
+  background: rgba(20, 28, 25, 0.06);
   color: var(--color-text);
 }
 
@@ -534,52 +533,39 @@ const parseHours = (hoursStr) => {
 .floors-container {
   display: flex;
   flex-direction: column;
-  gap: 3.25rem;
+  gap: 44px;
 }
 
 .floor-divider {
   display: flex;
-  align-items: center;
+  align-items: baseline;
   justify-content: space-between;
-  gap: 1rem;
-  padding-bottom: 0.9rem;
-  margin-bottom: 1.5rem;
+  gap: 16px;
+  padding-bottom: 12px;
+  margin-bottom: 20px;
   border-bottom: 1px solid var(--color-border);
 }
 
 .floor-title {
-  font-size: 1.35rem;
-  font-weight: 800;
+  font-size: 1.25rem;
+  font-weight: 600;
   color: var(--color-text);
-  letter-spacing: -0.02em;
-  display: inline-flex;
-  align-items: center;
-  gap: 0.65rem;
-}
-
-.floor-title::before {
-  content: "";
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: var(--color-primary);
+  letter-spacing: -0.015em;
 }
 
 .floor-count {
-  font-family: var(--font-display);
-  font-size: 0.78rem;
-  font-weight: 600;
+  font-family: var(--font-family);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
   color: var(--color-text-muted);
-  background: var(--color-surface-muted);
-  padding: 0.3rem 0.75rem;
-  border-radius: var(--radius-full);
 }
 
 /* Tenant Grid & Card */
 .stores-grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 1.25rem;
+  gap: 16px;
 }
 
 .store-card {
@@ -590,23 +576,21 @@ const parseHours = (hoursStr) => {
   max-width: 100%;
   background: var(--color-surface);
   border: 1px solid var(--color-border);
-  border-radius: var(--radius-lg);
+  border-radius: var(--radius-md);
   overflow: hidden;
   transition:
-    transform var(--transition-base),
-    box-shadow var(--transition-base),
-    border-color var(--transition-base);
+    box-shadow var(--transition-fast),
+    border-color var(--transition-fast);
 }
 
 .store-card:hover {
-  transform: translateY(-4px);
-  box-shadow: var(--shadow-md);
-  border-color: var(--color-primary-border);
+  box-shadow: var(--shadow-sm);
+  border-color: var(--color-border-strong);
 }
 
 .store-logo-stage {
-  height: 120px;
-  padding: 1rem 1.35rem;
+  height: 112px;
+  padding: 16px 20px;
   background: #ffffff;
   border-bottom: 1px solid var(--color-border);
   display: flex;
@@ -623,24 +607,18 @@ const parseHours = (hoursStr) => {
   height: auto;
   object-fit: contain;
   transform: scale(var(--logo-scale));
-  transition: transform 0.38s var(--ease-out);
 }
 
 .store-logo--tile {
-  height: 84px;
-  width: 84px;
-  border-radius: 14px;
+  height: 80px;
+  width: 80px;
+  border-radius: var(--radius-sm);
   object-fit: cover;
   border: 1px solid var(--color-border);
-  box-shadow: var(--shadow-xs);
-}
-
-.store-card:hover .store-logo {
-  transform: scale(calc(var(--logo-scale) * 1.05));
 }
 
 .store-info {
-  padding: 1.1rem 1.15rem 1.2rem;
+  padding: 16px;
   display: flex;
   flex-direction: column;
   flex: 1;
@@ -648,39 +626,39 @@ const parseHours = (hoursStr) => {
 }
 
 .store-category {
-  font-size: 0.72rem;
-  font-weight: 600;
-  color: var(--color-primary);
-  letter-spacing: 0.03em;
-  margin-bottom: 0.3rem;
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--color-text-muted);
+  margin-bottom: 4px;
 }
 
 .store-name {
-  font-size: 1.02rem;
-  font-weight: 700;
+  font-size: 0.9375rem;
+  font-weight: 600;
   color: var(--color-text);
-  line-height: 1.32;
+  line-height: 1.35;
   overflow-wrap: break-word;
-  margin-bottom: 0.85rem;
+  margin-bottom: 12px;
 }
 
 .store-hours {
   margin-top: auto;
   display: inline-flex;
   align-items: center;
-  gap: 0.4rem;
-  font-size: 0.78rem;
+  gap: 6px;
+  font-size: 0.75rem;
+  font-variant-numeric: tabular-nums;
   color: var(--color-text-secondary);
   background: var(--color-background);
   border: 1px solid var(--color-border);
-  padding: 0.4rem 0.65rem;
-  border-radius: var(--radius-sm);
+  padding: 6px 8px;
+  border-radius: var(--radius-xs);
   width: fit-content;
   max-width: 100%;
 }
 
 .store-hours svg {
-  color: var(--color-primary);
+  color: var(--color-text-muted);
   flex-shrink: 0;
 }
 
@@ -688,54 +666,53 @@ const parseHours = (hoursStr) => {
   display: inline-flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 0.25rem;
+  gap: 2px;
   line-height: 1.35;
 }
 
 .hours-text strong {
-  font-weight: 600;
+  font-weight: 500;
   color: var(--color-text);
+  margin-left: 2px;
 }
 
 .hours-sep {
-  opacity: 0.5;
+  color: var(--color-text-muted);
 }
 
 .coming-soon-badge {
   position: absolute;
-  top: 0.75rem;
-  right: 0.75rem;
-  padding: 0.28rem 0.65rem;
-  border-radius: var(--radius-full);
+  top: 12px;
+  right: 12px;
+  padding: 4px 8px;
+  border-radius: var(--radius-xs);
   background: var(--color-primary);
   color: #ffffff;
-  font-family: var(--font-display);
-  font-size: 0.7rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
+  font-family: var(--font-family);
+  font-size: 0.75rem;
+  font-weight: 500;
 }
 
 .stores-empty {
   text-align: center;
-  padding: 3.5rem 1.5rem;
+  padding: 48px 24px;
   border-radius: var(--radius-lg);
   background: var(--color-background);
-  border: 1px dashed var(--color-border-strong);
+  border: 1px solid var(--color-border);
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 1rem;
+  gap: 16px;
 }
 
 .stores-empty p {
   margin: 0;
-  font-size: 0.95rem;
+  font-size: 0.9375rem;
 }
 
 @media (max-width: 1120px) {
   .stores-grid {
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
 
@@ -743,8 +720,8 @@ const parseHours = (hoursStr) => {
   .directory-controls {
     flex-direction: column;
     align-items: stretch;
-    gap: 0.9rem;
-    margin-bottom: 2rem;
+    gap: 12px;
+    margin-bottom: 28px;
     width: 100%;
     min-width: 0;
   }
@@ -755,8 +732,8 @@ const parseHours = (hoursStr) => {
   }
 
   .floor-tab {
-    min-height: 44px;
-    padding: 0.6rem 1.05rem;
+    min-height: 40px;
+    padding: 0 14px;
   }
 
   .search-box {
@@ -765,45 +742,52 @@ const parseHours = (hoursStr) => {
   }
 
   .search-input {
-    min-height: 46px;
-    font-size: 1rem;
-    padding: 0.72rem 2.75rem 0.72rem 2.65rem;
+    min-height: 44px;
+    font-size: 0.9375rem;
+  }
+
+  .floors-container {
+    gap: 32px;
+  }
+
+  .floor-divider {
+    margin-bottom: 16px;
   }
 
   .stores-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 0.85rem;
+    gap: 12px;
   }
 
   .store-logo-stage {
     height: 96px;
-    padding: 0.9rem 1rem;
+    padding: 12px 16px;
   }
 
   .store-logo--tile {
     height: 68px;
     width: 68px;
-    border-radius: 12px;
   }
 
   .store-info {
-    padding: 0.9rem;
+    padding: 12px;
   }
 
   .store-name {
-    font-size: 0.94rem;
-    margin-bottom: 0.65rem;
+    font-size: 0.875rem;
+    margin-bottom: 8px;
   }
 
   .store-hours {
-    font-size: 0.73rem;
-    padding: 0.32rem 0.55rem;
+    font-size: 0.75rem;
+    padding: 4px 8px;
   }
 }
 
 @media (max-width: 460px) {
   .stores-grid {
     grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
   }
 
   .store-card {
@@ -813,19 +797,18 @@ const parseHours = (hoursStr) => {
   }
 
   .store-logo-stage {
-    width: 104px;
+    width: 96px;
     height: auto;
-    min-height: 92px;
+    min-height: 88px;
     flex-shrink: 0;
     border-bottom: none;
     border-right: 1px solid var(--color-border);
-    padding: 0.65rem;
+    padding: 12px;
   }
 
   .store-logo--tile {
-    height: 66px;
-    width: 66px;
-    border-radius: 10px;
+    height: 64px;
+    width: 64px;
   }
 }
 </style>

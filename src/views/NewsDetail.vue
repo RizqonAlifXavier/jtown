@@ -95,7 +95,7 @@ watch(() => route.params.id, loadNews);
         <div class="hero-overlay"></div>
         <div class="container hero-inner">
           <button type="button" @click="goBack" class="back-button">
-            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M19 12H5M12 19l-7-7 7-7"/>
             </svg>
             <span>Kembali</span>
@@ -205,53 +205,54 @@ watch(() => route.params.id, loadNews);
 .back-button {
   display: inline-flex;
   align-items: center;
-  gap: 0.5rem;
-  min-height: 44px;
-  padding: 0.6rem 1.2rem;
-  background: rgba(255, 255, 255, 0.12);
-  backdrop-filter: blur(10px);
-  border: 1px solid rgba(255, 255, 255, 0.22);
-  border-radius: var(--radius-full);
+  gap: 8px;
+  min-height: 40px;
+  padding: 0 16px;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: var(--radius-sm);
   color: #ffffff;
-  font-family: var(--font-display);
-  font-size: 0.88rem;
-  font-weight: 600;
+  font-family: var(--font-family);
+  font-size: 0.875rem;
+  font-weight: 500;
   cursor: pointer;
   transition: background-color var(--transition-fast), border-color var(--transition-fast);
 }
 
 .back-button:hover {
-  background: rgba(255, 255, 255, 0.22);
-  border-color: rgba(255, 255, 255, 0.4);
+  background: rgba(255, 255, 255, 0.18);
+  border-color: rgba(255, 255, 255, 0.32);
 }
 
 .hero-content {
-  max-width: 820px;
+  max-width: 800px;
 }
 
 .news-date-badge {
   display: inline-flex;
-  padding: 0.35rem 0.9rem;
+  padding: 4px 10px;
   background: rgba(255, 255, 255, 0.94);
   color: var(--color-text);
-  border-radius: var(--radius-full);
-  font-family: var(--font-display);
-  font-weight: 600;
-  font-size: 0.78rem;
-  margin-bottom: 1.15rem;
+  border-radius: var(--radius-xs);
+  font-family: var(--font-family);
+  font-weight: 500;
+  font-size: 0.75rem;
+  font-variant-numeric: tabular-nums;
+  margin-bottom: 16px;
 }
 
 .news-title {
-  font-size: clamp(1.9rem, 4vw, 3rem);
-  font-weight: 800;
-  line-height: 1.15;
+  font-size: clamp(1.875rem, 3.8vw, 2.75rem);
+  font-weight: 600;
+  line-height: 1.14;
+  letter-spacing: -0.025em;
   color: #ffffff;
 }
 
 /* Body Section */
 .news-body {
-  padding: 0 0 5rem;
-  margin-top: -3rem;
+  padding: 0 0 72px;
+  margin-top: -40px;
   position: relative;
   z-index: 5;
 }
@@ -259,23 +260,23 @@ watch(() => route.params.id, loadNews);
 .content-card {
   background: var(--color-surface);
   border: 1px solid var(--color-border);
-  padding: 3rem;
-  border-radius: var(--radius-xl);
+  padding: 36px;
+  border-radius: var(--radius-lg);
   color: var(--color-text);
-  box-shadow: var(--shadow-md);
-  max-width: 860px;
+  box-shadow: var(--shadow-sm);
+  max-width: 820px;
   margin: 0 auto;
 }
 
 .news-text {
-  font-size: 1.06rem;
-  line-height: 1.8;
+  font-size: 1rem;
+  line-height: 1.75;
   color: var(--color-text-secondary);
 }
 
 .news-footer {
-  margin-top: 2.5rem;
-  padding-top: 2rem;
+  margin-top: 32px;
+  padding-top: 24px;
   border-top: 1px solid var(--color-border);
   text-align: center;
 }
@@ -286,31 +287,31 @@ watch(() => route.params.id, loadNews);
   justify-content: center;
   min-height: 75vh;
   text-align: center;
-  padding: 8rem 1.5rem 4rem;
+  padding: 120px 24px 64px;
 }
 
 .not-found h1 {
-  font-size: clamp(1.75rem, 4vw, 2.5rem);
-  margin-bottom: 0.75rem;
+  font-size: clamp(1.625rem, 3.5vw, 2.25rem);
+  margin-bottom: 12px;
 }
 
 .not-found p {
-  margin-bottom: 1.75rem;
+  margin-bottom: 24px;
 }
 
 @media (max-width: 768px) {
   .news-hero {
     min-height: 44vh;
-    padding: 6.25rem 0 4.5rem;
+    padding: 96px 0 64px;
   }
 
   .content-card {
-    padding: 1.75rem 1.35rem;
-    border-radius: var(--radius-lg);
+    padding: 24px 20px;
+    border-radius: var(--radius-md);
   }
 
   .news-text {
-    font-size: 0.98rem;
+    font-size: 0.9375rem;
   }
 }
 </style>

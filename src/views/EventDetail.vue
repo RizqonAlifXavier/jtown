@@ -102,7 +102,7 @@ const shareEvent = (platform) => {
       <div class="hero-overlay"></div>
       <div class="container hero-inner">
         <button type="button" @click="goBack" class="back-button">
-          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M19 12H5M12 19l-7-7 7-7"/>
           </svg>
           <span>Back to Home</span>
@@ -117,7 +117,7 @@ const shareEvent = (platform) => {
 
           <div class="event-meta">
             <span v-if="event.date" class="meta-item">
-              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
                 <line x1="16" y1="2" x2="16" y2="6"/>
                 <line x1="8" y1="2" x2="8" y2="6"/>
@@ -126,14 +126,14 @@ const shareEvent = (platform) => {
               <span>{{ event.date }}</span>
             </span>
             <span v-if="event.location" class="meta-item">
-              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
                 <circle cx="12" cy="10" r="3"/>
               </svg>
               <span>{{ event.location }}</span>
             </span>
             <span v-if="event.category" class="meta-item">
-              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/>
                 <line x1="7" y1="7" x2="7.01" y2="7"/>
               </svg>
@@ -203,7 +203,7 @@ const shareEvent = (platform) => {
                   aria-label="Share to Facebook"
                   @click="shareEvent('facebook')"
                 >
-                  <svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                     <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/>
                   </svg>
                   <span>Facebook</span>
@@ -266,100 +266,98 @@ const shareEvent = (platform) => {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 2rem;
+  gap: 24px;
 }
 
 .back-button {
   display: inline-flex;
   align-items: center;
-  gap: 0.5rem;
-  min-height: 44px;
-  padding: 0.6rem 1.2rem;
-  background: rgba(255, 255, 255, 0.12);
-  backdrop-filter: blur(10px);
-  border: 1px solid rgba(255, 255, 255, 0.22);
-  border-radius: var(--radius-full);
+  gap: 8px;
+  min-height: 40px;
+  padding: 0 16px;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: var(--radius-sm);
   color: #ffffff;
-  font-family: var(--font-display);
-  font-size: 0.88rem;
-  font-weight: 600;
+  font-family: var(--font-family);
+  font-size: 0.875rem;
+  font-weight: 500;
   cursor: pointer;
   transition: background-color var(--transition-fast), border-color var(--transition-fast);
 }
 
 .back-button:hover {
-  background: rgba(255, 255, 255, 0.22);
-  border-color: rgba(255, 255, 255, 0.4);
+  background: rgba(255, 255, 255, 0.18);
+  border-color: rgba(255, 255, 255, 0.32);
 }
 
 .hero-content {
-  max-width: 820px;
+  max-width: 800px;
 }
 
 .event-badge {
   display: inline-flex;
   align-items: center;
-  padding: 0.35rem 0.9rem;
-  border-radius: var(--radius-full);
+  padding: 4px 10px;
+  border-radius: var(--radius-xs);
   background: rgba(255, 255, 255, 0.94);
   color: var(--color-text);
-  font-family: var(--font-display);
+  font-family: var(--font-family);
   font-size: 0.75rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-  margin-bottom: 1.15rem;
+  font-weight: 500;
+  margin-bottom: 16px;
 }
 
 .event-title {
-  font-size: clamp(2rem, 4.2vw, 3.25rem);
-  font-weight: 800;
+  font-size: clamp(1.875rem, 3.8vw, 2.75rem);
+  font-weight: 600;
   color: #ffffff;
-  margin-bottom: 0.9rem;
+  margin-bottom: 12px;
   line-height: 1.12;
+  letter-spacing: -0.025em;
 }
 
 .event-discount {
-  font-size: 1.1rem;
-  color: rgba(255, 255, 255, 0.84);
-  margin-bottom: 1.5rem;
-  line-height: 1.65;
+  font-size: 1rem;
+  color: rgba(255, 255, 255, 0.82);
+  margin-bottom: 20px;
+  line-height: 1.6;
 }
 
 .event-meta {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.75rem;
+  gap: 8px;
 }
 
 .meta-item {
   display: inline-flex;
   align-items: center;
-  gap: 0.5rem;
-  color: rgba(255, 255, 255, 0.92);
-  font-size: 0.88rem;
-  font-weight: 500;
-  background: rgba(14, 23, 21, 0.55);
-  backdrop-filter: blur(8px);
-  padding: 0.55rem 1rem;
-  border-radius: var(--radius-full);
-  border: 1px solid rgba(255, 255, 255, 0.16);
+  gap: 8px;
+  color: rgba(255, 255, 255, 0.9);
+  font-size: 0.8125rem;
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+  background: rgba(17, 25, 23, 0.72);
+  padding: 8px 12px;
+  border-radius: var(--radius-sm);
+  border: 1px solid rgba(255, 255, 255, 0.14);
 }
 
 .meta-item svg {
   flex-shrink: 0;
-  opacity: 0.8;
+  opacity: 0.76;
 }
 
 /* Body Section */
 .event-content {
-  padding: 3.5rem 0 5rem;
+  padding: 48px 0 72px;
 }
 
 .content-grid {
   display: grid;
-  grid-template-columns: 1fr 360px;
-  gap: 2rem;
+  grid-template-columns: 1fr 340px;
+  gap: 24px;
   align-items: start;
 }
 
@@ -367,7 +365,7 @@ const shareEvent = (platform) => {
 .sidebar {
   display: flex;
   flex-direction: column;
-  gap: 1.5rem;
+  gap: 20px;
 }
 
 .content-card,
@@ -376,20 +374,20 @@ const shareEvent = (platform) => {
   background: var(--color-surface);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-lg);
-  padding: 2rem;
+  padding: 24px;
   box-shadow: var(--shadow-xs);
 }
 
 .content-card h2 {
-  font-size: 1.45rem;
-  font-weight: 700;
+  font-size: 1.25rem;
+  font-weight: 600;
   color: var(--color-text);
-  margin-bottom: 1rem;
+  margin-bottom: 12px;
 }
 
 .description {
-  font-size: 1rem;
-  line-height: 1.75;
+  font-size: 0.9375rem;
+  line-height: 1.7;
   color: var(--color-text-secondary);
   margin: 0;
 }
@@ -398,14 +396,18 @@ const shareEvent = (platform) => {
   list-style: none;
   padding: 0;
   margin: 0;
+  counter-reset: term;
 }
 
 .terms-list li {
-  padding: 0.85rem 0 0.85rem 1.65rem;
+  counter-increment: term;
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  padding: 12px 0;
   color: var(--color-text-secondary);
   border-bottom: 1px solid var(--color-border);
-  position: relative;
-  font-size: 0.95rem;
+  font-size: 0.9375rem;
 }
 
 .terms-list li:last-child {
@@ -414,29 +416,27 @@ const shareEvent = (platform) => {
 }
 
 .terms-list li::before {
-  content: "";
-  position: absolute;
-  left: 0;
-  top: 1.35rem;
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: var(--color-primary);
+  content: counter(term, decimal-leading-zero);
+  font-size: 0.75rem;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  color: var(--color-text-muted);
+  flex-shrink: 0;
 }
 
 .info-card h3,
 .share-card h3 {
-  font-size: 1.15rem;
-  font-weight: 700;
+  font-size: 1.0625rem;
+  font-weight: 600;
   color: var(--color-text);
-  margin-bottom: 1.1rem;
+  margin-bottom: 12px;
 }
 
 .info-item {
   display: flex;
   flex-direction: column;
-  gap: 0.25rem;
-  padding: 0.85rem 0;
+  gap: 4px;
+  padding: 12px 0;
   border-bottom: 1px solid var(--color-border);
 }
 
@@ -447,48 +447,46 @@ const shareEvent = (platform) => {
 
 .info-label {
   color: var(--color-text-muted);
-  font-family: var(--font-display);
-  font-weight: 600;
+  font-family: var(--font-family);
+  font-weight: 500;
   font-size: 0.75rem;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
 }
 
 .info-value {
   color: var(--color-text);
-  font-weight: 600;
-  font-size: 0.95rem;
+  font-weight: 500;
+  font-size: 0.9375rem;
+  font-variant-numeric: tabular-nums;
   line-height: 1.5;
 }
 
 .share-buttons {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
-  gap: 0.75rem;
+  gap: 12px;
 }
 
 .share-btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 0.45rem;
-  min-height: 44px;
-  padding: 0.65rem 1rem;
-  border-radius: var(--radius-md);
+  gap: 8px;
+  min-height: 40px;
+  padding: 0 14px;
+  border-radius: var(--radius-sm);
   border: 1px solid var(--color-border-strong);
   background: var(--color-background);
   color: var(--color-text);
-  font-family: var(--font-display);
-  font-size: 0.86rem;
-  font-weight: 600;
+  font-family: var(--font-family);
+  font-size: 0.875rem;
+  font-weight: 500;
   cursor: pointer;
   transition: border-color var(--transition-fast), background-color var(--transition-fast), color var(--transition-fast);
 }
 
 .share-btn:hover {
-  border-color: var(--color-primary);
-  color: var(--color-primary);
-  background: var(--color-surface);
+  border-color: rgba(20, 28, 25, 0.28);
+  background: var(--color-surface-muted);
 }
 
 /* Not Found */
@@ -498,23 +496,24 @@ const shareEvent = (platform) => {
   align-items: center;
   justify-content: center;
   text-align: center;
-  padding: 8rem 1.5rem 4rem;
+  padding: 120px 24px 64px;
 }
 
 .not-found h1 {
-  font-size: clamp(1.75rem, 4vw, 2.5rem);
-  margin-bottom: 0.75rem;
+  font-size: clamp(1.625rem, 3.5vw, 2.25rem);
+  margin-bottom: 12px;
 }
 
 .not-found p {
-  font-size: 1rem;
+  font-size: 0.9375rem;
   color: var(--color-text-secondary);
-  margin-bottom: 1.75rem;
+  margin-bottom: 24px;
 }
 
 @media (max-width: 960px) {
   .content-grid {
     grid-template-columns: 1fr;
+    gap: 16px;
   }
 
   .sidebar {
@@ -524,18 +523,19 @@ const shareEvent = (platform) => {
 
 @media (max-width: 768px) {
   .event-hero {
-    min-height: 46vh;
-    padding: 6.25rem 0 2.5rem;
+    min-height: 44vh;
+    padding: 96px 0 32px;
   }
 
   .event-content {
-    padding: 2.25rem 0 3.5rem;
+    padding: 32px 0 48px;
   }
 
   .content-card,
   .info-card,
   .share-card {
-    padding: 1.45rem;
+    padding: 20px;
+    border-radius: var(--radius-md);
   }
 }
 </style>

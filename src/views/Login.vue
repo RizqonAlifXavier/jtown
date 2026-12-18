@@ -103,73 +103,71 @@ const handleLogin = async () => {
   align-items: center;
   justify-content: center;
   background: var(--color-background);
-  padding: 1.5rem;
+  padding: 24px 16px;
 }
 
 .login-card {
   width: 100%;
-  max-width: 420px;
-  padding: 2rem 1.75rem;
-  padding: clamp(1.75rem, 4vh, 2.5rem) clamp(1.5rem, 4vw, 2.25rem);
-  padding: clamp(1.75rem, 4dvh, 2.5rem) clamp(1.5rem, 4vw, 2.25rem);
-  border-radius: var(--radius-xl);
+  max-width: 400px;
+  padding: 32px;
+  border-radius: var(--radius-lg);
   background: var(--color-surface);
-  box-shadow: var(--shadow-md);
+  box-shadow: var(--shadow-sm);
   border: 1px solid var(--color-border);
 }
 
 .login-header {
   text-align: center;
-  margin-bottom: 2rem;
+  margin-bottom: 24px;
 }
 
 .login-logo {
-  height: 38px;
+  height: 36px;
   width: auto;
-  margin: 0 auto 1.25rem;
+  margin: 0 auto 16px;
   object-fit: contain;
 }
 
 .login-header h1 {
-  font-size: 1.75rem;
-  font-weight: 800;
+  font-size: 1.5rem;
+  font-weight: 600;
   color: var(--color-text);
-  margin-bottom: 0.45rem;
+  margin-bottom: 8px;
 }
 
 .login-header p {
   color: var(--color-text-secondary);
-  font-size: 0.9rem;
+  font-size: 0.875rem;
   margin: 0;
 }
 
 .login-form {
   display: flex;
   flex-direction: column;
-  gap: 1.25rem;
+  gap: 16px;
 }
 
 .form-group {
   display: flex;
   flex-direction: column;
-  gap: 0.45rem;
+  gap: 6px;
 }
 
 .form-group label {
-  font-family: var(--font-display);
-  font-weight: 600;
+  font-family: var(--font-family);
+  font-weight: 500;
   font-size: 0.875rem;
   color: var(--color-text);
 }
 
 .form-group input {
-  min-height: 46px;
-  padding: 0.75rem 1rem;
+  min-height: 44px;
+  padding: 0 12px;
   background: var(--color-surface);
   border: 1px solid var(--color-border-strong);
-  border-radius: var(--radius-md);
+  border-radius: var(--radius-sm);
   color: var(--color-text);
-  font-size: 1rem;
+  font-size: 0.9375rem;
   transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
 }
 
@@ -185,9 +183,9 @@ const handleLogin = async () => {
 
 .btn-login {
   width: 100%;
-  min-height: 48px;
-  margin-top: 0.35rem;
-  border-radius: var(--radius-md);
+  min-height: 44px;
+  margin-top: 4px;
+  border-radius: var(--radius-sm);
 }
 
 .btn-login:disabled {
@@ -197,17 +195,17 @@ const handleLogin = async () => {
 }
 
 .error-alert {
-  padding: 0.85rem 1rem;
+  padding: 12px 16px;
   background: #fef2f2;
   border: 1px solid #fecaca;
-  border-radius: var(--radius-md);
+  border-radius: var(--radius-sm);
   color: #b91c1c;
   font-size: 0.875rem;
   line-height: 1.5;
 }
 
 .login-footer {
-  margin-top: 1.75rem;
+  margin-top: 24px;
   text-align: center;
 }
 
@@ -217,7 +215,7 @@ const handleLogin = async () => {
   min-height: 40px;
   color: var(--color-text-secondary);
   text-decoration: none;
-  font-size: 0.88rem;
+  font-size: 0.875rem;
   font-weight: 500;
   transition: color var(--transition-fast);
 }
@@ -228,8 +226,8 @@ const handleLogin = async () => {
 
 @media (max-width: 480px) {
   .login-card {
-    padding: 2rem 1.5rem;
-    border-radius: var(--radius-lg);
+    padding: 24px 20px;
+    border-radius: var(--radius-md);
   }
 }
 </style>

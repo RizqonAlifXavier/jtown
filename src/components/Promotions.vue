@@ -85,9 +85,9 @@ onUnmounted(() => {
   <section id="promotions" ref="sectionRef" class="promotions section">
     <div class="container">
       <div class="section-header text-center">
-        <span class="section-eyebrow">Current Deals</span>
-        <h2>Hot Promotions</h2>
-        <p>Penawaran spesial dan promo menarik dari tenant pilihan di JTown Food &amp; Entertainment Center</p>
+        <span class="section-eyebrow">Penawaran tenant</span>
+        <h2>Promotions</h2>
+        <p>Penawaran spesial dan promo pilihan dari tenant di JTown Food &amp; Entertainment Center</p>
       </div>
     </div>
 
@@ -117,7 +117,7 @@ onUnmounted(() => {
               referrerpolicy="no-referrer"
             />
             <span class="promo-zoom-pill" aria-hidden="true">
-              <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
                 <circle cx="11" cy="11" r="8"/>
                 <line x1="21" y1="21" x2="16.65" y2="16.65"/>
                 <line x1="11" y1="8" x2="11" y2="14"/>
@@ -149,7 +149,7 @@ onUnmounted(() => {
               referrerpolicy="no-referrer"
             />
             <span class="promo-zoom-pill">
-              <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
                 <circle cx="11" cy="11" r="8"/>
                 <line x1="21" y1="21" x2="16.65" y2="16.65"/>
                 <line x1="11" y1="8" x2="11" y2="14"/>
@@ -204,7 +204,7 @@ onUnmounted(() => {
             aria-label="Tutup preview"
             @click="closeLightbox"
           >
-            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <line x1="18" y1="6" x2="6" y2="18"/>
               <line x1="6" y1="6" x2="18" y2="18"/>
             </svg>
@@ -232,10 +232,10 @@ onUnmounted(() => {
 .marquee-viewport {
   width: 100%;
   max-width: 1360px;
-  min-height: 402px;
+  min-height: 400px;
   margin: 0 auto;
   overflow: hidden;
-  padding: 1rem 0 1.5rem;
+  padding: 16px 0 24px;
   mask-image: linear-gradient(to right, transparent, black 6%, black 94%, transparent);
   -webkit-mask-image: linear-gradient(to right, transparent, black 6%, black 94%, transparent);
 }
@@ -245,6 +245,12 @@ onUnmounted(() => {
   width: max-content;
   will-change: transform;
   animation: promo-marquee 24s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track {
+    animation: none;
+  }
 }
 
 @media (hover: hover) {
@@ -260,8 +266,8 @@ onUnmounted(() => {
 .marquee-group {
   display: flex;
   align-items: stretch;
-  gap: 1.5rem;
-  padding-right: 1.5rem;
+  gap: 20px;
+  padding-right: 20px;
   flex-shrink: 0;
 }
 
@@ -275,22 +281,21 @@ onUnmounted(() => {
   width: auto;
   padding: 0;
   border: 1px solid var(--color-border);
-  border-radius: var(--radius-lg);
+  border-radius: var(--radius-md);
   overflow: hidden;
   background: var(--color-surface);
-  box-shadow: var(--shadow-sm);
+  box-shadow: var(--shadow-xs);
   cursor: pointer;
   flex: 0 0 auto;
   transition:
-    transform var(--transition-base),
-    box-shadow var(--transition-base),
-    border-color var(--transition-base);
+    box-shadow var(--transition-fast),
+    border-color var(--transition-fast),
+    transform var(--transition-fast);
 }
 
 .promo-card:hover {
-  transform: translateY(-6px);
-  box-shadow: var(--shadow-lg);
-  border-color: var(--color-primary-border);
+  box-shadow: var(--shadow-md);
+  border-color: var(--color-border-strong);
 }
 
 .promo-card:active {
@@ -300,54 +305,48 @@ onUnmounted(() => {
 .promo-image {
   height: 360px;
   width: auto;
-  min-width: 190px;
+  min-width: 192px;
   max-width: 360px;
   object-fit: cover;
   display: block;
-  transition: transform var(--transition-slow);
-}
-
-.promo-card:hover .promo-image {
-  transform: scale(1.03);
 }
 
 .promo-zoom-pill {
   position: absolute;
-  right: 0.75rem;
-  bottom: 0.75rem;
+  right: 12px;
+  bottom: 12px;
   display: inline-flex;
   align-items: center;
-  gap: 0.35rem;
-  padding: 0.38rem 0.75rem;
-  border-radius: var(--radius-full);
-  background: rgba(14, 23, 21, 0.8);
+  gap: 6px;
+  padding: 6px 10px;
+  border-radius: var(--radius-xs);
+  background: rgba(17, 25, 23, 0.86);
+  border: 1px solid rgba(255, 255, 255, 0.14);
   color: #ffffff;
-  font-family: var(--font-display);
-  font-size: 0.72rem;
-  font-weight: 600;
+  font-family: var(--font-family);
+  font-size: 0.75rem;
+  font-weight: 500;
   opacity: 0;
-  transform: translateY(4px);
-  transition: opacity var(--transition-fast), transform var(--transition-fast);
+  transition: opacity var(--transition-fast);
 }
 
 .promo-card:hover .promo-zoom-pill,
 .promo-card:focus-visible .promo-zoom-pill {
   opacity: 1;
-  transform: translateY(0);
 }
 
 .promo-controls {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 0.85rem;
-  margin-top: 0.5rem;
+  gap: 12px;
+  margin-top: 8px;
   flex-wrap: wrap;
 }
 
 .promo-hint {
   text-align: center;
-  font-size: 0.82rem;
+  font-size: 0.8125rem;
   color: var(--color-text-muted);
   margin: 0;
 }
@@ -355,23 +354,24 @@ onUnmounted(() => {
 .marquee-toggle {
   display: inline-flex;
   align-items: center;
-  gap: 0.35rem;
-  padding: 0.35rem 0.85rem;
-  min-height: 36px;
-  border-radius: var(--radius-full);
+  gap: 6px;
+  padding: 0 12px;
+  min-height: 32px;
+  border-radius: var(--radius-sm);
   border: 1px solid var(--color-border-strong);
   background: var(--color-surface);
   color: var(--color-text-secondary);
-  font-family: var(--font-display);
-  font-size: 0.76rem;
-  font-weight: 600;
+  font-family: var(--font-family);
+  font-size: 0.75rem;
+  font-weight: 500;
   cursor: pointer;
-  transition: border-color var(--transition-fast), color var(--transition-fast);
+  transition: border-color var(--transition-fast), color var(--transition-fast), background-color var(--transition-fast);
 }
 
 .marquee-toggle:hover {
-  border-color: var(--color-primary);
-  color: var(--color-primary);
+  border-color: rgba(20, 28, 25, 0.28);
+  background: var(--color-surface-muted);
+  color: var(--color-text);
 }
 
 @keyframes promo-marquee {
@@ -388,14 +388,14 @@ onUnmounted(() => {
   position: fixed;
   inset: 0;
   z-index: 2000;
-  background: rgba(10, 18, 16, 0.86);
-  backdrop-filter: blur(8px);
+  background: rgba(12, 19, 17, 0.84);
+  backdrop-filter: blur(6px);
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: calc(1.25rem + env(safe-area-inset-top)) 1.25rem calc(1.25rem + env(safe-area-inset-bottom));
+  padding: calc(20px + env(safe-area-inset-top)) 20px calc(20px + env(safe-area-inset-bottom));
   overscroll-behavior: contain;
-  animation: fadeIn 0.2s ease;
+  animation: fadeIn 180ms var(--ease-out);
 }
 
 .lightbox-dialog {
@@ -406,31 +406,30 @@ onUnmounted(() => {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 0.85rem;
+  gap: 12px;
 }
 
 .lightbox-close {
   position: absolute;
-  top: 0.65rem;
-  right: 0.65rem;
-  width: 44px;
-  height: 44px;
-  border-radius: 50%;
-  border: 1px solid rgba(255, 255, 255, 0.28);
-  background: rgba(14, 23, 21, 0.88);
+  top: 12px;
+  right: 12px;
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-sm);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background: rgba(17, 25, 23, 0.88);
   color: #ffffff;
   display: flex;
   align-items: center;
   justify-content: center;
   cursor: pointer;
-  box-shadow: var(--shadow-md);
   z-index: 2;
-  transition: background-color var(--transition-fast), transform var(--transition-fast);
+  transition: background-color var(--transition-fast), border-color var(--transition-fast);
 }
 
 .lightbox-close:hover {
-  background: var(--color-primary);
-  transform: scale(1.05);
+  background: rgba(17, 25, 23, 0.98);
+  border-color: rgba(255, 255, 255, 0.4);
 }
 
 .lightbox-image {
@@ -438,15 +437,15 @@ onUnmounted(() => {
   max-height: 78dvh;
   max-width: 100%;
   width: auto;
-  border-radius: var(--radius-lg);
-  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+  border-radius: var(--radius-md);
+  box-shadow: 0 20px 56px rgba(0, 0, 0, 0.45);
 }
 
 .lightbox-caption {
-  color: rgba(255, 255, 255, 0.92);
-  font-family: var(--font-display);
-  font-size: 0.95rem;
-  font-weight: 600;
+  color: rgba(255, 255, 255, 0.9);
+  font-family: var(--font-family);
+  font-size: 0.875rem;
+  font-weight: 500;
   text-align: center;
   margin: 0;
 }
@@ -454,8 +453,8 @@ onUnmounted(() => {
 /* Mobile continuous smooth auto-scroll */
 @media (max-width: 768px) {
   .marquee-viewport {
-    min-height: 324px;
-    padding: 0.75rem 0 1.25rem;
+    min-height: 320px;
+    padding: 12px 0 20px;
     mask-image: none;
     -webkit-mask-image: none;
   }
@@ -463,7 +462,7 @@ onUnmounted(() => {
   .lightbox-overlay {
     backdrop-filter: none;
     -webkit-backdrop-filter: none;
-    background: rgba(10, 18, 16, 0.9);
+    background: rgba(12, 19, 17, 0.9);
   }
 
   .marquee-track {
@@ -471,8 +470,8 @@ onUnmounted(() => {
   }
 
   .marquee-group {
-    gap: 1rem;
-    padding-right: 1rem;
+    gap: 16px;
+    padding-right: 16px;
   }
 
   .promo-card {
@@ -480,21 +479,21 @@ onUnmounted(() => {
   }
 
   .promo-image {
-    height: 290px;
-    min-width: 150px;
+    height: 288px;
+    min-width: 152px;
     max-width: 280px;
   }
 }
 
 @media (max-width: 480px) {
   .marquee-viewport {
-    min-height: 294px;
+    min-height: 292px;
   }
 
   .promo-image {
     height: 260px;
-    min-width: 138px;
-    max-width: 250px;
+    min-width: 140px;
+    max-width: 252px;
   }
 }
 </style>
