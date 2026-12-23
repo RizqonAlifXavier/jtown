@@ -1,5 +1,9 @@
 <script setup>
 import { ref, computed } from 'vue';
+import ChristmasDecor from './ChristmasDecor.vue';
+import { useChristmasSeason } from '../utils/season';
+
+const { isChristmas } = useChristmasSeason();
 
 const storesByFloor = [
   {
@@ -257,6 +261,15 @@ const resetFilters = () => {
   searchQuery.value = '';
 };
 
+const floorOrnamentMap = {
+  ground: 'star-ornament-3d',
+  'floor-1': 'stocking-3d',
+  'floor-2': 'gingerbread-3d',
+  'floor-3': 'snowflake-ornament-3d',
+};
+
+const getFloorOrnament = (floorId) => floorOrnamentMap[floorId] || 'star-ornament-3d';
+
 const parseHours = (hoursStr) => {
   if (!hoursStr) return { day: '', time: '' };
   if (hoursStr.includes('|')) {
@@ -268,12 +281,24 @@ const parseHours = (hoursStr) => {
 </script>
 
 <template>
-  <section id="stores" class="stores-section section">
+  <section id="stores" class="stores-section section" :class="{ 'is-christmas': isChristmas }">
+    <ChristmasDecor variant="string-lights" class="stores-string-lights" />
+    <div v-if="isChristmas" class="stores-corner-baubles stores-corner-baubles--left" aria-hidden="true">
+      <ChristmasDecor variant="bauble-cluster-left" />
+    </div>
+    <div v-if="isChristmas" class="stores-corner-baubles stores-corner-baubles--right" aria-hidden="true">
+      <ChristmasDecor variant="bauble-cluster-right" />
+    </div>
     <div class="container">
-      <div class="section-header text-center">
-        <span class="section-eyebrow">Direktori lantai</span>
-        <h2>Tenants</h2>
-        <p>Temukan tenant kuliner, kopi, kebugaran, dan hiburan di setiap lantai JTown Food &amp; Entertainment Center</p>
+      <ChristmasDecor variant="section-divider" />
+      <div class="stores-header-stage">
+        <ChristmasDecor variant="wreath-3d" class="stores-side-prop" />
+        <div class="section-header text-center">
+          <span class="section-eyebrow">Direktori lantai</span>
+          <h2>Tenants</h2>
+          <p>Temukan tenant kuliner, kopi, kebugaran, dan hiburan di setiap lantai JTown Food &amp; Entertainment Center</p>
+        </div>
+        <ChristmasDecor variant="gift-right" class="stores-side-prop" />
       </div>
 
       <!-- Filter Bar: Floor Tabs + Search -->
@@ -329,7 +354,12 @@ const parseHours = (hoursStr) => {
           class="floor-group"
         >
           <div class="floor-divider">
-            <h3 class="floor-title">{{ floorData.floor }}</h3>
+            <div class="floor-title-wrap">
+              <div v-if="isChristmas" class="floor-ornament" aria-hidden="true">
+                <ChristmasDecor :variant="getFloorOrnament(floorData.id)" />
+              </div>
+              <h3 class="floor-title">{{ floorData.floor }}</h3>
+            </div>
             <span class="floor-count">{{ floorData.stores.length }} Tenant</span>
           </div>
 
@@ -398,6 +428,90 @@ const parseHours = (hoursStr) => {
   border-bottom: 1px solid var(--color-border);
 }
 
+.stores-string-lights {
+  opacity: 0.7;
+}
+
+.stores-corner-baubles {
+  position: absolute;
+  top: 2px;
+  width: clamp(64px, 5.8vw, 90px);
+  z-index: 2;
+  pointer-events: none;
+}
+
+.stores-corner-baubles--left {
+  left: max(8px, calc(50% - 704px));
+}
+
+.stores-corner-baubles--right {
+  right: max(8px, calc(50% - 704px));
+}
+
+.stores-corner-baubles :deep(svg) {
+  width: 100%;
+  height: auto;
+}
+
+.floor-title-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.floor-ornament {
+  width: 24px;
+  flex-shrink: 0;
+  line-height: 0;
+}
+
+.floor-ornament :deep(svg) {
+  width: 100%;
+  height: auto;
+}
+
+@media (max-width: 960px) {
+  .stores-corner-baubles {
+    width: 60px;
+  }
+}
+
+@media (max-width: 640px) {
+  .stores-corner-baubles {
+    display: none;
+  }
+}
+
+.stores-header-stage {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+}
+
+.stores-side-prop {
+  width: 60px;
+  height: 60px;
+  flex-shrink: 0;
+}
+
+@media (max-width: 768px) {
+  .stores-header-stage {
+    gap: 8px;
+  }
+
+  .stores-side-prop {
+    width: 42px;
+    height: 42px;
+  }
+}
+
+@media (max-width: 480px) {
+  .stores-side-prop {
+    display: none;
+  }
+}
+
 /* Directory Filter Controls */
 .directory-controls {
   display: flex;
@@ -458,6 +572,11 @@ const parseHours = (hoursStr) => {
   color: #ffffff;
 }
 
+.stores-section.is-christmas .floor-tab.active {
+  background: var(--season-crimson);
+  color: #ffffff;
+}
+
 .floor-tab-count {
   font-size: 0.75rem;
   font-weight: 500;
@@ -467,6 +586,10 @@ const parseHours = (hoursStr) => {
 
 .floor-tab.active .floor-tab-count {
   color: rgba(255, 255, 255, 0.7);
+}
+
+.stores-section.is-christmas .floor-tab.active .floor-tab-count {
+  color: #f3deb0;
 }
 
 .search-box {
@@ -546,6 +669,10 @@ const parseHours = (hoursStr) => {
   border-bottom: 1px solid var(--color-border);
 }
 
+.stores-section.is-christmas .floor-divider {
+  border-bottom-color: var(--season-gold-border);
+}
+
 .floor-title {
   font-size: 1.25rem;
   font-weight: 600;
@@ -586,6 +713,14 @@ const parseHours = (hoursStr) => {
 .store-card:hover {
   box-shadow: var(--shadow-sm);
   border-color: var(--color-border-strong);
+}
+
+.stores-section.is-christmas .store-card {
+  border-color: rgba(184, 141, 62, 0.2);
+}
+
+.stores-section.is-christmas .store-card:hover {
+  border-color: var(--season-gold-border);
 }
 
 .store-logo-stage {

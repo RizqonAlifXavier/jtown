@@ -41,7 +41,7 @@
       ]
     },
     {
-      "source": "/((?!assets/|logo/|promo/|events/|robots\\.txt|sitemap\\.xml|favicon\\.ico|BG-Homepage\\.jpeg|BG-Homepage\\.webp|BG-Homepage-mobile\\.webp).*)",
+      "source": "/((?!assets/|logo/|promo/|events/|christmas/|robots\\.txt|sitemap\\.xml|favicon\\.ico|BG-Homepage\\.jpeg|BG-Homepage\\.webp|BG-Homepage-mobile\\.webp).*)",
       "headers": [
         {
           "key": "Cache-Control",
@@ -61,7 +61,7 @@
   ],
   "rewrites": [
     {
-      "source": "/((?!robots\\.txt|sitemap\\.xml|assets/|logo/|promo/|events/|favicon\\.ico|BG-Homepage\\.jpeg|BG-Homepage\\.webp|BG-Homepage-mobile\\.webp).*)",
+      "source": "/((?!robots\\.txt|sitemap\\.xml|assets/|logo/|promo/|events/|christmas/|favicon\\.ico|BG-Homepage\\.jpeg|BG-Homepage\\.webp|BG-Homepage-mobile\\.webp).*)",
       "destination": "/index.html"
     }
   ],

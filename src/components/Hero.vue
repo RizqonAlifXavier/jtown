@@ -1,6 +1,10 @@
 <script setup>
 import { ref, onMounted } from 'vue';
 import FunRunModal from './FunRunModal.vue';
+import ChristmasDecor from './ChristmasDecor.vue';
+import { useChristmasSeason } from '../utils/season';
+
+const { isChristmas } = useChristmasSeason();
 
 const FUNRUN_POSTER = '/events/jtown-funrun-presale-2026.webp';
 const FUNRUN_POSTER_SRCSET =
@@ -8,6 +12,28 @@ const FUNRUN_POSTER_SRCSET =
 const FUNRUN_REGISTER_URL = 'https://fun-run-azure.vercel.app/';
 
 const isFunRunModalOpen = ref(false);
+
+// Partikel salju & kilau emas halus berbasis CSS GPU (hanya aktif 1–31 Des WIB)
+const snowFlakes = [
+  { left: '4%', size: 5, dur: '13s', delay: '-2s', op: 0.62 },
+  { left: '10%', size: 3, dur: '16s', delay: '-8s', op: 0.42, gold: true },
+  { left: '17%', size: 6, dur: '12s', delay: '-5s', op: 0.58 },
+  { left: '25%', size: 4, dur: '17s', delay: '-11s', op: 0.45 },
+  { left: '34%', size: 5, dur: '14s', delay: '-3s', op: 0.55 },
+  { left: '43%', size: 3, dur: '15s', delay: '-9s', op: 0.42, gold: true },
+  { left: '52%', size: 6, dur: '13s', delay: '-6s', op: 0.6 },
+  { left: '61%', size: 4, dur: '18s', delay: '-12s', op: 0.44 },
+  { left: '70%', size: 5, dur: '14s', delay: '-4s', op: 0.56 },
+  { left: '79%', size: 4, dur: '16s', delay: '-10s', op: 0.48, gold: true },
+  { left: '87%', size: 6, dur: '13s', delay: '-7s', op: 0.58, desktopOnly: true },
+  { left: '94%', size: 4, dur: '17s', delay: '-1s', op: 0.48, desktopOnly: true },
+  { left: '14%', size: 4, dur: '19s', delay: '-14s', op: 0.4, desktopOnly: true },
+  { left: '38%', size: 5, dur: '15s', delay: '-13s', op: 0.52, desktopOnly: true },
+  { left: '57%', size: 3, dur: '18s', delay: '-4s', op: 0.4, desktopOnly: true },
+  { left: '75%', size: 5, dur: '15s', delay: '-8s', op: 0.5, desktopOnly: true },
+  { left: '90%', size: 3, dur: '20s', delay: '-15s', op: 0.38, gold: true, desktopOnly: true },
+  { left: '29%', size: 4, dur: '16s', delay: '-6s', op: 0.46, desktopOnly: true },
+];
 
 const quickHighlights = [
   {
@@ -55,7 +81,7 @@ const closeFunRunModal = () => {
 </script>
 
 <template>
-  <section id="home" class="hero-section">
+  <section id="home" class="hero-section" :class="{ 'hero-section--christmas': isChristmas }">
     <div class="hero-media" aria-hidden="true">
       <img
         src="/BG-Homepage.webp"
@@ -69,13 +95,62 @@ const closeFunRunModal = () => {
         class="hero-bg"
       />
       <div class="hero-scrim"></div>
+      <div v-if="isChristmas" class="christmas-snow">
+        <span
+          v-for="(flake, idx) in snowFlakes"
+          :key="idx"
+          class="snow-flake"
+          :class="{
+            'snow-flake--desktop': flake.desktopOnly,
+            'snow-flake--gold': flake.gold,
+          }"
+          :style="{
+            left: flake.left,
+            width: `${flake.size}px`,
+            height: `${flake.size}px`,
+            opacity: flake.op,
+            animationDuration: flake.dur,
+            animationDelay: flake.delay,
+          }"
+        ></span>
+      </div>
+    </div>
+
+    <!-- Top Snow Icicles, Dangling Fairy String Lights & Hanging Tree Ornaments (only 1–31 Des WIB) -->
+    <div v-if="isChristmas" class="hero-top-decor" aria-hidden="true">
+      <ChristmasDecor variant="top-icicles" />
+      <ChristmasDecor variant="string-lights" />
+    </div>
+    <div v-if="isChristmas" class="hero-baubles hero-baubles--left" aria-hidden="true">
+      <ChristmasDecor variant="bauble-cluster-left" />
+    </div>
+    <div v-if="isChristmas" class="hero-baubles hero-baubles--right" aria-hidden="true">
+      <ChristmasDecor variant="bauble-cluster-right" />
+    </div>
+    <div v-if="isChristmas" class="hero-gift hero-gift--left" aria-hidden="true">
+      <ChristmasDecor variant="gift-left" />
+    </div>
+    <div v-if="isChristmas" class="hero-gift hero-gift--right" aria-hidden="true">
+      <ChristmasDecor variant="gift-right" />
+    </div>
+    <div v-if="isChristmas" class="hero-side-ornament hero-side-ornament--star" aria-hidden="true">
+      <ChristmasDecor variant="star-ornament-3d" />
+    </div>
+    <div v-if="isChristmas" class="hero-side-ornament hero-side-ornament--flake" aria-hidden="true">
+      <ChristmasDecor variant="snowflake-ornament-3d" />
     </div>
 
     <div class="container hero-container">
       <!-- Main Split: Left Headline + Right Persistent Fun Run Poster Card -->
       <div class="hero-main">
         <div class="hero-content">
-          <p class="hero-location">Jatinegara, Jakarta Timur</p>
+          <div class="hero-eyebrow-row">
+            <p class="hero-location">Jatinegara, Jakarta Timur</p>
+            <span v-if="isChristmas" class="hero-christmas-note">
+              <ChristmasDecor variant="santa-hat" class="hero-note-hat" />
+              <span>Christmas Cheers 2026</span>
+            </span>
+          </div>
 
           <h1 class="hero-title">
             JTown Food &amp;<br />
@@ -116,7 +191,7 @@ const closeFunRunModal = () => {
             <img
               :src="FUNRUN_POSTER"
               :srcset="FUNRUN_POSTER_SRCSET"
-              sizes="(max-width: 768px) 92vw, 470px"
+              sizes="(max-width: 768px) 92vw, 520px"
               width="1024"
               height="576"
               alt="JTown Fun Run Presale Ticket — 5K & 1K Kids Run"
@@ -194,6 +269,9 @@ const closeFunRunModal = () => {
       </div>
     </div>
 
+    <!-- Bottom Sculpted Snow Bank + Mini Pines + 3D Snowman (only 1–31 Des WIB) -->
+    <ChristmasDecor variant="hero-snow-bank" />
+
     <!-- Auto-opening Welcome Pop-up Modal -->
     <FunRunModal
       :open="isFunRunModalOpen"
@@ -213,9 +291,125 @@ const closeFunRunModal = () => {
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
-  padding: calc(96px + env(safe-area-inset-top)) 0 calc(32px + env(safe-area-inset-bottom));
+  padding: calc(clamp(84px, 11vh, 100px) + env(safe-area-inset-top)) 0
+    calc(clamp(20px, 3vh, 32px) + env(safe-area-inset-bottom));
   overflow: hidden;
   background-color: var(--color-dark);
+}
+
+.hero-section--christmas {
+  padding-top: calc(clamp(88px, 11.5vh, 102px) + env(safe-area-inset-top));
+  padding-bottom: calc(clamp(92px, 13vh, 112px) + env(safe-area-inset-bottom));
+}
+
+.hero-top-decor {
+  position: absolute;
+  top: 72px;
+  left: 0;
+  right: 0;
+  z-index: 3;
+  pointer-events: none;
+}
+
+.hero-baubles {
+  position: absolute;
+  top: 74px;
+  width: clamp(64px, 5.4vw, 92px);
+  z-index: 3;
+  pointer-events: none;
+}
+
+.hero-baubles--left {
+  left: max(6px, calc(50% - 712px));
+}
+
+.hero-baubles--right {
+  right: max(6px, calc(50% - 712px));
+}
+
+.hero-baubles :deep(svg) {
+  width: 100%;
+  height: auto;
+}
+
+.hero-side-ornament {
+  position: absolute;
+  width: 50px;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.hero-side-ornament--star {
+  left: max(14px, calc(50% - 696px));
+  top: 63%;
+}
+
+.hero-side-ornament--flake {
+  right: max(14px, calc(50% - 696px));
+  top: 34%;
+}
+
+.hero-side-ornament :deep(svg) {
+  width: 100%;
+  height: auto;
+}
+
+@media (max-width: 1260px) {
+  .hero-baubles {
+    display: none;
+  }
+}
+
+@media (max-width: 1360px) {
+  .hero-side-ornament {
+    display: none;
+  }
+}
+
+.hero-gift {
+  position: absolute;
+  width: 64px;
+  height: 64px;
+  z-index: 2;
+  pointer-events: none;
+  animation: hero-gift-float 5.8s ease-in-out infinite;
+}
+
+.hero-gift--left {
+  left: max(12px, calc(50% - 700px));
+  top: 44%;
+}
+
+.hero-gift--right {
+  right: max(12px, calc(50% - 700px));
+  top: 56%;
+  animation-delay: -2.6s;
+}
+
+.hero-gift :deep(svg) {
+  width: 100%;
+  height: 100%;
+}
+@keyframes hero-gift-float {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -8px, 0);
+  }
+}
+
+@media (max-width: 1360px) {
+  .hero-gift {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-gift {
+    animation: none;
+  }
 }
 
 .hero-media {
@@ -257,30 +451,38 @@ const closeFunRunModal = () => {
 
 .hero-container {
   position: relative;
-  z-index: 2;
+  z-index: 4;
   flex: 1;
   width: 100%;
   min-width: 0;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  gap: 32px;
+  gap: clamp(14px, 2vh, 24px);
 }
 
 .hero-main {
   margin: auto 0;
   display: grid;
-  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
   align-items: center;
-  gap: 40px;
+  gap: 36px;
   width: 100%;
   min-width: 0;
 }
 
 .hero-content {
-  max-width: 600px;
+  max-width: 580px;
   width: 100%;
   min-width: 0;
+}
+
+.hero-eyebrow-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 16px;
+  margin-bottom: 12px;
 }
 
 .hero-location {
@@ -288,26 +490,84 @@ const closeFunRunModal = () => {
   font-size: 0.875rem;
   font-weight: 500;
   color: rgba(255, 255, 255, 0.76);
-  margin-bottom: 12px;
+  margin: 0;
+}
+
+.hero-christmas-note {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding-left: 16px;
+  border-left: 1px solid rgba(231, 203, 143, 0.38);
+  font-family: var(--font-family);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--season-gold-light, #e7cb8f);
+}
+
+.hero-note-hat {
+  width: 24px;
+  margin-top: -5px;
+}
+
+/* Subtle CSS-only snowfall inside Hero during Christmas season */
+.christmas-snow {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.snow-flake {
+  position: absolute;
+  top: -12px;
+  border-radius: 50%;
+  background: rgba(255, 252, 245, 0.92);
+  will-change: transform;
+  animation: hero-snowfall linear infinite;
+}
+
+.snow-flake--gold {
+  background: rgba(231, 203, 143, 0.95);
+}
+
+@keyframes hero-snowfall {
+  0% {
+    transform: translate3d(0, -10px, 0);
+  }
+  50% {
+    transform: translate3d(14px, 50vh, 0);
+  }
+  100% {
+    transform: translate3d(-10px, 105vh, 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .christmas-snow {
+    display: none;
+  }
 }
 
 .hero-title {
-  font-size: clamp(2.125rem, 4.2vw, 3.5rem);
+  font-size: clamp(2rem, 3.9vw, 3.4rem);
   font-weight: 600;
   line-height: 1.08;
   letter-spacing: -0.025em;
   color: #ffffff;
   overflow-wrap: break-word;
-  margin-bottom: 16px;
+  margin-bottom: 14px;
 }
 
 .hero-subtitle {
-  font-size: clamp(0.9375rem, 1.15vw, 1.0625rem);
+  font-size: clamp(0.9375rem, 1.1vw, 1.0625rem);
   font-weight: 400;
   color: rgba(240, 244, 242, 0.86);
   max-width: 520px;
-  line-height: 1.6;
-  margin-bottom: 28px;
+  line-height: 1.58;
+  margin-bottom: 24px;
 }
 
 .hero-actions {
@@ -341,19 +601,25 @@ const closeFunRunModal = () => {
   max-width: 464px;
   margin-left: auto;
   min-width: 0;
+  padding: 8px;
   border-radius: var(--radius-lg);
-  overflow: hidden;
-  background: rgba(17, 25, 23, 0.92);
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.36);
+  background: rgba(17, 25, 23, 0.82);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.28);
+}
+
+.hero-section--christmas .hero-event-card {
+  border-color: rgba(231, 203, 143, 0.32);
 }
 
 .event-poster-trigger {
   position: relative;
   display: block;
   width: 100%;
+  aspect-ratio: 16 / 9;
   padding: 0;
   border: none;
+  border-radius: var(--radius-sm);
   background: #0d1412;
   cursor: pointer;
   overflow: hidden;
@@ -362,8 +628,8 @@ const closeFunRunModal = () => {
 
 .event-poster-img {
   width: 100%;
-  aspect-ratio: 16 / 9;
-  object-fit: cover;
+  height: 100%;
+  object-fit: contain;
   display: block;
   transition: opacity var(--transition-fast);
 }
@@ -374,8 +640,8 @@ const closeFunRunModal = () => {
 
 .poster-expand-tag {
   position: absolute;
-  right: 12px;
-  bottom: 12px;
+  right: 8px;
+  bottom: 8px;
   display: inline-flex;
   align-items: center;
   gap: 6px;
@@ -397,12 +663,11 @@ const closeFunRunModal = () => {
 }
 
 .event-card-bar {
-  padding: 12px 16px;
+  padding: 12px 6px 4px;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  border-top: 1px solid rgba(255, 255, 255, 0.08);
 }
 
 .event-card-meta {
@@ -432,7 +697,7 @@ const closeFunRunModal = () => {
 
 .event-register-cta {
   padding: 0 16px;
-  min-height: 40px;
+  min-height: 36px;
   font-size: 0.875rem;
   flex-shrink: 0;
 }
@@ -448,12 +713,21 @@ const closeFunRunModal = () => {
   overflow: hidden;
 }
 
+.hero-section--christmas .hero-strip {
+  border-color: rgba(231, 203, 143, 0.28);
+}
+
+.hero-section--christmas .strip-icon {
+  border-color: rgba(231, 203, 143, 0.22);
+  color: var(--season-gold-light, #e7cb8f);
+}
+
 .strip-item {
   display: flex;
   align-items: center;
   gap: 12px;
   min-width: 0;
-  padding: 16px 20px;
+  padding: 13px 18px;
   background: rgba(17, 25, 23, 0.86);
 }
 
@@ -528,6 +802,15 @@ const closeFunRunModal = () => {
     padding: calc(84px + env(safe-area-inset-top)) 0 calc(24px + env(safe-area-inset-bottom));
   }
 
+  .hero-section--christmas {
+    padding-top: calc(88px + env(safe-area-inset-top));
+    padding-bottom: calc(76px + env(safe-area-inset-bottom));
+  }
+
+  .hero-top-decor {
+    top: 64px;
+  }
+
   .hero-container {
     gap: 20px;
   }
@@ -537,9 +820,22 @@ const closeFunRunModal = () => {
     gap: 20px;
   }
 
+  .hero-eyebrow-row {
+    gap: 6px 12px;
+    margin-bottom: 8px;
+  }
+
   .hero-location {
     font-size: 0.8125rem;
-    margin-bottom: 8px;
+  }
+
+  .hero-christmas-note {
+    padding-left: 12px;
+    font-size: 0.75rem;
+  }
+
+  .snow-flake--desktop {
+    display: none;
   }
 
   .hero-title {
@@ -572,13 +868,18 @@ const closeFunRunModal = () => {
 
   .hero-event-card {
     max-width: 100%;
+    padding: 6px;
     border-radius: var(--radius-md);
-    background: rgba(17, 25, 23, 0.94);
-    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.3);
+    background: rgba(17, 25, 23, 0.9);
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.28);
+  }
+
+  .event-poster-trigger {
+    border-radius: var(--radius-xs);
   }
 
   .event-card-bar {
-    padding: 12px;
+    padding: 10px 6px 4px;
     gap: 12px;
   }
 
@@ -587,7 +888,7 @@ const closeFunRunModal = () => {
   }
 
   .event-register-cta {
-    min-height: 40px;
+    min-height: 36px;
     padding: 0 14px;
     font-size: 0.8125rem;
   }

@@ -1,5 +1,9 @@
 <script setup>
 import { ref, watch, nextTick, onMounted, onUnmounted } from 'vue';
+import ChristmasDecor from './ChristmasDecor.vue';
+import { useChristmasSeason } from '../utils/season';
+
+const { isChristmas } = useChristmasSeason();
 
 const props = defineProps({
   open: {
@@ -81,7 +85,7 @@ onUnmounted(() => {
         aria-label="JTown Fun Run Presale Ticket"
         @click.self="handleClose"
       >
-        <div class="funrun-dialog">
+        <div class="funrun-dialog" :class="{ 'funrun-dialog--christmas': isChristmas }">
           <button
             ref="closeBtnRef"
             type="button"
@@ -109,9 +113,14 @@ onUnmounted(() => {
           </div>
 
           <div class="funrun-footer">
-            <div class="funrun-info">
-              <span class="funrun-kicker">Presale 14–26 Desember 2026</span>
-              <strong class="funrun-heading">JTown Fun Run — 5K &amp; 1K Kids Run</strong>
+            <div class="funrun-info-wrap">
+              <div v-if="isChristmas" class="funrun-ornament" aria-hidden="true">
+                <ChristmasDecor variant="bell-3d" />
+              </div>
+              <div class="funrun-info">
+                <span class="funrun-kicker">Presale 14–26 Desember 2026</span>
+                <strong class="funrun-heading">JTown Fun Run — 5K &amp; 1K Kids Run</strong>
+              </div>
             </div>
 
             <div class="funrun-actions">
@@ -167,6 +176,11 @@ onUnmounted(() => {
   box-shadow: 0 24px 64px rgba(0, 0, 0, 0.5);
 }
 
+.funrun-dialog--christmas {
+  background: var(--color-dark);
+  border-color: rgba(231, 203, 143, 0.34);
+}
+
 .funrun-close {
   position: absolute;
   top: 12px;
@@ -214,6 +228,24 @@ onUnmounted(() => {
   gap: 16px;
   background: #141d1a;
   border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.funrun-info-wrap {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.funrun-ornament {
+  width: 36px;
+  flex-shrink: 0;
+  line-height: 0;
+}
+
+.funrun-ornament :deep(svg) {
+  width: 100%;
+  height: auto;
 }
 
 .funrun-info {

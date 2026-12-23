@@ -2,6 +2,11 @@
 import { ref, onMounted, onUnmounted, computed, watch } from 'vue';
 import { useRouter } from 'vue-router';
 import { eventService } from '../services/eventService';
+import ChristmasDecor from './ChristmasDecor.vue';
+import ChristmasCountdown from './ChristmasCountdown.vue';
+import { useChristmasSeason } from '../utils/season';
+
+const { isChristmas } = useChristmasSeason();
 
 const router = useRouter();
 const initialEventList = eventService.getInitialEvents();
@@ -230,7 +235,36 @@ const viewEventDetail = (eventId) => {
 </script>
 
 <template>
-  <section id="events" class="events-section section">
+  <section id="events" class="events-section section" :class="{ 'is-christmas': isChristmas }">
+    <div v-if="isChristmas" class="events-corner-baubles events-corner-baubles--left" aria-hidden="true">
+      <ChristmasDecor variant="bauble-cluster-left" />
+    </div>
+    <div v-if="isChristmas" class="events-corner-baubles events-corner-baubles--right" aria-hidden="true">
+      <ChristmasDecor variant="bauble-cluster-right" />
+    </div>
+    <svg
+      v-if="isChristmas"
+      class="christmas-corner-motif"
+      xmlns="http://www.w3.org/2000/svg"
+      width="180"
+      height="180"
+      viewBox="0 0 180 180"
+      fill="none"
+      aria-hidden="true"
+    >
+      <g stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M180 12 C142 22, 114 48, 92 86" />
+        <path d="M156 22 L144 42 M156 22 L170 34" />
+        <path d="M132 38 L120 60 M132 38 L148 52" />
+        <path d="M110 60 L102 78 M110 60 L126 70" />
+        <line x1="142" y1="88" x2="142" y2="112" />
+        <line x1="131.6" y1="94" x2="152.4" y2="106" />
+        <line x1="152.4" y1="94" x2="131.6" y2="106" />
+        <line x1="74" y1="40" x2="74" y2="54" />
+        <line x1="67.9" y1="43.5" x2="80.1" y2="50.5" />
+        <line x1="80.1" y1="43.5" x2="67.9" y2="50.5" />
+      </g>
+    </svg>
     <div class="container">
       <div class="events-header">
         <div class="section-header">
@@ -239,30 +273,77 @@ const viewEventDetail = (eventId) => {
           <p>Rangkaian acara komunitas, pertunjukan hiburan, dan kompetisi di JTown Food &amp; Entertainment Center</p>
         </div>
 
-        <div v-if="events.length > 0" class="events-tabs" role="tablist" aria-label="Filter event">
-          <button
-            type="button"
-            role="tab"
-            class="tab-btn"
-            :class="{ active: activeTab === 'upcoming' }"
-            :aria-selected="activeTab === 'upcoming'"
-            @click="activeTab = 'upcoming'"
-          >
-            Upcoming
-            <span class="tab-count">{{ upcomingEvents.length }}</span>
-          </button>
-          <button
-            type="button"
-            role="tab"
-            class="tab-btn"
-            :class="{ active: activeTab === 'past' }"
-            :aria-selected="activeTab === 'past'"
-            @click="activeTab = 'past'"
-          >
-            Highlights
-            <span class="tab-count">{{ pastEvents.length }}</span>
-          </button>
+        <div v-if="events.length > 0" class="events-tabs-wrap">
+          <div v-if="isChristmas" class="events-tab-ornament" aria-hidden="true">
+            <ChristmasDecor variant="gingerbread-3d" />
+          </div>
+          <div class="events-tabs" role="tablist" aria-label="Filter event">
+            <button
+              type="button"
+              role="tab"
+              class="tab-btn"
+              :class="{ active: activeTab === 'upcoming' }"
+              :aria-selected="activeTab === 'upcoming'"
+              @click="activeTab = 'upcoming'"
+            >
+              Upcoming
+              <span class="tab-count">{{ upcomingEvents.length }}</span>
+            </button>
+            <button
+              type="button"
+              role="tab"
+              class="tab-btn"
+              :class="{ active: activeTab === 'past' }"
+              :aria-selected="activeTab === 'past'"
+              @click="activeTab = 'past'"
+            >
+              Highlights
+              <span class="tab-count">{{ pastEvents.length }}</span>
+            </button>
+          </div>
+          <div v-if="isChristmas" class="events-tab-ornament" aria-hidden="true">
+            <ChristmasDecor variant="stocking-3d" />
+          </div>
         </div>
+      </div>
+
+      <!-- Holiday Program Spotlight Card with Dangling Fairy Lights + Pine Corners + 3D Tree + Waving Santa + Live Countdown (only 1–31 Des WIB) -->
+      <div v-if="isChristmas" class="xmas-program-banner">
+        <ChristmasDecor variant="string-lights" class="xmas-banner-lights" />
+        <div class="xmas-banner-pine xmas-banner-pine--left" aria-hidden="true">
+          <ChristmasDecor variant="pine-corner-left" />
+        </div>
+        <div class="xmas-banner-pine xmas-banner-pine--right" aria-hidden="true">
+          <ChristmasDecor variant="pine-corner-right" />
+        </div>
+        <div class="xmas-banner-snow-dots" aria-hidden="true"></div>
+        <div class="xmas-banner-visual">
+          <ChristmasDecor variant="tree-3d" class="xmas-banner-tree" />
+          <ChristmasDecor variant="santa-wave-3d" class="xmas-banner-santa" />
+        </div>
+        <div class="xmas-banner-copy">
+          <span class="xmas-banner-eyebrow">Desember 2026</span>
+          <strong class="xmas-banner-title">Christmas Cheers — Celebrate the Joy, Feel the Festive</strong>
+          <span class="xmas-banner-sub">Rangkaian acara Natal &amp; liburan akhir tahun, 1–25 Desember 2026 di Main Venue Lt. 1 &amp; Main Lobby GF</span>
+        </div>
+        <div class="xmas-banner-countdown">
+          <ChristmasCountdown />
+        </div>
+        <!-- Soft white snow strip along bottom edge of card -->
+        <svg
+          class="xmas-banner-snow-edge"
+          viewBox="0 0 1200 22"
+          preserveAspectRatio="none"
+          fill="none"
+          xmlns="http://www.w3.org/2000/svg"
+          aria-hidden="true"
+        >
+          <path
+            d="M0 14 C120 4 240 18 380 10 C520 2 660 18 820 10 C960 3 1080 16 1200 9 V22 H0 Z"
+            fill="#ffffff"
+            fill-opacity="0.92"
+          />
+        </svg>
       </div>
 
       <!-- Loading Skeleton -->
@@ -453,6 +534,209 @@ const viewEventDetail = (eventId) => {
 .events-section {
   background: var(--color-surface);
   border-bottom: 1px solid var(--color-border);
+  overflow: hidden;
+}
+
+.christmas-corner-motif {
+  position: absolute;
+  top: 0;
+  right: 0;
+  color: var(--season-gold, #c69f58);
+  opacity: 0.24;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.events-section .container {
+  position: relative;
+  z-index: 1;
+}
+
+.events-corner-baubles {
+  position: absolute;
+  top: 0;
+  width: clamp(64px, 5.2vw, 88px);
+  z-index: 1;
+  pointer-events: none;
+}
+
+.events-corner-baubles--left {
+  left: max(6px, calc(50% - 708px));
+}
+
+.events-corner-baubles--right {
+  right: max(6px, calc(50% - 708px));
+}
+
+.events-corner-baubles :deep(svg) {
+  width: 100%;
+  height: auto;
+}
+
+.events-tabs-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.events-tab-ornament {
+  width: 34px;
+  flex-shrink: 0;
+  line-height: 0;
+}
+
+.events-tab-ornament :deep(svg) {
+  width: 100%;
+  height: auto;
+}
+
+.xmas-banner-pine {
+  position: absolute;
+  top: 0;
+  width: 84px;
+  opacity: 0.85;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.xmas-banner-pine--left {
+  left: 0;
+}
+
+.xmas-banner-pine--right {
+  right: 0;
+}
+
+.xmas-banner-pine :deep(svg) {
+  width: 100%;
+  height: auto;
+}
+
+@media (max-width: 1280px) {
+  .events-corner-baubles {
+    display: none;
+  }
+}
+
+@media (max-width: 900px) {
+  .xmas-banner-pine {
+    width: 60px;
+    opacity: 0.65;
+  }
+}
+
+@media (max-width: 560px) {
+  .events-tab-ornament {
+    width: 26px;
+  }
+}
+
+/* Holiday Program Spotlight Card inside Events (1–31 Des WIB) */
+.xmas-program-banner {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 24px;
+  padding: 50px 28px 28px;
+  margin-bottom: 28px;
+  border-radius: var(--radius-lg);
+  background: linear-gradient(135deg, #111917 0%, #182320 52%, #111917 100%);
+  border: 1px solid rgba(231, 203, 143, 0.34);
+  box-shadow: 0 12px 28px rgba(17, 25, 23, 0.16);
+  color: #ffffff;
+  overflow: hidden;
+}
+
+.xmas-banner-lights {
+  top: -2px;
+}
+
+.xmas-banner-snow-dots {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    radial-gradient(2px 2px at 14% 24%, rgba(255, 255, 255, 0.45) 50%, transparent 100%),
+    radial-gradient(2px 2px at 36% 18%, rgba(231, 203, 143, 0.5) 50%, transparent 100%),
+    radial-gradient(2.5px 2.5px at 58% 30%, rgba(255, 255, 255, 0.35) 50%, transparent 100%),
+    radial-gradient(2px 2px at 78% 16%, rgba(255, 255, 255, 0.4) 50%, transparent 100%),
+    radial-gradient(2px 2px at 90% 42%, rgba(231, 203, 143, 0.45) 50%, transparent 100%);
+}
+
+.xmas-banner-visual {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+.xmas-banner-tree {
+  width: 122px;
+  height: 122px;
+}
+
+.xmas-banner-santa {
+  width: 78px;
+  margin-left: -18px;
+  margin-bottom: 4px;
+}
+
+.xmas-banner-copy {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.xmas-banner-eyebrow {
+  display: inline-flex;
+  align-self: flex-start;
+  padding: 4px 10px;
+  border-radius: var(--radius-xs);
+  background: rgba(155, 34, 38, 0.9);
+  border: 1px solid rgba(231, 203, 143, 0.34);
+  color: #fff8ea;
+  font-family: var(--font-family);
+  font-size: 0.75rem;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+
+.xmas-banner-title {
+  font-family: var(--font-display);
+  font-size: 1.1875rem;
+  font-weight: 600;
+  color: #ffffff;
+  line-height: 1.3;
+  letter-spacing: -0.015em;
+}
+
+.xmas-banner-sub {
+  font-size: 0.875rem;
+  font-variant-numeric: tabular-nums;
+  color: rgba(255, 255, 255, 0.82);
+  line-height: 1.5;
+}
+
+.xmas-banner-countdown {
+  position: relative;
+  z-index: 2;
+  padding-top: 8px;
+}
+
+.xmas-banner-snow-edge {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  width: 100%;
+  height: 16px;
+  pointer-events: none;
+  z-index: 1;
 }
 
 .events-header {
@@ -559,6 +843,28 @@ const viewEventDetail = (eventId) => {
 .event-card:hover {
   box-shadow: var(--shadow-md);
   border-color: var(--color-border-strong);
+}
+
+.events-section.is-christmas .event-card {
+  border-color: rgba(184, 141, 62, 0.2);
+}
+
+.events-section.is-christmas .event-card:hover {
+  border-color: var(--season-gold-border);
+}
+
+.events-section.is-christmas .event-badge {
+  background: rgba(255, 255, 255, 0.96);
+  border-color: var(--season-gold-border);
+  color: var(--season-crimson);
+}
+
+.events-section.is-christmas .tab-btn.active .tab-count {
+  color: var(--season-crimson);
+}
+
+.events-section.is-christmas .slider-rail-fill {
+  background: var(--season-crimson);
 }
 
 .event-media {
@@ -765,6 +1071,43 @@ const viewEventDetail = (eventId) => {
 }
 
 @media (max-width: 768px) {
+  .christmas-corner-motif {
+    width: 120px;
+    height: 120px;
+    opacity: 0.16;
+  }
+
+  .xmas-program-banner {
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: center;
+    text-align: center;
+    padding: 36px 16px 28px;
+    gap: 14px;
+    margin-bottom: 20px;
+  }
+
+  .xmas-banner-tree {
+    width: 96px;
+    height: 96px;
+  }
+
+  .xmas-banner-santa {
+    width: 64px;
+    margin-left: -14px;
+  }
+
+  .xmas-banner-eyebrow {
+    align-self: center;
+  }
+
+  .xmas-banner-title {
+    font-size: 1rem;
+  }
+
+  .xmas-banner-sub {
+    font-size: 0.8125rem;
+  }
+
   .events-header {
     align-items: flex-start;
     margin-bottom: 20px;

@@ -1,6 +1,10 @@
 <script setup>
 import { ref, computed, watch, onMounted, onUnmounted } from 'vue';
 import { useRouter, useRoute } from 'vue-router';
+import ChristmasDecor from './ChristmasDecor.vue';
+import { useChristmasSeason } from '../utils/season';
+
+const { isChristmas } = useChristmasSeason();
 
 const router = useRouter();
 const route = useRoute();
@@ -104,7 +108,7 @@ const goHome = () => {
 
 <template>
   <div class="navbar-root">
-    <header class="navbar" :class="{ 'navbar--solid': useLightSurface }">
+    <header class="navbar" :class="{ 'navbar--solid': useLightSurface, 'navbar--christmas': isChristmas }">
       <div class="container">
         <div class="nav-content">
           <button type="button" class="logo-btn" @click="goHome" aria-label="JTown Food & Entertainment Center Home">
@@ -133,18 +137,23 @@ const goHome = () => {
           </nav>
 
           <div class="nav-actions">
-            <a
-              href="https://maps.app.goo.gl/PyCVesoXC7FBJF5N8"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="nav-cta"
-            >
-              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
-                <circle cx="12" cy="10" r="3"/>
-              </svg>
-              <span>Directions</span>
-            </a>
+            <div class="nav-cta-wrap">
+              <div v-if="isChristmas" class="nav-cta-santa" aria-hidden="true">
+                <ChristmasDecor variant="peeking-santa" />
+              </div>
+              <a
+                href="https://maps.app.goo.gl/PyCVesoXC7FBJF5N8"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="nav-cta"
+              >
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+                  <circle cx="12" cy="10" r="3"/>
+                </svg>
+                <span>Directions</span>
+              </a>
+            </div>
 
             <button
               type="button"
@@ -237,6 +246,16 @@ const goHome = () => {
   box-shadow: var(--shadow-xs);
 }
 
+.navbar.navbar--christmas .nav-link.active {
+  background: rgba(231, 203, 143, 0.16);
+  color: #f6e7c4;
+}
+
+.navbar.navbar--christmas.navbar--solid .nav-link.active {
+  color: var(--season-crimson);
+  background: var(--season-crimson-soft);
+}
+
 .nav-content {
   display: flex;
   justify-content: space-between;
@@ -316,6 +335,31 @@ const goHome = () => {
   align-items: center;
   gap: 12px;
   z-index: 1002;
+}
+
+.nav-cta-wrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+.nav-cta-santa {
+  position: absolute;
+  top: -17px;
+  right: 12px;
+  width: 36px;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.nav-cta-santa :deep(svg) {
+  width: 100%;
+  height: auto;
+}
+
+.navbar--solid .nav-cta-santa {
+  top: -13px;
+  width: 30px;
 }
 
 .nav-cta {
@@ -403,6 +447,7 @@ const goHome = () => {
     display: none;
   }
 
+  .nav-cta-wrap,
   .nav-cta {
     display: none;
   }

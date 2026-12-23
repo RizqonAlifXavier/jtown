@@ -1,9 +1,24 @@
 <script setup>
+import ChristmasDecor from './ChristmasDecor.vue';
+import { useChristmasSeason } from '../utils/season';
+
+const { isChristmas } = useChristmasSeason();
 const currentYear = new Date().getFullYear();
 </script>
 
 <template>
-  <footer class="footer">
+  <footer class="footer" :class="{ 'is-christmas': isChristmas }">
+    <ChristmasDecor variant="footer-snow" />
+    <div v-if="isChristmas" class="footer-string-lights" aria-hidden="true">
+      <ChristmasDecor variant="string-lights" />
+    </div>
+    <div v-if="isChristmas" class="footer-baubles footer-baubles--left" aria-hidden="true">
+      <ChristmasDecor variant="bauble-cluster-left" />
+    </div>
+    <div v-if="isChristmas" class="footer-baubles footer-baubles--right" aria-hidden="true">
+      <ChristmasDecor variant="bauble-cluster-right" />
+    </div>
+    <div v-if="isChristmas" class="footer-snow-field" aria-hidden="true"></div>
     <div class="container">
       <div class="footer-grid">
         <!-- Brand Column -->
@@ -84,8 +99,39 @@ const currentYear = new Date().getFullYear();
         </div>
       </div>
 
+      <div v-if="isChristmas" class="footer-ornament-shelf" aria-hidden="true">
+        <div class="footer-shelf-group">
+          <div class="footer-tree">
+            <ChristmasDecor variant="tree-3d" />
+          </div>
+          <div class="footer-stocking">
+            <ChristmasDecor variant="stocking-3d" />
+          </div>
+          <div class="footer-gift">
+            <ChristmasDecor variant="gift-left" />
+          </div>
+        </div>
+        <div class="footer-shelf-group">
+          <div class="footer-gingerbread">
+            <ChristmasDecor variant="gingerbread-3d" />
+          </div>
+          <div class="footer-snowman">
+            <ChristmasDecor variant="snowman-3d" />
+          </div>
+        </div>
+      </div>
+
       <div class="footer-bottom">
         <p>&copy; {{ currentYear }} JTown Food &amp; Entertainment Center. All rights reserved.</p>
+        <p v-if="isChristmas" class="footer-christmas-note">
+          <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12 1.5L14.1 9.2L22 12L14.1 14.8L12 22.5L9.9 14.8L2 12L9.9 9.2Z"/>
+          </svg>
+          <span>Selamat Hari Natal &amp; Menyambut Tahun Baru</span>
+          <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12 1.5L14.1 9.2L22 12L14.1 14.8L12 22.5L9.9 14.8L2 12L9.9 9.2Z"/>
+          </svg>
+        </p>
         <p class="footer-bottom-sub">Jatinegara, Jakarta Timur</p>
       </div>
     </div>
@@ -94,6 +140,7 @@ const currentYear = new Date().getFullYear();
 
 <style scoped>
 .footer {
+  position: relative;
   background: var(--color-dark);
   color: rgba(255, 255, 255, 0.78);
   padding: 64px 0 calc(28px + env(safe-area-inset-bottom));
@@ -102,6 +149,153 @@ const currentYear = new Date().getFullYear();
   max-width: 100%;
   overflow-x: hidden;
   overflow-x: clip;
+}
+
+.footer .container {
+  position: relative;
+  z-index: 1;
+}
+
+.footer.is-christmas {
+  border-top: none;
+  padding-top: 88px;
+}
+
+.footer.is-christmas .footer-grid {
+  padding-bottom: 16px;
+}
+
+.footer-string-lights {
+  position: absolute;
+  top: 16px;
+  left: 0;
+  right: 0;
+  opacity: 0.92;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.footer-snow-field {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    radial-gradient(2px 2px at 10% 22%, rgba(255, 255, 255, 0.36) 50%, transparent 100%),
+    radial-gradient(2.5px 2.5px at 26% 68%, rgba(255, 255, 255, 0.28) 50%, transparent 100%),
+    radial-gradient(2px 2px at 48% 30%, rgba(231, 203, 143, 0.35) 50%, transparent 100%),
+    radial-gradient(2px 2px at 66% 74%, rgba(255, 255, 255, 0.32) 50%, transparent 100%),
+    radial-gradient(2.5px 2.5px at 84% 26%, rgba(255, 255, 255, 0.34) 50%, transparent 100%),
+    radial-gradient(2px 2px at 94% 62%, rgba(231, 203, 143, 0.36) 50%, transparent 100%);
+}
+
+.footer-baubles {
+  position: absolute;
+  top: 20px;
+  width: 68px;
+  opacity: 0.94;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.footer-baubles--left {
+  left: max(6px, calc(50% - 710px));
+}
+
+.footer-baubles--right {
+  right: max(6px, calc(50% - 710px));
+}
+
+.footer-baubles :deep(svg) {
+  width: 100%;
+  height: auto;
+}
+
+.footer-ornament-shelf {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  padding-top: 4px;
+  pointer-events: none;
+}
+
+.footer-shelf-group {
+  display: flex;
+  align-items: flex-end;
+  gap: 6px;
+}
+
+.footer-tree {
+  width: 78px;
+  height: 78px;
+  line-height: 0;
+}
+
+.footer-tree :deep(svg) {
+  width: 100%;
+  height: 100%;
+}
+
+.footer-stocking {
+  width: 34px;
+  margin-bottom: 4px;
+  line-height: 0;
+}
+
+.footer-gift {
+  width: 32px;
+  margin-bottom: 3px;
+  line-height: 0;
+}
+
+.footer-gingerbread {
+  width: 36px;
+  margin-bottom: 4px;
+  line-height: 0;
+}
+
+.footer-snowman {
+  width: 56px;
+  line-height: 0;
+}
+
+.footer-stocking :deep(svg),
+.footer-gift :deep(svg),
+.footer-gingerbread :deep(svg),
+.footer-snowman :deep(svg) {
+  width: 100%;
+  height: auto;
+}
+
+@media (max-width: 1320px) {
+  .footer-baubles {
+    display: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .footer-tree {
+    width: 60px;
+    height: 60px;
+  }
+
+  .footer-stocking,
+  .footer-gingerbread {
+    width: 28px;
+  }
+
+  .footer-gift {
+    width: 26px;
+  }
+
+  .footer-snowman {
+    width: 44px;
+  }
+}
+
+.footer.is-christmas .social-btn:hover {
+  background: var(--season-crimson);
+  border-color: var(--season-crimson);
 }
 
 .footer-grid {
@@ -234,6 +428,15 @@ const currentYear = new Date().getFullYear();
 
 .footer-bottom-sub {
   font-family: var(--font-family);
+}
+
+.footer-bottom .footer-christmas-note {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--season-gold-light, #e2c78b);
+  font-family: var(--font-family);
+  font-weight: 500;
 }
 
 @media (max-width: 960px) {

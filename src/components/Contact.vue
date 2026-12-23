@@ -1,5 +1,9 @@
 <script setup>
 import { ref, onMounted, onUnmounted } from 'vue';
+import ChristmasDecor from './ChristmasDecor.vue';
+import { useChristmasSeason } from '../utils/season';
+
+const { isChristmas } = useChristmasSeason();
 
 const whatsappNumber = '6285183279695';
 const displayNumber = '0851-8327-9695';
@@ -51,17 +55,31 @@ const faqs = [
 </script>
 
 <template>
-  <section id="contact" class="contact-section section">
+  <section id="contact" class="contact-section section" :class="{ 'is-christmas': isChristmas }">
+    <div v-if="isChristmas" class="contact-corner-baubles contact-corner-baubles--left" aria-hidden="true">
+      <ChristmasDecor variant="bauble-cluster-left" />
+    </div>
+    <div v-if="isChristmas" class="contact-corner-baubles contact-corner-baubles--right" aria-hidden="true">
+      <ChristmasDecor variant="bauble-cluster-right" />
+    </div>
     <div class="container">
-      <div class="section-header text-center">
-        <span class="section-eyebrow">Lokasi &amp; jam buka</span>
-        <h2>Visit Us</h2>
-        <p>Berlokasi strategis di koridor utama Jatinegara, Jakarta Timur dan mudah diakses setiap hari</p>
+      <ChristmasDecor variant="section-divider" />
+      <div class="contact-header-stage">
+        <ChristmasDecor variant="tree-3d" class="contact-side-prop contact-side-prop--tree" />
+        <div class="section-header text-center">
+          <span class="section-eyebrow">Lokasi &amp; jam buka</span>
+          <h2>Visit Us</h2>
+          <p>Berlokasi strategis di koridor utama Jatinegara, Jakarta Timur dan mudah diakses setiap hari</p>
+        </div>
+        <ChristmasDecor variant="snowman-3d" class="contact-side-prop" />
       </div>
 
       <div class="contact-layout">
         <!-- Left: Info Cards Stack -->
         <div class="contact-info-panel">
+          <div v-if="isChristmas" class="contact-panel-pine" aria-hidden="true">
+            <ChristmasDecor variant="pine-corner-right" />
+          </div>
           <div class="info-row">
             <div class="info-icon-wrap" aria-hidden="true">
               <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
@@ -182,9 +200,22 @@ const faqs = [
 
       <!-- Compact Local Visitor FAQ (matches FAQPage JSON-LD for Google Rich Results) -->
       <div class="faq-block">
-        <div class="faq-header">
-          <span class="info-label">Visitor guide</span>
-          <h3 class="faq-heading">Informasi Lokasi &amp; Pertanyaan Umum</h3>
+        <div class="faq-header-row">
+          <div class="faq-header">
+            <div class="faq-label-row">
+              <span class="info-label">Visitor guide</span>
+              <ChristmasDecor variant="santa-hat" class="faq-santa-hat" />
+            </div>
+            <h3 class="faq-heading">Informasi Lokasi &amp; Pertanyaan Umum</h3>
+          </div>
+          <div v-if="isChristmas" class="faq-ornament-pair" aria-hidden="true">
+            <div class="faq-ornament">
+              <ChristmasDecor variant="stocking-3d" />
+            </div>
+            <div class="faq-ornament">
+              <ChristmasDecor variant="gingerbread-3d" />
+            </div>
+          </div>
         </div>
         <div class="faq-list">
           <details v-for="(item, idx) in faqs" :key="idx" class="faq-item">
@@ -207,6 +238,138 @@ const faqs = [
   background: var(--color-background);
 }
 
+.contact-corner-baubles {
+  position: absolute;
+  top: 0;
+  width: clamp(72px, 7.2vw, 102px);
+  z-index: 1;
+  pointer-events: none;
+}
+
+.contact-corner-baubles--left {
+  left: max(12px, calc(50% - 690px));
+}
+
+.contact-corner-baubles--right {
+  right: max(12px, calc(50% - 690px));
+}
+
+.contact-corner-baubles :deep(svg) {
+  width: 100%;
+  height: auto;
+}
+
+.contact-panel-pine {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 96px;
+  opacity: 0.9;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.contact-panel-pine :deep(svg) {
+  width: 100%;
+  height: auto;
+}
+
+.faq-header-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.faq-header-row .faq-header {
+  margin-bottom: 0;
+}
+
+.faq-ornament-pair {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.faq-ornament {
+  width: 34px;
+  line-height: 0;
+}
+
+.faq-ornament :deep(svg) {
+  width: 100%;
+  height: auto;
+}
+
+@media (max-width: 960px) {
+  .contact-corner-baubles {
+    width: 60px;
+  }
+}
+
+@media (max-width: 640px) {
+  .contact-corner-baubles,
+  .contact-panel-pine {
+    display: none;
+  }
+
+  .faq-ornament {
+    width: 28px;
+  }
+}
+
+.contact-header-stage {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+}
+
+.contact-side-prop {
+  width: 58px;
+  height: auto;
+  flex-shrink: 0;
+}
+
+.contact-side-prop--tree {
+  width: 78px;
+  height: 78px;
+}
+
+.faq-label-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.faq-santa-hat {
+  width: 22px;
+  margin-top: -4px;
+}
+
+@media (max-width: 768px) {
+  .contact-header-stage {
+    gap: 8px;
+  }
+
+  .contact-side-prop {
+    width: 40px;
+  }
+
+  .contact-side-prop--tree {
+    width: 54px;
+    height: 54px;
+  }
+}
+
+@media (max-width: 480px) {
+  .contact-side-prop {
+    display: none;
+  }
+}
+
 .contact-layout {
   display: grid;
   grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
@@ -215,6 +378,8 @@ const faqs = [
 }
 
 .contact-info-panel {
+  position: relative;
+  overflow: hidden;
   background: var(--color-surface);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-lg);
@@ -228,6 +393,8 @@ const faqs = [
 }
 
 .info-row {
+  position: relative;
+  z-index: 2;
   display: flex;
   align-items: flex-start;
   gap: 16px;
@@ -258,6 +425,21 @@ const faqs = [
   font-size: 0.75rem;
   font-weight: 500;
   color: var(--color-primary);
+}
+
+.contact-section.is-christmas .info-label {
+  color: var(--season-crimson);
+}
+
+.contact-section.is-christmas .contact-info-panel,
+.contact-section.is-christmas .map-panel,
+.contact-section.is-christmas .faq-block {
+  border-color: rgba(184, 141, 62, 0.22);
+  border-top: 2px solid var(--season-gold-border);
+}
+
+.contact-section.is-christmas .info-icon-wrap {
+  border-color: rgba(184, 141, 62, 0.28);
 }
 
 .info-heading {

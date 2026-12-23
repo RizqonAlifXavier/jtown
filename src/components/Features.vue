@@ -1,4 +1,9 @@
 <script setup>
+import ChristmasDecor from './ChristmasDecor.vue';
+import { useChristmasSeason } from '../utils/season';
+
+const { isChristmas } = useChristmasSeason();
+
 const flagshipFeatures = [
   {
     icon: 'padel',
@@ -58,12 +63,23 @@ const lifestyleFeatures = [
 </script>
 
 <template>
-  <section id="features" class="features-section section">
+  <section id="features" class="features-section section" :class="{ 'is-christmas': isChristmas }">
+    <div v-if="isChristmas" class="features-corner-baubles features-corner-baubles--left" aria-hidden="true">
+      <ChristmasDecor variant="bauble-cluster-left" />
+    </div>
+    <div v-if="isChristmas" class="features-corner-baubles features-corner-baubles--right" aria-hidden="true">
+      <ChristmasDecor variant="bauble-cluster-right" />
+    </div>
     <div class="container">
-      <div class="section-header text-center">
-        <span class="section-eyebrow">Fasilitas utama</span>
-        <h2>Facilities</h2>
-        <p>Fasilitas gaya hidup di JTown Food &amp; Entertainment Center untuk bersantap, berolahraga, dan bersosialisasi</p>
+      <ChristmasDecor variant="section-divider" />
+      <div class="features-header-stage">
+        <ChristmasDecor variant="bell-3d" class="features-side-prop" />
+        <div class="section-header text-center">
+          <span class="section-eyebrow">Fasilitas utama</span>
+          <h2>Facilities</h2>
+          <p>Fasilitas gaya hidup di JTown Food &amp; Entertainment Center untuk bersantap, berolahraga, dan bersosialisasi</p>
+        </div>
+        <ChristmasDecor variant="tree-3d" class="features-side-prop features-side-prop--tree" />
       </div>
 
       <!-- Flagship Spotlight Tier -->
@@ -73,6 +89,28 @@ const lifestyleFeatures = [
           :key="idx"
           class="flagship-card"
         >
+          <ChristmasDecor variant="string-lights" class="flagship-string-lights" />
+          <div v-if="isChristmas" class="flagship-corner-ornament" aria-hidden="true">
+            <ChristmasDecor :variant="idx === 0 ? 'star-ornament-3d' : 'snowflake-ornament-3d'" />
+          </div>
+          <svg
+            v-if="isChristmas"
+            class="flagship-xmas-star"
+            xmlns="http://www.w3.org/2000/svg"
+            width="84"
+            height="84"
+            viewBox="0 0 84 84"
+            fill="none"
+            aria-hidden="true"
+          >
+            <g stroke="currentColor" stroke-width="1" stroke-linecap="round">
+              <line x1="42" y1="8" x2="42" y2="76" />
+              <line x1="8" y1="42" x2="76" y2="42" />
+              <line x1="18" y1="18" x2="66" y2="66" />
+              <line x1="66" y1="18" x2="18" y2="66" />
+              <circle cx="42" cy="42" r="9" />
+            </g>
+          </svg>
           <div class="flagship-top">
             <div class="flagship-icon-box" aria-hidden="true">
               <!-- Padel Racket & Ball -->
@@ -170,6 +208,108 @@ const lifestyleFeatures = [
   border-bottom: 1px solid var(--color-border);
 }
 
+.features-corner-baubles {
+  position: absolute;
+  top: 0;
+  width: clamp(72px, 7.2vw, 102px);
+  z-index: 1;
+  pointer-events: none;
+}
+
+.features-corner-baubles--left {
+  left: max(12px, calc(50% - 690px));
+}
+
+.features-corner-baubles--right {
+  right: max(12px, calc(50% - 690px));
+}
+
+.features-corner-baubles :deep(svg) {
+  width: 100%;
+  height: auto;
+}
+
+.flagship-corner-ornament {
+  position: absolute;
+  right: 20px;
+  bottom: 10px;
+  width: 44px;
+  opacity: 0.92;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.flagship-corner-ornament :deep(svg) {
+  width: 100%;
+  height: auto;
+}
+
+@media (max-width: 960px) {
+  .features-corner-baubles {
+    width: 60px;
+  }
+}
+
+@media (max-width: 640px) {
+  .features-corner-baubles {
+    display: none;
+  }
+
+  .flagship-corner-ornament {
+    width: 36px;
+    right: 14px;
+    bottom: 8px;
+  }
+}
+
+.features-header-stage {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+}
+
+.features-side-prop {
+  width: 62px;
+  height: auto;
+  flex-shrink: 0;
+}
+
+.features-side-prop--tree {
+  width: 78px;
+  height: 78px;
+}
+
+.flagship-string-lights {
+  top: -2px;
+  opacity: 0.85;
+}
+
+.features-section.is-christmas .flagship-card {
+  padding-top: 52px;
+}
+
+@media (max-width: 768px) {
+  .features-header-stage {
+    gap: 8px;
+  }
+
+  .features-side-prop {
+    width: 42px;
+  }
+
+  .features-side-prop--tree {
+    width: 52px;
+    height: 52px;
+  }
+}
+
+@media (max-width: 480px) {
+  .features-side-prop {
+    display: none;
+  }
+}
+
 /* Flagship Spotlight Row */
 .flagship-grid {
   display: grid;
@@ -196,7 +336,46 @@ const lifestyleFeatures = [
   border-color: rgba(255, 255, 255, 0.16);
 }
 
+.flagship-xmas-star {
+  position: absolute;
+  right: -12px;
+  bottom: -12px;
+  color: var(--season-gold-light, #e7cb8f);
+  opacity: 0.14;
+  pointer-events: none;
+}
+
+.features-section.is-christmas .flagship-card {
+  border-color: rgba(231, 203, 143, 0.16);
+  border-top: 2px solid rgba(231, 203, 143, 0.44);
+}
+
+.features-section.is-christmas .flagship-icon-box {
+  border-color: rgba(231, 203, 143, 0.24);
+  color: var(--season-gold-light, #e7cb8f);
+}
+
+.features-section.is-christmas .flagship-badge {
+  background: rgba(155, 34, 38, 0.28);
+  border-color: rgba(231, 203, 143, 0.3);
+  color: var(--season-gold-light, #e7cb8f);
+}
+
+.features-section.is-christmas .pillar-card {
+  border-color: rgba(184, 141, 62, 0.18);
+}
+
+.features-section.is-christmas .pillar-card:hover {
+  border-color: var(--season-gold-border);
+}
+
+.features-section.is-christmas .pillar-icon-box {
+  border-color: rgba(184, 141, 62, 0.24);
+}
+
 .flagship-top {
+  position: relative;
+  z-index: 2;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -231,6 +410,8 @@ const lifestyleFeatures = [
 }
 
 .flagship-body {
+  position: relative;
+  z-index: 2;
   flex: 1;
 }
 
@@ -250,6 +431,8 @@ const lifestyleFeatures = [
 }
 
 .flagship-footer {
+  position: relative;
+  z-index: 2;
   margin-top: 24px;
   padding-top: 16px;
   border-top: 1px solid rgba(255, 255, 255, 0.08);

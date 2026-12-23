@@ -3,6 +3,10 @@ import { ref, onMounted, onUnmounted, watch } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
 import { eventService } from '../services/eventService';
 import { applyPageSeo, setDynamicJsonLd, clearDynamicJsonLd, toAbsoluteUrl } from '../utils/seo';
+import ChristmasDecor from '../components/ChristmasDecor.vue';
+import { useChristmasSeason } from '../utils/season';
+
+const { isChristmas } = useChristmasSeason();
 
 const route = useRoute();
 const router = useRouter();
@@ -100,6 +104,15 @@ const shareEvent = (platform) => {
       :style="event.image ? { backgroundImage: `url(${event.image})` } : {}"
     >
       <div class="hero-overlay"></div>
+      <div v-if="isChristmas" class="detail-string-lights" aria-hidden="true">
+        <ChristmasDecor variant="string-lights" />
+      </div>
+      <div v-if="isChristmas" class="detail-baubles detail-baubles--left" aria-hidden="true">
+        <ChristmasDecor variant="bauble-cluster-left" />
+      </div>
+      <div v-if="isChristmas" class="detail-baubles detail-baubles--right" aria-hidden="true">
+        <ChristmasDecor variant="bauble-cluster-right" />
+      </div>
       <div class="container hero-inner">
         <button type="button" @click="goBack" class="back-button">
           <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -109,9 +122,12 @@ const shareEvent = (platform) => {
         </button>
 
         <div class="hero-content">
-          <span v-if="event.badge" class="event-badge">
-            {{ event.badge }}
-          </span>
+          <div v-if="event.badge" class="badge-wrap">
+            <ChristmasDecor variant="santa-hat" class="detail-badge-hat" />
+            <span class="event-badge">
+              {{ event.badge }}
+            </span>
+          </div>
           <h1 class="event-title">{{ event.title }}</h1>
           <p v-if="event.subtitle" class="event-discount">{{ event.subtitle }}</p>
 
@@ -150,7 +166,10 @@ const shareEvent = (platform) => {
         <div class="content-grid">
           <!-- Main Content -->
           <div class="main-content">
-            <section class="content-card">
+            <section class="content-card content-card--decorated">
+              <div v-if="isChristmas" class="detail-card-pine" aria-hidden="true">
+                <ChristmasDecor variant="pine-corner-right" />
+              </div>
               <h2>About This Event</h2>
               <p class="description">{{ event.fullDescription }}</p>
             </section>
@@ -295,6 +314,86 @@ const shareEvent = (platform) => {
   max-width: 800px;
 }
 
+.detail-string-lights {
+  position: absolute;
+  top: 72px;
+  left: 0;
+  right: 0;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.detail-baubles {
+  position: absolute;
+  top: 74px;
+  width: 74px;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.detail-baubles--left {
+  left: 8px;
+}
+
+.detail-baubles--right {
+  right: 8px;
+}
+
+.detail-baubles :deep(svg) {
+  width: 100%;
+  height: auto;
+}
+
+.content-card--decorated {
+  position: relative;
+  overflow: hidden;
+}
+
+.content-card--decorated > *:not(.detail-card-pine) {
+  position: relative;
+  z-index: 1;
+}
+
+.detail-card-pine {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 88px;
+  opacity: 0.85;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.detail-card-pine :deep(svg) {
+  width: 100%;
+  height: auto;
+}
+
+@media (max-width: 1024px) {
+  .detail-baubles {
+    display: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .detail-card-pine {
+    display: none;
+  }
+}
+
+.badge-wrap {
+  position: relative;
+  display: inline-flex;
+  margin-bottom: 16px;
+}
+
+.detail-badge-hat {
+  position: absolute;
+  top: -15px;
+  left: -10px;
+  width: 26px;
+}
+
 .event-badge {
   display: inline-flex;
   align-items: center;
@@ -305,7 +404,6 @@ const shareEvent = (platform) => {
   font-family: var(--font-family);
   font-size: 0.75rem;
   font-weight: 500;
-  margin-bottom: 16px;
 }
 
 .event-title {

@@ -1,6 +1,10 @@
 <script setup>
 import { ref, computed, nextTick, onMounted, onUnmounted } from 'vue';
 import { promoService } from '../services/promoService';
+import ChristmasDecor from './ChristmasDecor.vue';
+import { useChristmasSeason } from '../utils/season';
+
+const { isChristmas } = useChristmasSeason();
 
 const rawPromos = ref([]);
 const selectedPromo = ref(null);
@@ -82,12 +86,24 @@ onUnmounted(() => {
 </script>
 
 <template>
-  <section id="promotions" ref="sectionRef" class="promotions section">
+  <section id="promotions" ref="sectionRef" class="promotions section" :class="{ 'is-christmas': isChristmas }">
+    <ChristmasDecor variant="string-lights" class="promo-string-lights" />
+    <div v-if="isChristmas" class="promo-corner-baubles promo-corner-baubles--left" aria-hidden="true">
+      <ChristmasDecor variant="bauble-cluster-left" />
+    </div>
+    <div v-if="isChristmas" class="promo-corner-baubles promo-corner-baubles--right" aria-hidden="true">
+      <ChristmasDecor variant="bauble-cluster-right" />
+    </div>
     <div class="container">
-      <div class="section-header text-center">
-        <span class="section-eyebrow">Penawaran tenant</span>
-        <h2>Promotions</h2>
-        <p>Penawaran spesial dan promo pilihan dari tenant di JTown Food &amp; Entertainment Center</p>
+      <ChristmasDecor variant="section-divider" />
+      <div class="promo-header-stage">
+        <ChristmasDecor variant="gift-left" class="promo-side-prop promo-side-prop--left" />
+        <div class="section-header text-center">
+          <span class="section-eyebrow">Penawaran tenant</span>
+          <h2>Promotions</h2>
+          <p>Penawaran spesial dan promo pilihan dari tenant di JTown Food &amp; Entertainment Center</p>
+        </div>
+        <ChristmasDecor variant="candy-cane-3d" class="promo-side-prop promo-side-prop--right" />
       </div>
     </div>
 
@@ -164,6 +180,9 @@ onUnmounted(() => {
 
     <div class="container">
       <div class="promo-controls">
+        <div v-if="isChristmas" class="promo-footer-ornament" aria-hidden="true">
+          <ChristmasDecor variant="stocking-3d" />
+        </div>
         <p class="promo-hint">
           Klik poster untuk memperbesar
         </p>
@@ -183,6 +202,9 @@ onUnmounted(() => {
           </svg>
           <span>{{ isPaused ? 'Play' : 'Pause' }}</span>
         </button>
+        <div v-if="isChristmas" class="promo-footer-ornament" aria-hidden="true">
+          <ChristmasDecor variant="gingerbread-3d" />
+        </div>
       </div>
     </div>
 
@@ -227,6 +249,96 @@ onUnmounted(() => {
   background: var(--color-background);
   overflow: hidden;
   border-bottom: 1px solid var(--color-border);
+}
+
+.promo-string-lights {
+  opacity: 0.72;
+}
+
+.promo-corner-baubles {
+  position: absolute;
+  top: 2px;
+  width: clamp(64px, 5.8vw, 90px);
+  z-index: 2;
+  pointer-events: none;
+}
+
+.promo-corner-baubles--left {
+  left: max(8px, calc(50% - 704px));
+}
+
+.promo-corner-baubles--right {
+  right: max(8px, calc(50% - 704px));
+}
+
+.promo-corner-baubles :deep(svg) {
+  width: 100%;
+  height: auto;
+}
+
+.promo-footer-ornament {
+  width: 34px;
+  flex-shrink: 0;
+  line-height: 0;
+}
+
+.promo-footer-ornament :deep(svg) {
+  width: 100%;
+  height: auto;
+}
+
+@media (max-width: 960px) {
+  .promo-corner-baubles {
+    width: 60px;
+  }
+}
+
+@media (max-width: 640px) {
+  .promo-corner-baubles {
+    display: none;
+  }
+
+  .promo-footer-ornament {
+    width: 28px;
+  }
+}
+
+.promo-header-stage {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+}
+
+.promo-side-prop {
+  width: 58px;
+  height: auto;
+  flex-shrink: 0;
+}
+
+.promo-side-prop--right {
+  width: 48px;
+}
+
+@media (max-width: 768px) {
+  .promo-side-prop {
+    width: 40px;
+  }
+
+  .promo-side-prop--right {
+    width: 34px;
+  }
+
+  .promo-header-stage {
+    gap: 8px;
+  }
+}
+
+@media (max-width: 480px) {
+  .promo-side-prop {
+    display: none;
+  }
 }
 
 .marquee-viewport {
@@ -296,6 +408,14 @@ onUnmounted(() => {
 .promo-card:hover {
   box-shadow: var(--shadow-md);
   border-color: var(--color-border-strong);
+}
+
+.promotions.is-christmas .promo-card {
+  border-color: rgba(184, 141, 62, 0.24);
+}
+
+.promotions.is-christmas .promo-card:hover {
+  border-color: rgba(155, 34, 38, 0.36);
 }
 
 .promo-card:active {
