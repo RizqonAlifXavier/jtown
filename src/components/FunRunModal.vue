@@ -12,12 +12,12 @@ const props = defineProps({
   },
   posterSrc: {
     type: String,
-    default: '/events/jtown-funrun-presale-2026.webp',
+    default: '/events/jtown-funrun-dec-sale-2026.webp',
   },
   posterSrcset: {
     type: String,
     default:
-      '/events/jtown-funrun-presale-2026-sm.webp 600w, /events/jtown-funrun-presale-2026.webp 1024w',
+      '/events/jtown-funrun-dec-sale-2026-sm.webp 600w, /events/jtown-funrun-dec-sale-2026.webp 1024w',
   },
   registerUrl: {
     type: String,
@@ -82,7 +82,7 @@ onUnmounted(() => {
         class="funrun-overlay"
         role="dialog"
         aria-modal="true"
-        aria-label="JTown Fun Run Presale Ticket"
+        aria-label="JTown Fun Run December Sale"
         @click.self="handleClose"
       >
         <div class="funrun-dialog" :class="{ 'funrun-dialog--christmas': isChristmas }">
@@ -106,7 +106,7 @@ onUnmounted(() => {
               sizes="(max-width: 768px) 94vw, 740px"
               width="1024"
               height="576"
-              alt="JTown Fun Run Presale Ticket 5K & 1K Kids Run — 14-26 Desember 2026"
+              alt="JTown Fun Run December Sale 5K & 1K Kids Run — 25–27 Desember 2026"
               class="funrun-poster"
               decoding="async"
             />
@@ -118,7 +118,7 @@ onUnmounted(() => {
                 <ChristmasDecor variant="bell-3d" />
               </div>
               <div class="funrun-info">
-                <span class="funrun-kicker">Presale 14–26 Desember 2026</span>
+                <span class="funrun-kicker">December Sale 25–27 Desember 2026</span>
                 <strong class="funrun-heading">JTown Fun Run — 5K &amp; 1K Kids Run</strong>
               </div>
             </div>

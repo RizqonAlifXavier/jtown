@@ -6,9 +6,9 @@ import { useChristmasSeason } from '../utils/season';
 
 const { isChristmas } = useChristmasSeason();
 
-const FUNRUN_POSTER = '/events/jtown-funrun-presale-2026.webp';
+const FUNRUN_POSTER = '/events/jtown-funrun-dec-sale-2026.webp';
 const FUNRUN_POSTER_SRCSET =
-  '/events/jtown-funrun-presale-2026-sm.webp 600w, /events/jtown-funrun-presale-2026.webp 1024w';
+  '/events/jtown-funrun-dec-sale-2026-sm.webp 600w, /events/jtown-funrun-dec-sale-2026.webp 1024w';
 const FUNRUN_REGISTER_URL = 'https://fun-run-azure.vercel.app/';
 
 const isFunRunModalOpen = ref(false);
@@ -180,12 +180,12 @@ const closeFunRunModal = () => {
           </div>
         </div>
 
-        <!-- Persistent Fun Run Presale Poster Card -->
-        <aside class="hero-event-card" aria-label="JTown Fun Run Presale">
+        <!-- Persistent Fun Run December Sale Poster Card -->
+        <aside class="hero-event-card" aria-label="JTown Fun Run December Sale">
           <button
             type="button"
             class="event-poster-trigger"
-            aria-label="Perbesar poster JTown Fun Run Presale"
+            aria-label="Perbesar poster JTown Fun Run December Sale"
             @click="openFunRunModal"
           >
             <img
@@ -194,7 +194,7 @@ const closeFunRunModal = () => {
               sizes="(max-width: 768px) 92vw, 520px"
               width="1024"
               height="576"
-              alt="JTown Fun Run Presale Ticket — 5K & 1K Kids Run"
+              alt="JTown Fun Run December Sale — 5K & 1K Kids Run (25–27 Desember 2026)"
               class="event-poster-img"
               decoding="async"
             />
@@ -211,7 +211,7 @@ const closeFunRunModal = () => {
 
           <div class="event-card-bar">
             <div class="event-card-meta">
-              <span class="event-card-kicker">Presale 14–26 Des</span>
+              <span class="event-card-kicker">December Sale 25–27 Des</span>
               <strong class="event-card-title">Fun Run 5K &amp; 1K Kids</strong>
             </div>
 
