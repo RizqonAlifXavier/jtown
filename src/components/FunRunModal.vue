@@ -12,12 +12,12 @@ const props = defineProps({
   },
   posterSrc: {
     type: String,
-    default: '/events/jtown-funrun-dec-sale-2026.webp',
+    default: '/events/jtown-funrun-newyear-sale-2026.webp',
   },
   posterSrcset: {
     type: String,
     default:
-      '/events/jtown-funrun-dec-sale-2026-sm.webp 600w, /events/jtown-funrun-dec-sale-2026.webp 1024w',
+      '/events/jtown-funrun-newyear-sale-2026-sm.webp 520w, /events/jtown-funrun-newyear-sale-2026.webp 642w',
   },
   registerUrl: {
     type: String,
@@ -82,7 +82,7 @@ onUnmounted(() => {
         class="funrun-overlay"
         role="dialog"
         aria-modal="true"
-        aria-label="JTown Fun Run December Sale"
+        aria-label="JTown Fun Run New Year Sale"
         @click.self="handleClose"
       >
         <div class="funrun-dialog" :class="{ 'funrun-dialog--christmas': isChristmas }">
@@ -103,10 +103,10 @@ onUnmounted(() => {
             <img
               :src="posterSrc"
               :srcset="posterSrcset"
-              sizes="(max-width: 768px) 94vw, 740px"
-              width="1024"
-              height="576"
-              alt="JTown Fun Run December Sale 5K & 1K Kids Run — 25–27 Desember 2026"
+              sizes="(max-width: 768px) 94vw, 460px"
+              width="642"
+              height="801"
+              alt="JTown Fun Run New Year Sale 5K & 1K Kids Run — 29–31 Desember 2026"
               class="funrun-poster"
               decoding="async"
             />
@@ -118,7 +118,7 @@ onUnmounted(() => {
                 <ChristmasDecor variant="bell-3d" />
               </div>
               <div class="funrun-info">
-                <span class="funrun-kicker">December Sale 25–27 Desember 2026</span>
+                <span class="funrun-kicker">New Year Sale 29–31 Desember 2026</span>
                 <strong class="funrun-heading">JTown Fun Run — 5K &amp; 1K Kids Run</strong>
               </div>
             </div>
@@ -164,9 +164,9 @@ onUnmounted(() => {
 
 .funrun-dialog {
   position: relative;
-  width: min(720px, 100%);
-  max-height: 92vh;
-  max-height: 92dvh;
+  width: min(460px, 100%);
+  max-height: 94vh;
+  max-height: 94dvh;
   background: #141d1a;
   border: 1px solid rgba(255, 255, 255, 0.12);
   border-radius: var(--radius-xl);
@@ -209,23 +209,25 @@ onUnmounted(() => {
   background: #0d1412;
   overflow: hidden;
   line-height: 0;
+  display: flex;
+  justify-content: center;
 }
 
 .funrun-poster {
   width: 100%;
   height: auto;
-  max-height: 66vh;
-  max-height: 66dvh;
+  max-height: 74vh;
+  max-height: 74dvh;
   object-fit: contain;
   display: block;
 }
 
 .funrun-footer {
-  padding: 16px 20px;
+  padding: 14px 18px;
   display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 12px;
   background: #141d1a;
   border-top: 1px solid rgba(255, 255, 255, 0.08);
 }
@@ -272,13 +274,15 @@ onUnmounted(() => {
 }
 
 .funrun-actions {
-  display: flex;
+  display: grid;
+  grid-template-columns: 1fr auto;
   align-items: center;
   gap: 8px;
-  flex-shrink: 0;
+  width: 100%;
 }
 
 .funrun-register-btn {
+  width: 100%;
   min-height: 40px;
   padding: 0 16px;
   font-size: 0.875rem;

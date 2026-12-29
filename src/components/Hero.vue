@@ -6,9 +6,9 @@ import { useChristmasSeason } from '../utils/season';
 
 const { isChristmas } = useChristmasSeason();
 
-const FUNRUN_POSTER = '/events/jtown-funrun-dec-sale-2026.webp';
+const FUNRUN_POSTER = '/events/jtown-funrun-newyear-sale-2026.webp';
 const FUNRUN_POSTER_SRCSET =
-  '/events/jtown-funrun-dec-sale-2026-sm.webp 600w, /events/jtown-funrun-dec-sale-2026.webp 1024w';
+  '/events/jtown-funrun-newyear-sale-2026-sm.webp 520w, /events/jtown-funrun-newyear-sale-2026.webp 642w';
 const FUNRUN_REGISTER_URL = 'https://fun-run-azure.vercel.app/';
 
 const isFunRunModalOpen = ref(false);
@@ -180,21 +180,21 @@ const closeFunRunModal = () => {
           </div>
         </div>
 
-        <!-- Persistent Fun Run December Sale Poster Card -->
-        <aside class="hero-event-card" aria-label="JTown Fun Run December Sale">
+        <!-- Persistent Fun Run New Year Sale Poster Card -->
+        <aside class="hero-event-card" aria-label="JTown Fun Run New Year Sale">
           <button
             type="button"
             class="event-poster-trigger"
-            aria-label="Perbesar poster JTown Fun Run December Sale"
+            aria-label="Perbesar poster JTown Fun Run New Year Sale"
             @click="openFunRunModal"
           >
             <img
               :src="FUNRUN_POSTER"
               :srcset="FUNRUN_POSTER_SRCSET"
-              sizes="(max-width: 768px) 92vw, 520px"
-              width="1024"
-              height="576"
-              alt="JTown Fun Run December Sale — 5K & 1K Kids Run (25–27 Desember 2026)"
+              sizes="(max-width: 768px) 92vw, 360px"
+              width="642"
+              height="801"
+              alt="JTown Fun Run New Year Sale — 5K & 1K Kids Run (29–31 Desember 2026)"
               class="event-poster-img"
               decoding="async"
             />
@@ -211,7 +211,7 @@ const closeFunRunModal = () => {
 
           <div class="event-card-bar">
             <div class="event-card-meta">
-              <span class="event-card-kicker">December Sale 25–27 Des</span>
+              <span class="event-card-kicker">New Year Sale 29–31 Des</span>
               <strong class="event-card-title">Fun Run 5K &amp; 1K Kids</strong>
             </div>
 
@@ -595,10 +595,10 @@ const closeFunRunModal = () => {
   color: #ffffff;
 }
 
-/* Persistent Fun Run Poster Card on Hero */
+/* Persistent Fun Run Poster Card on Hero (4:5 portrait fitted cleanly above the fold) */
 .hero-event-card {
   width: 100%;
-  max-width: 464px;
+  max-width: clamp(270px, 41vh, 360px);
   margin-left: auto;
   min-width: 0;
   padding: 8px;
@@ -616,7 +616,7 @@ const closeFunRunModal = () => {
   position: relative;
   display: block;
   width: 100%;
-  aspect-ratio: 16 / 9;
+  aspect-ratio: 642 / 801;
   padding: 0;
   border: none;
   border-radius: var(--radius-sm);
@@ -781,7 +781,7 @@ const closeFunRunModal = () => {
   }
 
   .hero-event-card {
-    max-width: 520px;
+    max-width: 340px;
     margin-left: 0;
   }
 }
@@ -867,7 +867,8 @@ const closeFunRunModal = () => {
   }
 
   .hero-event-card {
-    max-width: 100%;
+    max-width: 360px;
+    margin: 0 auto;
     padding: 6px;
     border-radius: var(--radius-md);
     background: rgba(17, 25, 23, 0.9);
