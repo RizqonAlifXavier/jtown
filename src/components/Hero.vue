@@ -6,9 +6,9 @@ import { useChristmasSeason } from '../utils/season';
 
 const { isChristmas } = useChristmasSeason();
 
-const FUNRUN_POSTER = '/events/jtown-funrun-newyear-sale-2026.webp';
+const FUNRUN_POSTER = '/events/jtown-funrun-newyear-sale-2026-landscape.webp';
 const FUNRUN_POSTER_SRCSET =
-  '/events/jtown-funrun-newyear-sale-2026-sm.webp 520w, /events/jtown-funrun-newyear-sale-2026.webp 642w';
+  '/events/jtown-funrun-newyear-sale-2026-landscape-sm.webp 600w, /events/jtown-funrun-newyear-sale-2026-landscape.webp 1024w';
 const FUNRUN_REGISTER_URL = 'https://fun-run-azure.vercel.app/';
 
 const isFunRunModalOpen = ref(false);
@@ -191,9 +191,9 @@ const closeFunRunModal = () => {
             <img
               :src="FUNRUN_POSTER"
               :srcset="FUNRUN_POSTER_SRCSET"
-              sizes="(max-width: 768px) 92vw, 360px"
-              width="642"
-              height="801"
+              sizes="(max-width: 768px) 92vw, 520px"
+              width="1024"
+              height="576"
               alt="JTown Fun Run New Year Sale — 5K & 1K Kids Run (29–31 Desember 2026)"
               class="event-poster-img"
               decoding="async"
@@ -595,10 +595,10 @@ const closeFunRunModal = () => {
   color: #ffffff;
 }
 
-/* Persistent Fun Run Poster Card on Hero (4:5 portrait fitted cleanly above the fold) */
+/* Persistent Fun Run Poster Card on Hero */
 .hero-event-card {
   width: 100%;
-  max-width: clamp(270px, 41vh, 360px);
+  max-width: 464px;
   margin-left: auto;
   min-width: 0;
   padding: 8px;
@@ -616,7 +616,7 @@ const closeFunRunModal = () => {
   position: relative;
   display: block;
   width: 100%;
-  aspect-ratio: 642 / 801;
+  aspect-ratio: 16 / 9;
   padding: 0;
   border: none;
   border-radius: var(--radius-sm);
@@ -781,7 +781,7 @@ const closeFunRunModal = () => {
   }
 
   .hero-event-card {
-    max-width: 340px;
+    max-width: 520px;
     margin-left: 0;
   }
 }
@@ -867,8 +867,8 @@ const closeFunRunModal = () => {
   }
 
   .hero-event-card {
-    max-width: 360px;
-    margin: 0 auto;
+    max-width: 100%;
+    margin: 0;
     padding: 6px;
     border-radius: var(--radius-md);
     background: rgba(17, 25, 23, 0.9);

@@ -12,12 +12,12 @@ const props = defineProps({
   },
   posterSrc: {
     type: String,
-    default: '/events/jtown-funrun-newyear-sale-2026.webp',
+    default: '/events/jtown-funrun-newyear-sale-2026-landscape.webp',
   },
   posterSrcset: {
     type: String,
     default:
-      '/events/jtown-funrun-newyear-sale-2026-sm.webp 520w, /events/jtown-funrun-newyear-sale-2026.webp 642w',
+      '/events/jtown-funrun-newyear-sale-2026-landscape-sm.webp 600w, /events/jtown-funrun-newyear-sale-2026-landscape.webp 1024w',
   },
   registerUrl: {
     type: String,
@@ -103,9 +103,9 @@ onUnmounted(() => {
             <img
               :src="posterSrc"
               :srcset="posterSrcset"
-              sizes="(max-width: 768px) 94vw, 460px"
-              width="642"
-              height="801"
+              sizes="(max-width: 768px) 94vw, 740px"
+              width="1024"
+              height="576"
               alt="JTown Fun Run New Year Sale 5K & 1K Kids Run — 29–31 Desember 2026"
               class="funrun-poster"
               decoding="async"
@@ -164,9 +164,9 @@ onUnmounted(() => {
 
 .funrun-dialog {
   position: relative;
-  width: min(460px, 100%);
-  max-height: 94vh;
-  max-height: 94dvh;
+  width: min(720px, 100%);
+  max-height: 92vh;
+  max-height: 92dvh;
   background: #141d1a;
   border: 1px solid rgba(255, 255, 255, 0.12);
   border-radius: var(--radius-xl);
@@ -209,25 +209,23 @@ onUnmounted(() => {
   background: #0d1412;
   overflow: hidden;
   line-height: 0;
-  display: flex;
-  justify-content: center;
 }
 
 .funrun-poster {
   width: 100%;
   height: auto;
-  max-height: 74vh;
-  max-height: 74dvh;
+  max-height: 66vh;
+  max-height: 66dvh;
   object-fit: contain;
   display: block;
 }
 
 .funrun-footer {
-  padding: 14px 18px;
+  padding: 16px 20px;
   display: flex;
-  flex-direction: column;
-  align-items: stretch;
-  gap: 12px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
   background: #141d1a;
   border-top: 1px solid rgba(255, 255, 255, 0.08);
 }
@@ -274,15 +272,13 @@ onUnmounted(() => {
 }
 
 .funrun-actions {
-  display: grid;
-  grid-template-columns: 1fr auto;
+  display: flex;
   align-items: center;
   gap: 8px;
-  width: 100%;
+  flex-shrink: 0;
 }
 
 .funrun-register-btn {
-  width: 100%;
   min-height: 40px;
   padding: 0 16px;
   font-size: 0.875rem;
